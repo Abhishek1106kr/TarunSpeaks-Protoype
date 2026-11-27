@@ -1,0 +1,3 @@
+- [Typography](project_typography_spec.md) — Poppins primary and DM Sans secondary are live; Manrope in the saved brief is superseded
+- [Codex workflow](feedback_codex_workflow.md) — all coding via parallel Codex sessions, then verify independently
+- [Deployment](project_deployment.md) — tarunspeaks.in on Vercel via GoDaddy DNS, rmdm subdomain proxy, open items from 8 Nov
