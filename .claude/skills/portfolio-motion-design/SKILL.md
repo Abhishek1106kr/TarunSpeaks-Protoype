@@ -29,7 +29,15 @@ The portfolio follows the company brand. Tokens in `app/globals.css` mirror `nex
 
 - **Poppins** (`--primary`) for headings, figures and quotes: 600 for h1, h2 and figures, 500 for item titles, 400 for quotes and questions.
 - **DM Sans** (`--secondary`) for body, navigation, buttons, forms and labels.
-- Roman only, sentence case. Buttons use `--radius`; photos and panels use `--radius-card`.
+- Roman only. Sentence case, except Tarun's name in the hero and footer, which is set in large capitals.
+- Square corners: `--radius` and `--radius-card` are both 4px. Avatars stay round.
+
+## Design references
+
+The owner chose two Refero styles: [14islands](https://styles.refero.design/style/139c4bee-396d-494c-baf0-fe211bf4928d) and [SVZ](https://styles.refero.design/style/4d4772a3-e1da-415f-a6d7-658dcefdcecd). Take layout from them, never their colours, fonts, code or images.
+
+- Used: a staggered display name with a short intro set off to one side, a full-width photo, photos in strict pairs, very large headings, wide section spacing, a muted "&", arrow links and an outlined header button.
+- Not used: their typefaces, SVZ's red, its serif italic and ornamental letter, 14islands' white canvas, and either guide's ban on filled buttons (the main invitation actions stay filled blue).
 - The company grid: 56px hairlines on the page and on the paper section (`--grid-*` tokens). `components/GridSpotlight.tsx` lights it near a mouse pointer, as the company site does. It is the one approved pointer effect, off for touch and reduced motion. Sections with a `--canvas-2` or blue fill have no static grid.
 - One flat blue band (the invitation) and one paper section (recognition). Blue otherwise marks actions and current state.
 - Use the official wordmark file for TarunSpeaks. Never retype or redraw it.
@@ -64,12 +72,11 @@ Name its job: feedback, spatial continuity, state, explanation, or a one-time fi
 
 | Motion | Where | How |
 |---|---|---|
-| Opening sequence, once per load | `.hero` | CSS keyframes `lift`, `draw`, `rise`, `wipe`, `settle` |
+| Opening sequence, once per load | `.hero` | CSS keyframes `lift`, `rise`, `wipe`, `settle` |
 | Section reveals, once | `data-reveal="rise"` or `"stagger"` | `components/Motion.tsx` sets `data-state`; 20px rise, 600ms, 60ms stagger |
 | Current story chapter | `data-chapter` | Observer sets `data-current` |
-| Story line and crowd photo | `.timeline`, `.room` | CSS scroll timelines inside `@supports` |
+| Story line | `.timeline` | CSS scroll timeline inside `@supports` |
 | Topic open and close | `.topics details` | `::details-content` and `interpolate-size`, 250ms |
-| Gallery position and arrows | `components/GalleryStrip.tsx` | Native scroll snap; progress bar uses `scaleX` |
 | Silent video clips | `components/Clip.tsx` | Plays only on screen; no visible button (owner's request), the video itself is the play or pause control; reduced motion waits for the visitor; native controls without JavaScript |
 | Client logo rows | `components/Clients.tsx` | Two CSS rows in opposite directions; pause button, pauses on hover and focus; still grid for reduced motion or no JavaScript. Approved exception to the no-looping rule, matching the company site |
 | Press and hover feedback | buttons, nav, topics | `scale(0.97)` on press, 160ms |
@@ -96,9 +103,10 @@ Use only real footage of Tarun that the project owns (`public/videos/`). The blo
 
 ## Known traps
 
-- A tight overflow mask clips descenders: the "j" in "Makhija" was cut. Keep the bottom padding on `.hero .line` and look at the rendered letters.
+- A tight overflow mask clips letters. The name is in capitals; if its case, size or line height changes, look at the rendered letters, especially the "J".
+- The hero name is sized by width and height (`min(16.4vw, 28svh, 17rem)`), and the wide-screen intro uses the same value. Change both together.
+- The hero photo crop (`object-position`) keeps Tarun's head in frame. Check it after changing the photo or its height.
 - Very tight letter spacing on large type can merge letters. Read the headline in a screenshot.
-- Full-bleed rows need the same left inset as the headings (`--inset` on `.strip`).
 
 ## Verify
 
@@ -114,6 +122,6 @@ Then check in a real browser at 1440, 390 and 320px:
 2. Jump to `#invite` from the top: it is visible.
 3. With reduced motion, and again without JavaScript: no content is hidden.
 4. No console errors, sideways page scroll, broken images or tap targets under 44px.
-5. Topics work by keyboard; gallery arrows disable at each end; submitting the form creates the expected email draft.
+5. Topics work by keyboard; each photo pair lines up on wide screens and stacks on phones; submitting the form creates the expected email draft.
 6. Look at screenshots. Passing checks does not show the page looks right.
 7. Judge feel by watching it, ideally on a real phone. Screenshots cannot show smoothness. Say what was not tested.
