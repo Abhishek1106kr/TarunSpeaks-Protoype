@@ -48,7 +48,9 @@ export function GridSpotlight() {
       pointerX = event.clientX
       pointerY = event.clientY
       hasPointer = true
-      root.style.opacity = '1'
+      // A photograph with its own fine grid takes over while the pointer is on it.
+      const hasOwnGrid = event.target instanceof Element && event.target.closest('[data-tiny-grid]')
+      root.style.opacity = hasOwnGrid ? '0' : '1'
       requestUpdate()
     }
 
