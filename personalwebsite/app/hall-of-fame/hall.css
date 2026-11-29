@@ -1,0 +1,111 @@
+/* Hall of fame. Motion here is either a one-time entrance, tied to the reader's own scrolling, or a
+   direct answer to a click. Everything is visible without JavaScript and with reduced motion. */
+
+/* Opening: a wall of photographs behind the title. */
+.hall-hero { position: relative; display: grid; place-items: center; height: calc(100svh - var(--bar)); min-height: 32rem; overflow: hidden; view-timeline: --hall-hero block; }
+.mosaic { position: absolute; inset: -6% 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding-inline: 10px; }
+.mosaic-column { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mosaic-column span { position: relative; overflow: hidden; border-radius: var(--radius-card); background: var(--surface); }
+.mosaic-column img { object-fit: cover; object-position: 50% 25%; }
+/* A flat veil keeps the title readable over any photograph. */
+.hall-hero::after { content: ''; position: absolute; inset: 0; background: rgb(8 11 16 / 0.66); pointer-events: none; }
+.hall-title { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding-inline: var(--gutter); text-align: center; }
+.hall-title h1 { font-size: clamp(3.5rem, min(15vw, 24svh), 12rem); line-height: 1; letter-spacing: -0.045em; }
+.hall-title .line { display: block; overflow: hidden; padding: 0 0.06em 0.12em; margin-bottom: -0.12em; }
+.hall-title .line > span { display: block; }
+.hall-title p { max-width: 32ch; font-size: clamp(1.15rem, 1.8vw, 1.5rem); text-wrap: balance; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mosaic-column span { animation: tile-in 900ms var(--ease-in-out) calc(var(--order) * 55ms) both; }
+  .mosaic-column img { animation: tile-settle 1500ms var(--ease-out) calc(var(--order) * 55ms) both; }
+  .hall-title .line > span { animation: lift 900ms var(--ease-out) 520ms both; }
+  .hall-title .line + .line > span { animation-delay: 620ms; }
+  .hall-title p { animation: rise 600ms var(--ease-out) 980ms both; }
+  .hall-title .button { animation: rise 600ms var(--ease-out) 1060ms both; }
+}
+@keyframes tile-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tile-settle { from { transform: scale(1.18); } }
+
+/* Recognition: plaques that stack as the reader scrolls, using ordinary sticky positioning. */
+/* A flex column, not a grid: a sticky item can only travel inside its own grid row. */
+.plaques { display: flex; flex-direction: column; gap: clamp(1rem, 4vh, 2.5rem); }
+.plaques li { position: sticky; top: calc(var(--bar) + 1.25rem + var(--order) * 0.85rem); }
+.plaque { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 1rem 3rem; min-height: clamp(13rem, 34vh, 19rem); padding: clamp(1.5rem, 4vw, 3.5rem); overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.plaque::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--brand-bright); transform-origin: left; }
+.plaque-year { color: var(--brand-text); font: 600 clamp(3.5rem, 10vw, 8.5rem)/1 var(--primary); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.plaque h3 { font-size: clamp(1.4rem, 3vw, 2.5rem); line-height: 1.2; }
+.plaque h3 + p { margin-top: 0.75rem; color: var(--fg-2); font-size: 1.1rem; }
+.plaque::before, .plaque-year { transition: transform 800ms var(--ease-out), opacity 700ms var(--ease-out); }
+.plaque[data-state="waiting"]::before { transform: scaleX(0); transition: none; }
+.plaque[data-state="waiting"] .plaque-year { opacity: 0; transform: translateY(0.35em); transition: none; }
+
+/* Stages: each photograph opens from an inset frame to full width as it is scrolled into view. */
+.scene { position: relative; }
+.scene-frame { position: relative; height: clamp(22rem, 86svh, 54rem); overflow: hidden; view-timeline: --scene block; }
+.scene-frame > img { object-fit: cover; }
+.scene figcaption { position: absolute; inset: auto 0 0; padding: 8rem var(--gutter) clamp(1.5rem, 4vw, 3rem); background: linear-gradient(transparent, rgb(8 11 16 / 0.94)); pointer-events: none; }
+.scene figcaption p { margin-top: 0.5rem; color: var(--fg-2); }
+.scene + .scene { margin-top: 10px; }
+
+/* Photo wall: columns of true shapes, so nothing is cropped. */
+.wall-section { padding-block: var(--section); background: var(--canvas-2); }
+.wall-filters { margin-bottom: 1.5rem; }
+.wall { columns: 4; column-gap: 10px; padding-inline: 10px; }
+.wall li { break-inside: avoid; margin-bottom: 10px; }
+.wall a { display: block; border-radius: var(--radius-card); text-decoration: none; cursor: zoom-in; }
+.wall-frame { display: block; overflow: hidden; border-radius: var(--radius-card); background: var(--surface); }
+.wall-frame img { width: 100%; height: auto; transition: transform 600ms var(--ease-out); }
+.wall-caption { display: block; padding: 0.5rem 0.2rem 0.4rem; color: var(--fg-2); font-size: 0.92rem; line-height: 1.35; }
+@media (hover: hover) and (pointer: fine) {
+  .wall a:hover .wall-frame img { transform: scale(1.05); }
+  .wall a:hover .wall-caption { color: var(--fg); }
+}
+.wall-frame { transition: clip-path 900ms var(--ease-in-out); clip-path: inset(0 0 0 0); }
+.wall li[data-state="waiting"] .wall-frame { clip-path: inset(0 0 100% 0); transition: none; }
+
+/* Viewer */
+.viewer { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: clamp(0.75rem, 3vw, 2rem); background: rgb(8 11 16 / 0.97); color: var(--fg); border: 0; }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; }
+.viewer::backdrop { background: rgb(8 11 16 / 0.9); }
+.viewer figure { display: flex; min-height: 0; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; pointer-events: none; }
+.viewer img { width: auto; height: auto; max-width: 100%; min-height: 0; flex: 0 1 auto; object-fit: contain; border-radius: var(--radius-card); view-transition-name: hall-photo; pointer-events: auto; touch-action: pan-y; user-select: none; }
+.viewer figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1rem; text-align: center; }
+.viewer figcaption span { color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.viewer-controls { display: flex; justify-content: center; gap: 0.75rem; }
+.viewer-controls button { min-width: 3.25rem; min-height: 3.25rem; padding: 0 1.25rem; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: var(--radius); font: 600 1rem/1 var(--secondary); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .viewer-controls button:hover { background: var(--brand); border-color: var(--brand); } }
+body:has(.viewer[open]) { overflow: hidden; }
+::view-transition-group(*) { animation-duration: 450ms; animation-timing-function: var(--ease-in-out); }
+
+.hall-next { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center; }
+.button-light { background: var(--fg); color: var(--ink); }
+
+/* Scroll-linked motion, only where the browser supports it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Neighbouring columns drift in opposite directions as the opening scrolls away. */
+    .mosaic-column { animation: drift-up linear both; animation-timeline: --hall-hero; animation-range: exit 0% exit 100%; }
+    .mosaic-column:nth-child(even) { animation-name: drift-down; }
+    .hall-title { animation: title-leave linear both; animation-timeline: --hall-hero; animation-range: exit 0% exit 85%; }
+    .scene-frame { animation: scene-open linear both; animation-timeline: --scene; animation-range: entry 5% cover 48%; }
+    .scene-frame > img { animation: scene-zoom linear both; animation-timeline: --scene; }
+  }
+}
+@keyframes drift-up { to { transform: translateY(-7%); } }
+@keyframes drift-down { to { transform: translateY(7%); } }
+@keyframes title-leave { to { transform: translateY(-3rem); opacity: 0; } }
+@keyframes scene-open { from { clip-path: inset(9% 7% 9% 7% round 4px); } to { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes scene-zoom { from { transform: scale(1.16); } to { transform: scale(1); } }
+
+@media (max-width: 1100px) { .wall { columns: 3; } }
+@media (max-width: 860px) {
+  .hall-title h1 { font-size: clamp(3.5rem, min(23vw, 16svh), 9rem); }
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mosaic-column:nth-child(n + 3) { display: none; }
+  .scene-frame { height: clamp(20rem, 66svh, 36rem); }
+  .plaque { grid-template-columns: minmax(0, 1fr); align-content: center; }
+}
+@media (max-width: 640px) { .wall { columns: 2; } }
+/* On short screens stacked cards would cover each other's text, so they simply scroll. */
+@media (max-height: 640px) { .plaques li { position: static; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

@@ -96,6 +96,7 @@ export const story = [
   {
     marker: 'Now',
     title: 'I lead TarunSpeaks',
+    href: contact.companySite,
     body: 'As Chief Educator and Founder, I train and consult with teams. The work now includes helping them put AI tools to use.',
   },
 ]

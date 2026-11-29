@@ -1,25 +1,16 @@
 'use client'
 
 import Image from 'next/image'
-import { useState, useSyncExternalStore } from 'react'
+import { useState } from 'react'
 import { type Client, clients, type SectorId, sectors } from '../data/clients'
 import { contact } from '../data/content'
 
 // Port of the company site's client section (nextjs/components/blocks/ClientEcosystem.tsx).
 type Filter = SectorId | 'all'
 
-const MOBILE_INITIAL = 12
 const curated = clients.filter((client) => client.curated)
 const midpoint = Math.ceil(curated.length / 2)
 const rows = [curated.slice(0, midpoint), curated.slice(midpoint)]
-const motionQuery = '(prefers-reduced-motion: no-preference)'
-
-function subscribe(onStoreChange: () => void) {
-  const media = window.matchMedia(motionQuery)
-  media.addEventListener('change', onStoreChange)
-  return () => media.removeEventListener('change', onStoreChange)
-}
-
 // Gives every logo roughly the same visual area, so crests and long wordmarks read at similar weight.
 function logoSize(client: Client) {
   const { width, height } = client.colorLogo ?? client.logo!
@@ -51,15 +42,10 @@ function Tile({ client, duplicate = false, eager = false }: { client: Client; du
 
 export function Clients() {
   const [filter, setFilter] = useState<Filter>('all')
-  const [expanded, setExpanded] = useState(false)
-  const [paused, setPaused] = useState(false)
-  // False on the server, so the page starts as a still grid and works without JavaScript.
-  const motionAllowed = useSyncExternalStore(subscribe, () => window.matchMedia(motionQuery).matches, () => false)
-
-  const pool = filter === 'all' ? clients : clients.filter((client) => client.sector === filter)
-  const visible = filter === 'all' && !expanded ? curated : pool
-  const trim = !expanded && visible.length > MOBILE_INITIAL
-  const scrolling = filter === 'all' && !expanded && motionAllowed
+  // "All industries" shows a curated selection; each industry filter shows its full list.
+  // The rows are in the first HTML, so the page never changes height after loading. CSS stills them
+  // into a wrapped grid for reduced motion.
+  const visible = filter === 'all' ? curated : clients.filter((client) => client.sector === filter)
   const options: { id: Filter; label: string }[] = [{ id: 'all', label: 'All industries' }, ...sectors]
 
   return (
@@ -67,7 +53,7 @@ export function Clients() {
       <div className="wrap">
         <div className="filters" role="group" aria-label="Filter organisations by industry">
           {options.map((option) => (
-            <button key={option.id} type="button" aria-pressed={filter === option.id} onClick={() => { setFilter(option.id); setExpanded(false) }}>
+            <button key={option.id} type="button" aria-pressed={filter === option.id} onClick={() => setFilter(option.id)}>
               {option.label}
               <span>{option.id === 'all' ? clients.length : clients.filter((client) => client.sector === option.id).length}</span>
             </button>
@@ -75,8 +61,8 @@ export function Clients() {
         </div>
       </div>
 
-      {scrolling ? (
-        <div className="marquee" data-paused={paused || undefined}>
+      {filter === 'all' ? (
+        <div className="marquee">
           {rows.map((row, rowIndex) => (
             <div className="marquee-row" key={rowIndex}>
               <div className="marquee-track">
@@ -91,17 +77,11 @@ export function Clients() {
           ))}
         </div>
       ) : (
-        <ul className={`logo-grid wrap${trim ? ' logo-grid-trim' : ''}`}>
+        <ul className="logo-grid wrap">
           {visible.map((client) => <li key={client.name}><Tile client={client} /></li>)}
         </ul>
       )}
 
-      <div className="wrap clients-foot">
-        {scrolling && <button type="button" className="text-button" onClick={() => setPaused((value) => !value)}>{paused ? 'Resume scrolling' : 'Pause scrolling'}</button>}
-        {filter === 'all' && <button type="button" className="text-button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? 'Show a selection' : `View all ${clients.length} organisations`}</button>}
-        {filter !== 'all' && trim && <button type="button" className="text-button only-phone" onClick={() => setExpanded(true)}>View all {visible.length} in this industry</button>}
-        <p>Named organisations are a selection; the overall figure is 300+ brands across 15+ industries.</p>
-      </div>
     </>
   )
 }

@@ -71,13 +71,43 @@ Name its job: feedback, spatial continuity, state, explanation, or a one-time fi
 | Topic open and close | `.topics details` | `::details-content` and `interpolate-size`, 250ms |
 | Gallery position and arrows | `components/GalleryStrip.tsx` | Native scroll snap; progress bar uses `scaleX` |
 | Silent video clips | `components/Clip.tsx` | Plays only on screen; no visible button (owner's request), the video itself is the play or pause control; reduced motion waits for the visitor; native controls without JavaScript |
-| Client logo rows | `components/Clients.tsx` | Two CSS rows in opposite directions; pause button, pauses on hover and focus; still grid for reduced motion or no JavaScript. Approved exception to the no-looping rule, matching the company site |
+| Client logo rows | `components/Clients.tsx` | Two CSS rows in opposite directions; pauses on hover and focus; no buttons or note under it (owner's request); CSS alone stills them into a grid for reduced motion. Keep them in the server HTML: swapping layouts after load broke links to `#invite`. Approved exception to the no-looping rule, matching the company site |
+| Format drawings | `components/FormatVisual.tsx` | Owner's request: SVG drawing per format that builds on hover or keyboard focus; touch screens show it fully and build once; reduced motion shows the finished drawing. Draw only what the description says |
 | Tiny cursor grid on the crowd photo | `components/TinyGrid.tsx` | Canvas, 18px squares, 150px reach, 650ms trail; the page spotlight hides over it. Owner's request. Off for touch and reduced motion; keep it to this one photo unless asked |
 | Press and hover feedback | buttons, nav, topics | `scale(0.97)` on press, 160ms |
 
+## Hall of fame (`/hall-of-fame`)
+
+Owner asked for a media-heavy, richly animated page. Styles are in `app/hall-of-fame/hall.css`.
+
+The owner prefers this design. A later "How close I get" tour with a programme-style awards list was rejected, so do not bring it back unasked.
+
+| Motion | How |
+|---|---|
+| Opening photo mosaic and title | One-time CSS stagger; columns drift in opposite directions on the reader's scroll |
+| Recognition plaques | Native sticky stacking; rule and year enter once |
+| Stage photographs | Scroll timeline opens an inset frame to full width |
+| Photo wall | `data-reveal="wipe"`; filters and the viewer use view transitions (`components/PhotoWall.tsx`) |
+
+- No award photographs are held, so never pair an unrelated photo with an award.
+- `data/hall.ts` records each photo's manifest key. Name a client only where `nextjs/data/images.profile.ts` supports it. Leave out photos with third-party watermarks.
+- The viewer must keep: arrows, swipe, Escape, click outside, focus return, and a plain image link without JavaScript.
+
+## SEO
+
+`data/seo.ts` holds page titles, descriptions, canonical addresses and structured data. Set `NEXT_PUBLIC_SITE_URL` to the real domain. Use `pageMetadata()` on a new page and add it to `data/nav.ts` so the sitemap includes it.
+
+## Navigation
+
+`data/nav.ts` defines pages and sections once; `components/SiteHeader.tsx` and `Footer.tsx` read it. Add a section there when adding one to a page. Desktop (1100px and up) shows this page's sections, with the current one underlined, and a link to the other page. Narrower screens use the menu dialog.
+
+## TarunSpeaks
+
+The owner wants tarunspeaks.in highlighted. Keep `CompanyFeature` high on the home page, link every "TarunSpeaks" mention in body copy (`.brand-link`), and keep the header, menu and footer links. Company wording must come from `nextjs/data/company.ts`.
+
 ## Client logos
 
-`data/clients.ts` and `public/images/clients*` are unchanged copies from `nextjs/`. Update the company site first, then copy. Keep the supplied names and groupings, never add or redraw a logo, and keep the note that the named list is a selection.
+`data/clients.ts` and `public/images/clients*` are unchanged copies from `nextjs/`. Update the company site first, then copy. Keep the supplied names and groupings, never add or redraw a logo. Do not add back the pause, view-all or selection-note row the owner removed.
 
 ## Video
 

@@ -1,12 +1,20 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { GridSpotlight } from '../components/GridSpotlight'
 import { Clients } from '../components/Clients'
 import { Clip } from '../components/Clip'
+import { CompanyFeature } from '../components/CompanyFeature'
+import { FormatVisual } from '../components/FormatVisual'
+import { Footer } from '../components/Footer'
 import { GalleryStrip } from '../components/GalleryStrip'
 import { InviteForm } from '../components/InviteForm'
 import { Motion } from '../components/Motion'
+import { SiteHeader } from '../components/SiteHeader'
+import { StructuredData } from '../components/StructuredData'
 import { TinyGrid } from '../components/TinyGrid'
-import { advisory, contact, formats, recognitions, socials, stats, story, testimonials, topics } from '../data/content'
+import { advisory, contact, formats, recognitions, stats, story, testimonials, topics } from '../data/content'
+import { pageMetadata } from '../data/seo'
 
 // Captions name a client or place only where the photo's origin is documented.
 const gallery = [
@@ -18,28 +26,17 @@ const gallery = [
   { src: '/images/photo-keynote-hall.webp', width: 1800, height: 1020, alt: 'Tarun on a wide auditorium stage in front of three screens', caption: 'Keynote stage' },
 ]
 
-const nav = [
-  { href: '#clients', label: 'Clients' },
-  { href: '#topics', label: 'Topics' },
-  { href: '#stage', label: 'On stage' },
-  { href: '#story', label: 'Story' },
-  { href: '#consulting', label: 'Consulting' },
-]
+export const metadata: Metadata = pageMetadata('/')
 
 export default function Page() {
   return (
     <>
+      <StructuredData path="/" />
       <Motion />
       <GridSpotlight />
       <a className="skip" href="#main">Skip to content</a>
 
-      <header className="bar">
-        <a className="wordmark" href="#top">Tarun Makhija</a>
-        <nav aria-label="Sections">
-          {nav.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
-        </nav>
-        <a className="button button-brand button-small" href="#invite">Invite me</a>
-      </header>
+      <SiteHeader path="/" />
 
       <main id="main">
         <section className="hero" id="top">
@@ -48,7 +45,7 @@ export default function Page() {
               <span className="line"><span>Tarun</span></span>{' '}
               <span className="line"><span>Makhija</span></span>
             </h1>
-            <p>I’m an IT engineer turned educator. I train, speak and consult.</p>
+            <p>I’m an IT engineer turned educator. I train, speak and consult, and I lead <a className="brand-link" href={contact.companySite}>TarunSpeaks</a>.</p>
             <div className="actions">
               <a className="button button-brand" href="#invite">Invite me to speak</a>
               <a className="button button-line" href="#consulting">Work with me</a>
@@ -70,6 +67,8 @@ export default function Page() {
           </dl>
         </section>
 
+        <CompanyFeature />
+
         <figure className="room" data-tiny-grid>
           <Image src="/images/session-hands-raised.webp" alt="A speaker with both arms raised, facing an auditorium of people with their hands up" width={800} height={533} sizes="100vw" />
           <TinyGrid />
@@ -79,7 +78,7 @@ export default function Page() {
         <section className="section clients" id="clients" aria-labelledby="clients-title">
           <div className="heading wrap" data-reveal="rise">
             <h2 id="clients-title">Organisations I’ve worked with</h2>
-            <p>Through training, consulting and TarunSpeaks.</p>
+            <p>Through training, consulting and <a className="brand-link" href={contact.companySite}>TarunSpeaks</a>.</p>
           </div>
           <Clients />
         </section>
@@ -87,7 +86,6 @@ export default function Page() {
         <section className="section wrap" id="topics" aria-labelledby="topics-title">
           <div className="heading" data-reveal="rise">
             <h2 id="topics-title">What I talk about</h2>
-            <p>Open a topic to see who it is for.</p>
           </div>
           <div className="topics">
             {topics.map((topic, index) => (
@@ -114,7 +112,9 @@ export default function Page() {
           </div>
           <ul className="formats" data-reveal="stagger">
             {formats.map((format) => (
-              <li key={format.title}>
+              /* Focusable so that keyboard users can play the drawing too. */
+              <li key={format.title} tabIndex={0}>
+                <FormatVisual title={format.title} />
                 <h3>{format.title}</h3>
                 <p>{format.body}</p>
               </li>
@@ -125,7 +125,6 @@ export default function Page() {
         <section className="stage" id="stage" aria-labelledby="stage-title">
           <div className="heading wrap" data-reveal="rise">
             <h2 id="stage-title">On stage and in the room</h2>
-            <p>Two short clips without sound, then photographs.</p>
           </div>
           <div className="clips wrap" data-reveal="stagger">
             <Clip className="clip-wide" src="/videos/hero-session-loop.mp4" poster="/videos/hero-session-loop-poster.jpg" label="Tarun leading a session in front of a seated audience. No sound." caption="Leading a live session" />
@@ -150,10 +149,11 @@ export default function Page() {
           </div>
           <ol className="timeline">
             {story.map((chapter) => (
-              <li key={chapter.title} data-chapter>
+              <li key={chapter.title} data-chapter className={chapter.href ? 'chapter-company' : undefined}>
                 <p className="marker">{chapter.marker}</p>
-                <h3>{chapter.title}</h3>
+                <h3>{chapter.href ? <a href={chapter.href}>{chapter.title}</a> : chapter.title}</h3>
                 <p>{chapter.body}</p>
+                {chapter.href && <a className="button button-brand button-small" href={chapter.href}>Visit tarunspeaks.in <span aria-hidden="true">↗</span></a>}
               </li>
             ))}
           </ol>
@@ -171,6 +171,7 @@ export default function Page() {
                 </li>
               ))}
             </ul>
+            <Link className="button button-brand hall-link" href="/hall-of-fame">See the hall of fame</Link>
           </div>
         </section>
 
@@ -221,19 +222,7 @@ export default function Page() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="wrap">
-          <p className="footer-name">Tarun Makhija</p>
-          <a className="footer-brand" href={contact.companySite}>
-            <span>Founder of</span>
-            <Image src="/images/tarunspeaks-logo.webp" alt="TarunSpeaks" width={300} height={53} />
-          </a>
-          <ul>
-            {socials.map((social) => <li key={social.label}><a href={social.href} rel="me noopener">{social.label}</a></li>)}
-            <li><a href={contact.companySite}>TarunSpeaks</a></li>
-          </ul>
-        </div>
-      </footer>
+      <Footer />
     </>
   )
 }
