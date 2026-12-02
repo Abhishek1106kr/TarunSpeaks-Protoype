@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# TarunSpeaks
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Website for TarunSpeaks, a corporate training, consulting and AI capability company. The goal of the site is qualified B2B enquiries.
 
-Currently, two official plugins are available:
+## Repository layout
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Path | What it is |
+|---|---|
+| `nextjs/` | **The live site** (Next.js 16 App Router, TypeScript, Tailwind v4). All new work goes here. |
+| `personalwebsite/` | Tarun Makhija's portfolio, a separate Next.js app. Isolated from the live site. |
+| `src/`, `index.html`, `vite.config.ts`, root `package.json`, `vercel.json`, `e2e/`, `public/` | The legacy Vite site. Kept as is. Do not edit. |
+| `docs/` | Project documentation. See below. |
+| `.claude/skills/` | Project skills, including the visual QA scripts. |
+| `Company Profile - TarunSpeaks '26 (2).pdf` | Primary source of truth for facts ("profile p.N"). |
 
-## React Compiler
+## Run the live site
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd nextjs
+npm install
+npx next dev -p 3100
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Checks, from `nextjs/`: `npm run typecheck`, `npm run lint`, `npm run build`.
+
+## Documentation
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the live site is built
+- [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md): every directory explained
+- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): workflow, conventions, checks
+- [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md): environment variables
+- [docs/UX.md](docs/UX.md): the conversion brief the site is built against
+- [CONTRIBUTING.md](CONTRIBUTING.md): contribution rules
+- `docs/archive/`: old migration notes and a saved export of the previous site
+
+See `CLAUDE.md` for the brand, factual-integrity and attribution rules that apply to every contributor.

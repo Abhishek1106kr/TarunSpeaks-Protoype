@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { SectionHeader } from '../ui/SectionHeader'
 
-// "Choose your objective" (UX.md §3): five real offers, phrased as the buyer's goal. Each goes to the page
+// "Choose your objective" (docs/UX.md §3): five real offers, phrased as the buyer's goal. Each goes to the page
 // that answers it, with a direct route to an enquiry pre-set to the right interest. No quiz, no scoring.
 const objectives = [
   { goal: 'Build AI capability across my organisation', who: 'CHROs, L&D, founders', page: '/programs#ai-tools-for-productivity-and-marketing', pageLabel: 'AI programs', interest: 'ai' },

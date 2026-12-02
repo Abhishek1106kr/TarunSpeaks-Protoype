@@ -1,4 +1,4 @@
-// Conversion events (UX.md §11). The site has NO analytics connected yet: `track` forwards to Google tag
+// Conversion events (docs/UX.md §11). The site has NO analytics connected yet: `track` forwards to Google tag
 // (`window.gtag`) or a GTM `dataLayer` only if one is present on the page, and is otherwise a no-op.
 // Nothing is sent anywhere until an analytics provider is added — see .claude/skills/analytics-measurement.
 //

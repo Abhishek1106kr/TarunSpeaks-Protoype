@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
-// Buyer journey (UX.md): proposition + evidence → choose an objective → what you can commission →
+// Buyer journey (docs/UX.md): proposition + evidence → choose an objective → what you can commission →
 // the eight programs → proof → how the work runs → client ecosystem → the practitioner → FAQ → invitation.
 const homeFaqs = ['Who are the programs designed for?', 'Can a program be designed for our roles and industry?', 'How long are your programs?', 'What happens after we submit an enquiry?', 'How do we start?']
   .map((question) => faqs.find((faq) => faq.question === question)!)

@@ -18,8 +18,9 @@ Help visitors understand the offer, trust the company, find the right service, a
   - `nextjs/data/` — every fact, figure, program, case study and client, each with a source comment. Pages import from here; never hard-code a figure in a component.
   - `nextjs/public/images/profile/` and `nextjs/public/images/clients/` — photography and client logos extracted from the company profile.
 - Repo root (`src/`, `index.html`, `vite.config.ts`, root `vercel.json`) — the **legacy Vite site**. Root `vercel.json` still deploys it; to ship `nextjs/`, set the Vercel project's Root Directory to `nextjs`.
+- `docs/` — architecture, structure, development and environment docs; `docs/archive/` holds old migration notes.
 - `Company Profile - TarunSpeaks '26 (2).pdf` — primary source of truth (cite as "profile p.N").
-- `UX.md` — the conversion brief the site is built against.
+- `docs/UX.md` — the conversion brief the site is built against.
 - `.claude/skills/` — project skills (brand-system, frontend-design, b2b-conversion, enquiry-ux, analytics-measurement, motion-design, journey-animation, case-study-design, responsive-accessibility, seo-performance, visual-qa).
 
 Commands (run in `nextjs/` unless noted):
