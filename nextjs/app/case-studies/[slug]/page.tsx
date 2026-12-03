@@ -159,7 +159,7 @@ export default async function Page({ params }: PageProps<'/case-studies/[slug]'>
                 <ul className="mt-3 border-t border-line">
                   {programs.map((program) => (
                     <li key={program.slug} className="border-b border-line">
-                      <Link href={`/programs#${program.slug}`} className="group flex min-h-14 items-center justify-between gap-4 py-3">
+                      <Link href={`/programs/${program.slug}`} className="group flex min-h-14 items-center justify-between gap-4 py-3">
                         <span>
                           <span className="block font-primary text-[1rem] font-medium leading-snug group-hover:text-brand-text">{program.title}</span>
                           <span className="nums mt-0.5 block text-[0.88rem] text-fg-3">{program.duration}</span>

@@ -69,6 +69,7 @@ export const navLinks: NavLink[] = [
       { label: 'Speaking', to: '/speaking' },
     ],
   },
+  { label: 'Courses', to: '/courses' },
   { label: 'Case Studies', to: '/case-studies' },
   { label: 'Insights', to: '/insights' },
   { label: 'About', to: '/about' },

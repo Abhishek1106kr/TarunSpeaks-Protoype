@@ -25,7 +25,10 @@ function usePrefill(initialRequest?: RequestValue) {
     ? interestParam
     : program ? (program.category === 'AI capability' ? 'ai' : 'training') : ''
   const caseSlug = params.get('case')
-  const message = program
+  const course = params.get('course')
+  const message = course === 'rmdm'
+    ? 'I’d like to know more about the RMDM 90-day marketing course: the next cohort, the syllabus and the application process.'
+    : program
     ? `We’re interested in the “${program.title}” program for our team.`
     : caseSlug ? 'We have a challenge similar to one of your case studies and would like to discuss it.' : ''
   const requestParam = params.get('request')

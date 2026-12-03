@@ -10,6 +10,7 @@ type FooterLink = { label: string; to?: string; href?: string }
 
 const workLinks: FooterLink[] = [
   { label: 'Programs', to: '/programs' },
+  { label: 'Courses', to: '/courses' },
   { label: 'Corporate Training', to: '/corporate-training' },
   { label: 'Consulting & AI', to: '/consulting' },
   { label: 'Keynotes & Speaking', to: '/speaking' },

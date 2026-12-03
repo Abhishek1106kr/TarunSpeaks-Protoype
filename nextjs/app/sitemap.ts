@@ -1,11 +1,14 @@
 import type { MetadataRoute } from 'next'
 import { articles } from '../data/articles'
 import { caseStudies } from '../data/caseStudies'
+import { programs } from '../data/programs'
 import { absoluteUrl } from '../lib/seo'
 
 const routes: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' }[] = [
   { path: '/', priority: 1, changeFrequency: 'monthly' },
   { path: '/programs', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/courses', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/courses/rmdm', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/corporate-training', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/consulting', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/case-studies', priority: 0.8, changeFrequency: 'monthly' },
@@ -14,6 +17,7 @@ const routes: { path: string; priority: number; changeFrequency: 'weekly' | 'mon
   { path: '/services', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/insights', priority: 0.6, changeFrequency: 'weekly' },
   { path: '/contact', priority: 0.7, changeFrequency: 'monthly' },
+  ...programs.map((program) => ({ path: `/programs/${program.slug}`, priority: 0.8, changeFrequency: 'monthly' as const })),
   ...caseStudies.map((study) => ({ path: `/case-studies/${study.slug}`, priority: 0.7, changeFrequency: 'monthly' as const })),
 ]
 

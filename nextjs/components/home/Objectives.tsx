@@ -5,8 +5,8 @@ import { SectionHeader } from '../ui/SectionHeader'
 // "Choose your objective" (docs/UX.md §3): five real offers, phrased as the buyer's goal. Each goes to the page
 // that answers it, with a direct route to an enquiry pre-set to the right interest. No quiz, no scoring.
 const objectives = [
-  { goal: 'Build AI capability across my organisation', who: 'CHROs, L&D, founders', page: '/programs#ai-tools-for-productivity-and-marketing', pageLabel: 'AI programs', interest: 'ai' },
-  { goal: 'Improve sales or marketing capability', who: 'Sales & marketing leaders', page: '/programs#ai-tools-training-for-sales-teams', pageLabel: 'Sales & marketing programs', interest: 'training' },
+  { goal: 'Build AI capability across my organisation', who: 'CHROs, L&D, founders', page: '/programs/ai-tools-for-productivity-and-marketing', pageLabel: 'AI programs', interest: 'ai' },
+  { goal: 'Improve sales or marketing capability', who: 'Sales & marketing leaders', page: '/programs/ai-tools-training-for-sales-teams', pageLabel: 'Sales & marketing programs', interest: 'training' },
   { goal: 'Explore corporate training and workshops', who: 'CHROs, L&D leaders', page: '/corporate-training', pageLabel: 'Corporate training', interest: 'training' },
   { goal: 'Discuss consulting or implementation', who: 'Founders, business leaders', page: '/consulting', pageLabel: 'Consulting & AI', interest: 'consulting' },
   { goal: 'Book a keynote or speaking engagement', who: 'Event organisers', page: '/speaking', pageLabel: 'Keynotes', interest: 'keynote' },

@@ -30,7 +30,7 @@ const structuredData = [
         '@type': 'Course',
         name: program.title,
         description: program.summary,
-        url: absoluteUrl(`/programs#${program.slug}`),
+        url: absoluteUrl(`/programs/${program.slug}`),
         provider: { '@type': 'Organization', name: 'TarunSpeaks', sameAs: absoluteUrl('/') },
       },
     })),
@@ -90,6 +90,7 @@ export default function Page() {
 
                     <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
                       <Button to={`/contact?program=${program.slug}`} arrow track={`program:${program.slug}`}>Discuss this program</Button>
+                      <Link href={`/programs/${program.slug}`} className="link-arrow">Program details</Link>
                       {studies.length > 0 && (
                         <p className="text-[0.95rem] text-fg-2">
                           Delivered for{' '}

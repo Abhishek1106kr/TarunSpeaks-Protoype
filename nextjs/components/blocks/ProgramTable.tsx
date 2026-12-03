@@ -18,7 +18,7 @@ export function ProgramTable({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h
             <div className="grid gap-x-6 gap-y-2 py-6 lg:grid-cols-[3rem_minmax(0,1.15fr)_minmax(0,1.2fr)_minmax(0,0.8fr)_7rem] lg:items-baseline">
               <span className="nums font-primary text-[1rem] font-medium text-brand-text [.on-paper_&]:text-brand">{String(index + 1).padStart(2, '0')}</span>
               <Heading className="font-primary text-[1.25rem] leading-[1.2] font-medium tracking-[-0.015em]">
-                <Link href={`/programs#${program.slug}`} className="decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline group-hover:decoration-brand-bright [.on-paper_&]:group-hover:decoration-brand">
+                <Link href={`/programs/${program.slug}`} className="decoration-2 underline-offset-4 after:absolute after:inset-0 group-hover:underline group-hover:decoration-brand-bright [.on-paper_&]:group-hover:decoration-brand">
                   {program.title}
                 </Link>
               </Heading>
