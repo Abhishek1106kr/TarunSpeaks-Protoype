@@ -8,7 +8,8 @@
 .mosaic-column span { position: relative; overflow: hidden; border-radius: var(--radius-card); background: var(--surface); }
 .mosaic-column img { object-fit: cover; object-position: 50% 25%; }
 /* A flat veil keeps the title readable over any photograph. */
-.hall-hero::after { content: ''; position: absolute; inset: 0; background: rgb(8 11 16 / 0.66); pointer-events: none; }
+.hall-hero::after { content: ''; position: absolute; inset: 0; background: var(--veil); pointer-events: none; }
+.hall-title, .scene figcaption, .viewer { --fg: var(--on-brand); --fg-2: var(--on-brand-2); --fg-3: var(--on-brand-2); --line: color-mix(in srgb, var(--on-brand) 30%, transparent); color: var(--fg); }
 .hall-title { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding-inline: var(--gutter); text-align: center; }
 .hall-title h1 { font-size: clamp(3.5rem, min(15vw, 24svh), 12rem); line-height: 1; letter-spacing: -0.045em; }
 .hall-title .line { display: block; overflow: hidden; padding: 0 0.06em 0.12em; margin-bottom: -0.12em; }
@@ -43,7 +44,7 @@
 .scene { position: relative; }
 .scene-frame { position: relative; height: clamp(22rem, 86svh, 54rem); overflow: hidden; view-timeline: --scene block; }
 .scene-frame > img { object-fit: cover; }
-.scene figcaption { position: absolute; inset: auto 0 0; padding: 8rem var(--gutter) clamp(1.5rem, 4vw, 3rem); background: linear-gradient(transparent, rgb(8 11 16 / 0.94)); pointer-events: none; }
+.scene figcaption { position: absolute; inset: auto 0 0; padding: 8rem var(--gutter) clamp(1.5rem, 4vw, 3rem); background: linear-gradient(transparent, var(--veil-deep)); pointer-events: none; }
 .scene figcaption p { margin-top: 0.5rem; color: var(--fg-2); }
 .scene + .scene { margin-top: 10px; }
 
@@ -64,7 +65,7 @@
 .wall li[data-state="waiting"] .wall-frame { clip-path: inset(0 0 100% 0); transition: none; }
 
 /* Viewer */
-.viewer { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: clamp(0.75rem, 3vw, 2rem); background: rgb(8 11 16 / 0.97); color: var(--fg); border: 0; }
+.viewer { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: clamp(0.75rem, 3vw, 2rem); background: var(--veil-deep); border: 0; }
 .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; }
 .viewer::backdrop { background: rgb(8 11 16 / 0.9); }
 .viewer figure { display: flex; min-height: 0; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; pointer-events: none; }

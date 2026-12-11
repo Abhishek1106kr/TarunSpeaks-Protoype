@@ -1,21 +1,33 @@
 /* TarunSpeaks brand: black and rich blue, Poppins with DM Sans. Tokens mirror nextjs/app/globals.css. */
 
 :root {
-  color-scheme: dark;
-  --canvas: #080b10;
-  --canvas-2: #0d121b;
-  --surface: #131b28;
+  color-scheme: light;
+  /* Light theme: cool off-white ground, rich blue brand, near-black text. */
+  --canvas: #f5f7fb;
+  --canvas-2: #eaedf5;
+  --surface: #ffffff;
   --brand: #1526b4;
   --brand-bright: #2a3fd6;
-  --brand-text: #8e9bff;
-  --fg: #f5f7fb;
-  --fg-2: #aab5c7;
-  --fg-3: #8893a7;
-  --line: #273246;
-  --paper: #f2f1ec;
+  --brand-text: #1526b4;
+  --fg: #0b0f16;
+  --fg-2: #3f4757;
+  --fg-3: #5d6577;
+  --line: #d9deea;
+  /* Text that sits on the brand blue or on a darkened photograph. */
+  --on-brand: #f5f7fb;
+  --on-brand-2: #dfe3fb;
+  --veil: rgb(8 11 16 / 0.66);
+  --veil-deep: rgb(8 11 16 / 0.94);
+  --shadow-card: 0 24px 48px -28px rgb(8 11 16 / 0.55);
+  --shadow-face: 0 10px 24px -12px rgb(8 11 16 / 0.6);
+  /* Skeletons: the shape of what is loading, in the page's own greys. */
+  --skeleton: #e3e7f1;
+  --error: #b42318;
+  --skeleton-shine: #f5f7fb;
+  --paper: #e8ebfa;
   --ink: #0b0f16;
   --ink-2: #3f4757;
-  --paper-line: #d6d3ca;
+  --paper-line: #c9cfe6;
 
   --primary: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --secondary: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
@@ -27,10 +39,10 @@
   --radius: 0.3rem;
   --radius-card: 1.25rem;
 
-  /* The company site's 56px grid: the hairline colour, never a glow. */
+  /* The 56px grid: a faint blue hairline, never a glow. */
   --grid-size: 56px;
-  --grid-line: color-mix(in srgb, var(--line) 20%, transparent);
-  --grid-line-paper: color-mix(in srgb, var(--paper-line) 35%, transparent);
+  --grid-line: color-mix(in srgb, var(--brand) 7%, transparent);
+  --grid-line-paper: color-mix(in srgb, var(--paper-line) 45%, transparent);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -49,20 +61,20 @@ h1, h2, h3 { font-family: var(--primary); font-weight: 600; line-height: 1.12; l
 h2 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); }
 h3 { font-size: clamp(1.2rem, 1.8vw, 1.45rem); font-weight: 500; line-height: 1.3; }
 :focus-visible { outline: 2px solid var(--brand-text); outline-offset: 3px; }
-::selection { background: var(--brand-bright); color: var(--fg); }
+::selection { background: var(--brand-bright); color: var(--on-brand); }
 
 .wrap { width: min(100%, var(--measure)); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--section); }
 .heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .heading p { color: var(--fg-2); }
 
-.skip { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 30; padding: 0.75rem 1rem; background: var(--brand); color: var(--fg); translate: 0 -200%; }
+.skip { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 30; padding: 0.75rem 1rem; background: var(--brand); color: var(--on-brand); translate: 0 -200%; }
 .skip:focus { translate: 0 0; }
 
 /* Controls */
 .button { display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; padding: 0.75rem 1.5rem; border: 1px solid transparent; border-radius: var(--radius); font: 600 1rem/1.2 var(--secondary); text-align: center; text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease; }
 .button:active { transform: scale(0.97); }
-.button-brand { background: var(--brand); color: #fff; }
+.button-brand { background: var(--brand); color: var(--on-brand); }
 .button-line { border-color: color-mix(in srgb, currentColor 35%, transparent); }
 .button-small { min-height: 2.75rem; padding: 0.5rem 1.15rem; font-size: 0.95rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -114,9 +126,9 @@ body:has(.menu[open]) { overflow: hidden; }
 
 /* TarunSpeaks: the company is highlighted wherever it appears, and every mention leads to its site. */
 .brand-link { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--brand-bright); text-decoration-thickness: 3px; text-underline-offset: 0.22em; transition: background-color 160ms ease; }
-@media (hover: hover) and (pointer: fine) { .brand-link:hover { background: var(--brand); } }
+@media (hover: hover) and (pointer: fine) { .brand-link:hover { background: var(--brand); color: var(--on-brand); } }
 .bar-company { display: none; min-height: 2.75rem; align-items: center; gap: 0.35rem; padding: 0 0.9rem; border: 1px solid var(--brand-bright); border-radius: var(--radius); font-weight: 600; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
-@media (hover: hover) and (pointer: fine) { .bar-company:hover { background: var(--brand); } }
+@media (hover: hover) and (pointer: fine) { .bar-company:hover { background: var(--brand); color: var(--on-brand); } }
 /* The header has room for it only on wide screens; narrower ones have it in the menu. */
 @media (min-width: 1360px) { .bar-company { display: inline-flex; } }
 .company { background: var(--brand); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
@@ -178,15 +190,19 @@ body:has(.menu[open]) { overflow: hidden; }
 .room { position: relative; overflow: hidden; view-timeline: --room block; }
 .room img { width: 100%; height: clamp(20rem, 52vw, 44rem); object-fit: cover; object-position: 50% 30%; }
 .tiny-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.room figcaption { position: absolute; inset: auto 0 0; padding: 6rem var(--gutter) 2rem; background: linear-gradient(transparent, rgb(8 11 16 / 0.94)); font: 500 clamp(1.35rem, 2.8vw, 2.25rem)/1.3 var(--primary); text-align: center; text-wrap: balance; }
+.room figcaption { position: absolute; inset: auto 0 0; padding: 6rem var(--gutter) 2rem; background: linear-gradient(transparent, var(--veil-deep)); color: var(--on-brand); font: 500 clamp(1.35rem, 2.8vw, 2.25rem)/1.3 var(--primary); text-align: center; text-wrap: balance; }
+
+/* Blue bands carry light text; the form inside the invite band goes back to dark text. */
+.company, .invite, .menu-company { --fg: var(--on-brand); --fg-2: var(--on-brand-2); --fg-3: var(--on-brand-2); color: var(--fg); }
+.form { --fg: var(--ink); --fg-2: var(--ink-2); --fg-3: #5d6577; color: var(--fg); }
 
 /* Organisations: white tiles, because official marks are designed for white. */
 .clients { border-bottom: 1px solid var(--line); }
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-block: 1rem; border-block: 1px solid var(--line); }
 .filters button { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: transparent; color: var(--fg-2); border: 0; border-radius: var(--radius); font: 600 0.95rem/1.2 var(--secondary); text-align: left; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
 .filters button span { color: var(--fg-3); font-weight: 400; font-size: 0.85rem; }
-.filters button[aria-pressed="true"] { background: var(--brand); color: var(--fg); }
-.filters button[aria-pressed="true"] span { color: var(--fg); }
+.filters button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+.filters button[aria-pressed="true"] span { color: var(--on-brand); }
 @media (hover: hover) and (pointer: fine) { .filters button[aria-pressed="false"]:hover { background: var(--surface); color: var(--fg); } }
 .logo-item { display: block; border-radius: var(--radius); text-decoration: none; }
 .logo-tile { display: flex; height: 7rem; align-items: center; justify-content: center; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
@@ -194,7 +210,7 @@ body:has(.menu[open]) { overflow: hidden; }
 .logo-text { color: var(--ink); font: 500 1rem/1.3 var(--primary); text-align: center; }
 .logo-name { display: block; min-height: 2.5rem; padding-top: 0.4rem; color: var(--fg-2); font-size: 0.8rem; line-height: 1.3; text-align: center; opacity: 0; transition: opacity 200ms ease; }
 .logo-item:focus-visible .logo-name { opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .logo-item:hover .logo-name { opacity: 1; } a.logo-item:hover .logo-tile { border-color: var(--brand-bright); } }
+@media (hover: hover) and (pointer: fine) { .logo-item:hover .logo-name { opacity: 1; } a.logo-item:hover .logo-tile { border-color: var(--brand); } }
 .logo-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem 1rem; margin-top: 2.5rem; }
 /* A wide logo may be narrower than planned on a phone; it must keep its shape. */
 .logo-tile img { max-width: 100%; object-fit: contain; }
@@ -226,7 +242,7 @@ body:has(.menu[open]) { overflow: hidden; }
 .topics summary::-webkit-details-marker { display: none; }
 .topics summary h3 { font-size: clamp(1.25rem, 2.7vw, 2.15rem); transition: transform 200ms var(--ease-out); }
 .topics summary::after { content: '+'; flex: none; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid var(--line); border-radius: 50%; font: 400 1.6rem/1 var(--secondary); transition: transform 250ms var(--ease-out), background-color 160ms ease; }
-.topics details[open] summary::after { transform: rotate(45deg); background: var(--brand); border-color: var(--brand); }
+.topics details[open] summary::after { transform: rotate(45deg); background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 @media (hover: hover) and (pointer: fine) { .topics summary:hover h3 { transform: translateX(8px); } }
 .topics details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 250ms var(--ease-out), opacity 250ms var(--ease-out), content-visibility 250ms allow-discrete; }
 .topics details[open]::details-content { height: auto; opacity: 1; }
@@ -255,7 +271,7 @@ body:has(.menu[open]) { overflow: hidden; }
 .format-visual .fv-pop { transform-box: fill-box; transform-origin: center; }
 .format-visual .fv-draw { stroke-dasharray: 1; }
 @media (hover: hover) {
-  .format-visual :is(.fv-pop, .fv-draw, .fv-wave) { opacity: 0.22; transition: opacity 250ms ease; }
+  .format-visual :is(.fv-pop, .fv-draw, .fv-wave) { opacity: 0.5; transition: opacity 250ms ease; }
   .formats li:is(:hover, :focus-visible) .format-visual { border-color: var(--brand-bright); }
   .formats li:is(:hover, :focus-visible) .format-visual :is(.fv-pop, .fv-draw, .fv-wave) { opacity: 1; }
 }
@@ -287,7 +303,7 @@ body:has(.menu[open]) { overflow: hidden; }
 .strip-controls button { width: 3rem; height: 3rem; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 50%; font-size: 1.15rem; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease, opacity 160ms ease; }
 .strip-controls button:active:enabled { transform: scale(0.97); }
 .strip-controls button:disabled { opacity: 0.35; cursor: default; }
-@media (hover: hover) and (pointer: fine) { .strip-controls button:hover:enabled { background: var(--brand); border-color: var(--brand); } }
+@media (hover: hover) and (pointer: fine) { .strip-controls button:hover:enabled { background: var(--brand); border-color: var(--brand); color: var(--on-brand); } }
 
 /* Video. Column widths follow each clip's shape, so both frames end up the same height. */
 .clips { display: grid; grid-template-columns: minmax(0, 1.7778fr) minmax(0, 0.75fr); align-items: start; gap: 1rem; margin-bottom: 3rem; }
@@ -326,15 +342,23 @@ body:has(.menu[open]) { overflow: hidden; }
 .hall-link { margin-top: 2.25rem; }
 
 /* Quotes */
-.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(3rem, 6vw, 6rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
-.quotes figure { display: flex; flex-direction: column; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-.quotes figure:first-child { grid-column: 1 / -1; }
-.quotes blockquote { color: var(--fg-2); font: 400 clamp(1.05rem, 1.4vw, 1.2rem)/1.7 var(--primary); }
-.quotes figure:first-child blockquote { max-width: 40ch; color: var(--fg); font-size: clamp(1.4rem, 2.8vw, 2.25rem); line-height: 1.45; }
-.quotes figcaption { display: flex; align-items: center; gap: 0.9rem; }
-.quotes figcaption img { border-radius: 50%; }
-.quotes figcaption span { display: flex; flex-direction: column; color: var(--fg-3); font-size: 0.95rem; }
-.quotes strong { color: var(--fg); font-size: 1.05rem; }
+/* Testimonials: white cards on the brand blue, staggered left and right, each face sitting over its card's top edge. */
+.words {
+  background-color: var(--brand);
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--on-brand) 8%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--on-brand) 8%, transparent) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  color: var(--on-brand);
+}
+.quotes { display: flex; flex-direction: column; gap: clamp(3.5rem, 6vw, 4.5rem); margin-top: clamp(4rem, 7vw, 5.5rem); }
+.quotes figure { position: relative; display: flex; flex-direction: column; gap: 1.25rem; width: min(100%, 40rem); padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem) clamp(1.75rem, 3vw, 2.5rem); background: var(--surface); color: var(--ink); border-radius: 2rem; box-shadow: var(--shadow-card); }
+.quotes figure:nth-child(odd) { margin-left: auto; }
+/* The face rises out of the card; the name and role stay inside it, beside the face. */
+.quotes figcaption { display: flex; min-height: 3.25rem; align-items: center; padding-left: calc(6rem + 1.25rem); }
+.quote-face { position: absolute; top: -3rem; left: clamp(1.5rem, 3vw, 2.5rem); width: 6rem; height: 6rem; border: 4px solid var(--surface); border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-face); }
+.quote-initials { display: grid; place-items: center; background: var(--brand); color: var(--on-brand); font: 600 1.6rem/1 var(--primary); }
+.quote-who { display: flex; flex-direction: column; gap: 0.15rem; color: var(--ink-2); font-size: 0.95rem; }
+.quotes strong { color: var(--brand); font: 600 clamp(1.35rem, 2vw, 1.6rem)/1.2 var(--primary); letter-spacing: -0.01em; }
+.quotes blockquote { color: var(--ink); font: 400 clamp(1rem, 1.3vw, 1.1rem)/1.7 var(--secondary); }
 
 /* Consulting */
 .consulting { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--canvas-2); }
@@ -361,12 +385,24 @@ body:has(.menu[open]) { overflow: hidden; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .form-foot p { flex: 1 1 15rem; color: var(--fg-2); font-size: 0.92rem; line-height: 1.45; }
 .form-note:empty { display: none; }
+.field [aria-invalid] { border-color: var(--error); }
+.field-error { color: var(--error); font-weight: 500; font-size: 0.9rem; }
+.form-note:not(:empty) { padding: 0.85rem 1rem; background: var(--canvas-2); border-radius: var(--radius); color: var(--fg); }
+.form-note a { font-weight: 600; color: var(--brand); }
+.form .button[disabled] { opacity: 0.7; cursor: progress; }
+.form-done { display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; }
+.form-done h3 { color: var(--fg); }
+.form-done p { color: var(--fg-2); }
+/* Booking a call: the second way in, beside the form. */
+.book { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--on-brand) 30%, transparent); }
+.book .button { background: var(--on-brand); color: var(--brand); }
+@media (hover: hover) and (pointer: fine) { .book .button:hover { background: var(--surface); } }
 
 /* Footer */
 .footer { padding-block: clamp(3rem, 6vw, 5rem) 2rem; }
 .footer-name { font: 600 clamp(2.25rem, 9vw, 7.5rem)/1.1 var(--primary); letter-spacing: -0.045em; }
 .footer-brand { gap: 0.9rem; color: var(--fg-2); text-decoration: none; }
-.footer-brand img { width: 10rem; filter: brightness(0) invert(1); }
+.footer-brand img { width: 10rem; filter: brightness(0); }
 .footer-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .footer-nav h2 { margin-bottom: 0.5rem; font-size: 1.05rem; line-height: 1.3; letter-spacing: 0; }
 .footer-nav li a { color: var(--fg-2); text-decoration: none; }
@@ -444,3 +480,34 @@ body:has(.menu[open]) { overflow: hidden; }
   .hero-copy > p { max-width: 34ch; }
 }
 .chapter-company h3 a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+
+/* Skeleton loading. A photograph shows a soft shimmer in its exact final box until it arrives;
+   ImageReady marks it ready and the shimmer stops. Logos are left out: their marks are transparent. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+main img:not([data-ready]):not(.logo-tile img, .company-logo img),
+.clip-frame:not([data-ready]),
+.skeleton-block {
+  background-color: var(--skeleton);
+  background-image: linear-gradient(100deg, var(--skeleton) 40%, var(--skeleton-shine) 50%, var(--skeleton) 60%);
+  background-size: 300% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Capped, so a page without JavaScript does not shimmer forever. Photos with their own entrance
+     or scroll motion keep a still skeleton, so their motion is never replaced. */
+  main img:not([data-ready]):not(.logo-tile img, .company-logo img, .hero-photo img, .room img, .mosaic-column img, .scene-frame > img),
+  .clip-frame:not([data-ready]),
+  .skeleton-block { animation: skeleton 1.4s ease-in-out 20; }
+}
+@keyframes skeleton { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* The page skeleton shown during client navigation. */
+.page-skeleton-bar { height: var(--bar); background-color: var(--canvas-2); }
+.page-skeleton-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; min-height: calc(100svh - var(--bar)); padding-block: 2rem; }
+.page-skeleton-copy { display: flex; flex-direction: column; gap: 1rem; }
+.skeleton-block { border-radius: var(--radius); }
+.page-skeleton-title { width: 80%; height: clamp(3rem, 7vw, 6rem); }
+.page-skeleton-line { width: 70%; height: 1.25rem; }
+.page-skeleton-short { width: 50%; }
+.page-skeleton-button { width: 11rem; height: 3.25rem; margin-top: 0.75rem; }
+.page-skeleton-photo { height: min(70svh, 40rem); border-radius: var(--radius-card); }
+@media (max-width: 860px) { .page-skeleton-hero { grid-template-columns: minmax(0, 1fr); } .page-skeleton-photo { height: 40svh; } }

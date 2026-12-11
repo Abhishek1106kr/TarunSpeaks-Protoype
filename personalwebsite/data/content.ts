@@ -6,6 +6,9 @@ export const contact = {
   email: 'teamtarunspeaks@gmail.com',
   phone: { label: '+91 97702 23646', href: 'tel:+919770223646' },
   companySite: 'https://tarunspeaks.in',
+  // Tarun's booking page (Topmate). Left empty until the owner confirms the exact link; the
+  // "Book a call" option appears on the page only once it is set.
+  booking: '' as string,
 }
 
 // nextjs/data/company.ts
