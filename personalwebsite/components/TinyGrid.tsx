@@ -7,7 +7,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react'
 const cell = 18
 const radius = 150
 const trailMs = 650
-const lineColour = '142, 155, 255' // --brand-text
+const lineColour = '223, 227, 251' // --on-brand-2
 const fillColour = '42, 63, 214' // --brand-bright
 const query = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
 

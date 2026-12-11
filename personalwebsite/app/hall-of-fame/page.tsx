@@ -1,3 +1,5 @@
+import { HashScroll } from '../../components/HashScroll'
+import { ImageReady } from '../../components/ImageReady'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -9,7 +11,7 @@ import { PhotoWall } from '../../components/PhotoWall'
 import { SiteHeader } from '../../components/SiteHeader'
 import { StructuredData } from '../../components/StructuredData'
 import { TinyGrid } from '../../components/TinyGrid'
-import { recognitions, stats, testimonials } from '../../data/content'
+import { recognitions, stats } from '../../data/content'
 import { wall } from '../../data/hall'
 import { pageMetadata } from '../../data/seo'
 import './hall.css'
@@ -40,8 +42,9 @@ const scenes = [
 export default function HallOfFame() {
   return (
     <>
-      <StructuredData path="/hall-of-fame" />
       <Motion />
+      <ImageReady />
+      <HashScroll />
       <GridSpotlight />
       <a className="skip" href="#main">Skip to content</a>
 
@@ -134,20 +137,6 @@ export default function HallOfFame() {
           <PhotoWall />
         </section>
 
-        <section className="section wrap" aria-labelledby="words-title">
-          <h2 id="words-title" data-reveal="rise">In their words</h2>
-          <div className="quotes" data-reveal="stagger">
-            {testimonials.map((item) => (
-              <figure key={item.name}>
-                <blockquote><p>{item.quote}</p></blockquote>
-                <figcaption>
-                  {item.avatar && <Image src={item.avatar} alt="" width={56} height={56} />}
-                  <span><strong>{item.name}</strong>{item.role}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
 
         <section className="invite" aria-labelledby="next-title">
           <div className="wrap hall-next" data-reveal="rise">
@@ -159,6 +148,8 @@ export default function HallOfFame() {
       </main>
 
       <Footer />
+      {/* Last in the page: a script first in the tree stops the router scrolling a new page to its top. */}
+      <StructuredData path="/hall-of-fame" />
     </>
   )
 }

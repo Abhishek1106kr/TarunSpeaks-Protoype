@@ -1,3 +1,5 @@
+import { HashScroll } from '../components/HashScroll'
+import { ImageReady } from '../components/ImageReady'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -31,8 +33,9 @@ export const metadata: Metadata = pageMetadata('/')
 export default function Page() {
   return (
     <>
-      <StructuredData path="/" />
       <Motion />
+      <ImageReady />
+      <HashScroll />
       <GridSpotlight />
       <a className="skip" href="#main">Skip to content</a>
 
@@ -52,7 +55,7 @@ export default function Page() {
             </div>
           </div>
           <div className="hero-photo">
-            <Image src="/images/photo-founder-blue.webp" alt="Portrait of Tarun Makhija in a blue jacket" fill preload sizes="(max-width: 860px) 100vw, 45vw" />
+            <Image src="/images/photo-founder-blue.webp" alt="Portrait of Tarun Makhija in a blue jacket" fill preload fetchPriority="high" sizes="(max-width: 860px) 100vw, 45vw" />
           </div>
         </section>
 
@@ -175,18 +178,22 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="section wrap" aria-labelledby="words-title">
-          <h2 id="words-title" data-reveal="rise">In their words</h2>
-          <div className="quotes" data-reveal="stagger">
-            {testimonials.map((item) => (
-              <figure key={item.name}>
-                <blockquote><p>{item.quote}</p></blockquote>
-                <figcaption>
-                  {item.avatar && <Image src={item.avatar} alt="" width={56} height={56} />}
-                  <span><strong>{item.name}</strong>{item.role}</span>
-                </figcaption>
-              </figure>
-            ))}
+        <section className="section words" aria-labelledby="words-title">
+          <div className="wrap">
+            <h2 id="words-title" data-reveal="rise">In their words</h2>
+            <div className="quotes" data-reveal="stagger">
+              {testimonials.map((item) => (
+                <figure key={item.name}>
+                  <figcaption>
+                    {item.avatar
+                      ? <Image className="quote-face" src={item.avatar} alt="" width={96} height={96} />
+                      : <span className="quote-face quote-initials" aria-hidden="true">{item.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}</span>}
+                    <div className="quote-who"><strong>{item.name}</strong>{item.role}</div>
+                  </figcaption>
+                  <blockquote><p>{item.quote}</p></blockquote>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -208,7 +215,7 @@ export default function Page() {
         </section>
 
         <section className="invite" id="invite" aria-labelledby="invite-title">
-          <div className="wrap invite-grid" data-reveal="rise">
+          <div className="wrap invite-grid">
             <div>
               <h2 id="invite-title">Invite me to your stage</h2>
               <p>Tell me about your audience. You can also reach my team directly.</p>
@@ -216,6 +223,12 @@ export default function Page() {
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 <a href={contact.phone.href}>{contact.phone.label}</a>
               </p>
+              {contact.booking && (
+                <div className="book">
+                  <p>Prefer to talk it through first?</p>
+                  <a className="button" href={contact.booking} target="_blank" rel="noopener">Book a call with me on Topmate</a>
+                </div>
+              )}
             </div>
             <InviteForm />
           </div>
@@ -223,6 +236,8 @@ export default function Page() {
       </main>
 
       <Footer />
+      {/* Last in the page: a script first in the tree stops the router scrolling a new page to its top. */}
+      <StructuredData path="/" />
     </>
   )
 }

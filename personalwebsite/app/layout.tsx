@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   authors: [{ name: 'Tarun Makhija' }],
 }
 
-export const viewport: Viewport = { themeColor: '#080b10' }
+export const viewport: Viewport = { themeColor: '#f5f7fb' }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${primary.variable} ${secondary.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${primary.variable} ${secondary.variable}`}>
       <body>{children}</body>
     </html>
   )

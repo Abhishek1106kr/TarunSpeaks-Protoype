@@ -1,64 +1,106 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
+import { submitInvite } from '../app/actions'
+import type { InviteFields, InviteState } from '../app/invite'
 import { contact, formats } from '../data/content'
 
-// There is no server delivery yet, so this only prepares an email in the visitor's own mail app.
-// It must never say a message was sent.
-export function InviteForm() {
-  const [draft, setDraft] = useState('')
+const empty: InviteFields = { name: '', email: '', organisation: '', format: formats[0].title, when: '', message: '' }
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const value = (key: string) => String(data.get(key) ?? '').trim()
-    const subject = `Speaking invitation: ${value('organisation')}`
-    const body = [
-      `Hi Tarun,`,
-      ``,
-      `My name is ${value('name')} from ${value('organisation')}.`,
-      `Format: ${value('format')}`,
-      `Date and city: ${value('when') || 'To be decided'}`,
-      ``,
-      value('message'),
-    ].join('\n')
-    const href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setDraft(href)
-    window.location.href = href
+// A prepared email, offered only when the form could not deliver the invitation itself.
+function mailtoFor(values: InviteFields) {
+  const subject = `Speaking invitation: ${values.organisation}`
+  const body = [`Hi Tarun,`, ``, `My name is ${values.name} from ${values.organisation} (${values.email}).`, `Format: ${values.format}`, `Date and city: ${values.when || 'To be decided'}`, ``, values.message].join('\n')
+  return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+// Sends the invitation through the site's server. It says "sent" only after delivery succeeded.
+export function InviteForm() {
+  const [state, action, pending] = useActionState<InviteState, FormData>(submitInvite, { status: 'idle' })
+  const started = useRef<HTMLInputElement>(null)
+  const status = useRef<HTMLParagraphElement>(null)
+
+  useEffect(() => { if (started.current && !started.current.value) started.current.value = String(Date.now()) }, [])
+  useEffect(() => {
+    if (state.status === 'idle') return
+    // Until direct sending is connected, the invitation goes out through the visitor's own email app.
+    if (state.status === 'not-sent' && state.reason === 'unconfigured') window.location.href = mailtoFor(state.values)
+    status.current?.focus()
+  }, [state])
+
+  if (state.status === 'sent') {
+    return (
+      <div className="form form-done" role="status" tabIndex={-1} ref={status}>
+        <h3>Thank you. Your invitation is with my team.</h3>
+        <p>We reply from {contact.email}. For anything urgent, call {contact.phone.label}.</p>
+      </div>
+    )
   }
 
+  const values = state.status === 'invalid' || state.status === 'not-sent' ? state.values : empty
+  const errors = state.status === 'invalid' ? state.errors : {}
+  const field = (name: keyof InviteFields) => ({
+    name,
+    defaultValue: values[name],
+    'aria-invalid': errors[name] ? true : undefined,
+    'aria-describedby': errors[name] ? `${name}-error` : undefined,
+  })
+  const error = (name: keyof InviteFields) => errors[name] && <span className="field-error" id={`${name}-error`}>{errors[name]}</span>
+
   return (
-    <form className="form" onSubmit={submit} action={`mailto:${contact.email}`} method="post" encType="text/plain">
+    // key: a new result remounts the fields, so the values sent back fill them again.
+    <form className="form" action={action} key={JSON.stringify(state)} noValidate>
       <label className="field">
         <span>Your name</span>
-        <input name="name" autoComplete="name" required />
+        <input {...field('name')} autoComplete="name" required />
+        {error('name')}
+      </label>
+      <label className="field">
+        <span>Work email</span>
+        <input {...field('email')} type="email" autoComplete="email" required />
+        {error('email')}
       </label>
       <label className="field">
         <span>Organisation</span>
-        <input name="organisation" autoComplete="organization" required />
+        <input {...field('organisation')} autoComplete="organization" required />
+        {error('organisation')}
       </label>
       <label className="field">
         <span>Format</span>
-        <select name="format" defaultValue={formats[0].title}>
+        <select {...field('format')}>
           {formats.map((format) => <option key={format.title}>{format.title}</option>)}
           <option>Consultation</option>
           <option>Not sure yet</option>
         </select>
+        {error('format')}
       </label>
-      <label className="field">
+      <label className="field field-wide">
         <span>Date and city (optional)</span>
-        <input name="when" />
+        <input {...field('when')} />
       </label>
       <label className="field field-wide">
         <span>Who will be in the room, and what should they leave with?</span>
-        <textarea name="message" rows={4} required />
+        <textarea {...field('message')} rows={4} required />
+        {error('message')}
       </label>
+      {/* Spam guards: a field people never see, and when the form was opened. */}
+      <label className="visually-hidden" aria-hidden="true">
+        Leave this empty
+        <input name="company_website" tabIndex={-1} autoComplete="off" />
+      </label>
+      <input type="hidden" name="started_at" ref={started} />
       <div className="field-wide form-foot">
-        <button type="submit" className="button button-brand">Write the email</button>
-        <p>This opens your email app with the details filled in. Nothing is sent until you press send there.</p>
+        <button type="submit" className="button button-brand" disabled={pending}>{pending ? 'Sending…' : 'Send the invitation'}</button>
+        <p>My team replies from {contact.email}.</p>
       </div>
-      <p className="field-wide form-note" role="status">
-        {draft && <>If your email app did not open, <a href={draft}>try the link again</a> or write to {contact.email}.</>}
+      <p className="field-wide form-note" role="status" tabIndex={-1} ref={status}>
+        {state.status === 'invalid' && 'Please check the highlighted fields.'}
+        {state.status === 'not-sent' && state.reason === 'unconfigured' && (
+          <>Your email app is opening with your invitation written out. Press send there. If it does not open, <a href={mailtoFor(state.values)}>open it here</a> or write to {contact.email}.</>
+        )}
+        {state.status === 'not-sent' && state.reason === 'failed' && (
+          <>Something went wrong on our side. Please try again, or <a href={mailtoFor(state.values)}>send it by email</a>.</>
+        )}
       </p>
     </form>
   )
