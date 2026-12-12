@@ -9,8 +9,9 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
   // @huggingface/transformers loads the native ONNX runtime dynamically, so the tracer misses it: add the Linux x64
   // build (what Vercel runs) to every server function, since search, Ask, the fact checker and agents all embed text.
+  // Only the CPU runtime: vercel.json installs with ONNXRUNTIME_NODE_INSTALL=skip so the CUDA providers are never fetched.
   outputFileTracingIncludes: {
-    '**': ['./node_modules/onnxruntime-node/package.json', './node_modules/onnxruntime-node/dist/**/*', './node_modules/onnxruntime-node/bin/napi-v*/linux/x64/**/*'],
+    '**': ['./node_modules/onnxruntime-node/package.json', './node_modules/onnxruntime-node/dist/**/*', './node_modules/onnxruntime-node/bin/napi-v*/linux/x64/libonnxruntime.so.1', './node_modules/onnxruntime-node/bin/napi-v*/linux/x64/onnxruntime_binding.node'],
   },
   // Keep server functions under Vercel's 250 MB limit: only the Linux x64 ONNX runtime is needed there, the
   // browser build of ONNX is never used on the server, and local model caches are downloaded at run time.
@@ -19,6 +20,9 @@ const nextConfig: NextConfig = {
       'node_modules/onnxruntime-node/bin/napi-v*/darwin/**',
       'node_modules/onnxruntime-node/bin/napi-v*/win32/**',
       'node_modules/onnxruntime-node/bin/napi-v*/linux/arm64/**',
+      // onnxruntime-node's postinstall downloads CUDA/TensorRT providers on Linux x64 (hundreds of MB). They are never
+      // used here; shipping them made every route a separate oversized function (Hobby allows 12 per deployment).
+      'node_modules/onnxruntime-node/bin/napi-v*/linux/x64/libonnxruntime_providers_*',
       'node_modules/onnxruntime-web/**',
       '.cache/**',
       'design-reference/**',
