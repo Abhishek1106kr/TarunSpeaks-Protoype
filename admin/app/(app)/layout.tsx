@@ -33,6 +33,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         { href: '/organisations', label: 'Organisations', icon: 'organisations', count: counts.organisations },
         { href: '/tasks', label: 'Tasks', icon: 'tasks', count: counts.tasks },
         { href: '/calendar', label: 'Calendar', icon: 'calendar' },
+        { href: '/coupons', label: 'Coupons', icon: 'coupons' },
       ],
     },
     ...(isAdmin

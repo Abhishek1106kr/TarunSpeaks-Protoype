@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { GET } from '@/app/api/public/sites/[site]/content/route'
 import { closeDb, getDb, schema } from '@/db'
 
-const KEY = 'test-cms-read-key-0123456789'
+const KEY = 'test-cms-read-key-0123456789' // gitleaks:allow
 const call = (site: string, auth?: string) =>
   GET(new Request(`http://localhost/api/public/sites/${site}/content`, { headers: auth ? { authorization: auth } : {} }), { params: Promise.resolve({ site }) })
 

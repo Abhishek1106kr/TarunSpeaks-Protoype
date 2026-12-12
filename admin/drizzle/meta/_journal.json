@@ -78,6 +78,13 @@
       "when": 1797096988879,
       "tag": "0010_course_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797097576087,
+      "tag": "0011_coupons",
+      "breakpoints": true
     }
   ]
 }

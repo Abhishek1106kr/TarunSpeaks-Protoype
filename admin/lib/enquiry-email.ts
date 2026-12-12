@@ -68,6 +68,7 @@ export function enquiryFields(mapped: MappedIntake, payload: Record<string, unkn
       ['Batch', str(details.batch)],
       ['Amount paid', str(details.amount)],
       ['Scholarship', str(details.scholarship)],
+      ['Scholarship code', str(details.couponCode)],
       ['Payment ID', str(details.paymentId)],
       ['Order ID', str(details.orderId)],
       ['Confirmed by', p('via') === 'webhook' ? 'Razorpay webhook' : p('via') === 'checkout' ? 'Checkout confirmation' : p('via')],

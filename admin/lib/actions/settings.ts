@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { requireAdmin } from '../auth'
 import { isEmail } from '../enquiry-email'
 import { getEnquiryRecipients, saveEnquiryRecipients } from '../enquiry-notify'
+import { savePaymentSettings } from '../payment-settings'
 
 export type RecipientState = { ok?: boolean; error?: string; message?: string }
 
@@ -36,4 +37,13 @@ export async function removeEnquiryRecipientAction(formData: FormData): Promise<
     admin.id,
   )
   revalidatePath('/settings')
+}
+
+// Settings > Payments: fields `accountId`, `merchantId`.
+export async function savePaymentSettingsAction(_state: RecipientState, formData: FormData): Promise<RecipientState> {
+  const admin = await requireAdmin()
+  const result = await savePaymentSettings({ accountId: String(formData.get('accountId') ?? ''), merchantId: String(formData.get('merchantId') ?? '') }, admin.id)
+  if (!result.ok) return { error: result.error }
+  revalidatePath('/settings')
+  return { ok: true, message: 'Razorpay account details saved.' }
 }

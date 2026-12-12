@@ -464,3 +464,59 @@ export const coursePayments = pgTable(
   },
   (t) => [uniqueIndex('course_payments_payment_idx').on(t.paymentId), index('course_payments_contact_idx').on(t.contactId)],
 )
+
+// Scholarship and discount codes for the course, given to chosen people (or open to anyone with the code).
+// Codes are stored upper case, so the unique index makes them unique regardless of case.
+export const coupons = pgTable(
+  'coupons',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    code: text('code').notNull(),
+    // fixed: value is rupees off; percent: value is a percentage of the course fee.
+    kind: text('kind').notNull().default('fixed'),
+    value: numeric('value', { precision: 12, scale: 2, mode: 'number' }).notNull(),
+    course: text('course').notNull().default('Roadmap to Digital Marketing 2.0'),
+    expiresAt: timestamp('expires_at', { withTimezone: true }),
+    maxUses: integer('max_uses').notNull().default(1),
+    uses: integer('uses').notNull().default(0),
+    // true: only the listed recipients can use it; false: anyone with the code.
+    restricted: boolean('restricted').notNull().default(true),
+    disabled: boolean('disabled').notNull().default(false),
+    note: text('note'),
+    createdBy: uuid('created_by').references(() => users.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex('coupons_code_idx').on(t.code)],
+)
+
+// One row per person a coupon was given to: when it was emailed and when they used it.
+export const couponRecipients = pgTable(
+  'coupon_recipients',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    couponId: uuid('coupon_id').notNull().references(() => coupons.id, { onDelete: 'cascade' }),
+    email: text('email').notNull(),
+    name: text('name'),
+    contactId: uuid('contact_id').references(() => contacts.id, { onDelete: 'set null' }),
+    sentAt: timestamp('sent_at', { withTimezone: true }),
+    sendCount: integer('send_count').notNull().default(0),
+    redeemedAt: timestamp('redeemed_at', { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex('coupon_recipients_unique_idx').on(t.couponId, t.email), index('coupon_recipients_email_idx').on(t.email)],
+)
+
+// Each verified payment that used a coupon, once per Razorpay payment.
+export const couponRedemptions = pgTable(
+  'coupon_redemptions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    couponId: uuid('coupon_id').notNull().references(() => coupons.id, { onDelete: 'cascade' }),
+    paymentId: text('payment_id').notNull(),
+    email: text('email').notNull(),
+    amount: numeric('amount', { precision: 12, scale: 2, mode: 'number' }),
+    offRupees: numeric('off_rupees', { precision: 12, scale: 2, mode: 'number' }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex('coupon_redemptions_payment_idx').on(t.paymentId), index('coupon_redemptions_coupon_idx').on(t.couponId)],
+)

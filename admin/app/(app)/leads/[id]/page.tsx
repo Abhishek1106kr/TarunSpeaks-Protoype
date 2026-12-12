@@ -34,6 +34,7 @@ const detailLabels: [string, string][] = [
   ['batch', 'Batch'],
   ['amount', 'Amount paid'],
   ['scholarship', 'Scholarship'],
+  ['couponCode', 'Scholarship code'],
   ['paymentId', 'Payment ID'],
   ['sourceLabel', 'Captured by'],
 ]

@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { z } from 'zod'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, TicketPercent } from 'lucide-react'
 import { ActionForm } from '@/components/ActionForm'
 import { LeadTable } from '@/components/LeadTable'
-import { Avatar, SectionHead } from '@/components/ui'
+import { Avatar, ButtonLink, SectionHead } from '@/components/ui'
 import { getContact, listLeads } from '@/lib/crm'
 import { formatDate, plural } from '@/lib/format'
 import { contactTimeline } from '@/lib/ui/pipeline'
@@ -54,7 +54,7 @@ export default async function ContactPage({ params }: PageProps<'/contacts/[id]'
         </div>
         <aside className={s.rail} aria-label="Contact details">
           <section aria-labelledby="edit-title">
-            <SectionHead title="Details" id="edit-title" />
+            <SectionHead title="Details" id="edit-title" action={<ButtonLink href={`/coupons?to=${contact.id}`} tiny icon={<TicketPercent size={14} aria-hidden="true" />}>Give a code</ButtonLink>} />
             <dl className={s.dl}>
               <dt>Email</dt>
               <dd>

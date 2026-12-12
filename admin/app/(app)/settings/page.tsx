@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Bell, CalendarDays, Globe, Mail, MailPlus, Users } from 'lucide-react'
+import { Bell, CalendarDays, CreditCard, Globe, Mail, MailPlus, Users } from 'lucide-react'
 import { ActionForm } from '@/components/ActionForm'
 import { CodeBlock } from '@/components/CopyButton'
 import { PushSettings } from '@/components/push/PushSettings'
 import { Avatar, EmptyState, Flag, SectionHead, type FlagTone } from '@/components/ui'
 import { revokeInviteAction } from '@/lib/actions/invites'
 import { disconnectCalendarAction } from '@/lib/actions/meetings'
-import { addEnquiryRecipientAction, removeEnquiryRecipientAction } from '@/lib/actions/settings'
+import { addEnquiryRecipientAction, removeEnquiryRecipientAction, savePaymentSettingsAction } from '@/lib/actions/settings'
 import { requireUser } from '@/lib/auth'
 import { listUsers } from '@/lib/crm'
 import { MIN_PASSWORD_LENGTH } from '@/lib/crypto'
@@ -16,6 +16,7 @@ import { mailMode } from '@/lib/enquiry-email'
 import { getEnquiryRecipients, MAX_RECIPIENTS } from '@/lib/enquiry-notify'
 import { calendarConfigured, calendarRedirectUri, getConnection } from '@/lib/google-calendar'
 import { listInvites, type InviteStatus } from '@/lib/invites'
+import { getPaymentSettings } from '@/lib/payment-settings'
 import { listPushDevices } from '@/lib/push'
 import { publicPushConfig } from '@/lib/push-config'
 import { appUrl } from '@/lib/setup'
@@ -31,6 +32,7 @@ const sections = [
   { key: 'emails', label: 'Enquiry emails', icon: Mail },
   { key: 'notifications', label: 'Notifications', icon: Bell },
   { key: 'calendar', label: 'Google Calendar', icon: CalendarDays },
+  { key: 'payments', label: 'Payments', icon: CreditCard },
 ] as const
 type Section = (typeof sections)[number]['key']
 
@@ -45,7 +47,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   // Everyone can manage their own notifications and see who gets enquiry emails; the rest is for admins.
   const user = await requireUser()
   const isAdmin = user.role === 'admin'
-  const visible = sections.filter((s) => isAdmin || s.key === 'notifications' || s.key === 'emails' || s.key === 'calendar')
+  const visible = sections.filter((s) => isAdmin || s.key === 'notifications' || s.key === 'emails' || s.key === 'calendar' || s.key === 'payments')
   const sp = await searchParams
   const section: Section = visible.some((s) => s.key === sp.section) ? (sp.section as Section) : visible[0].key
 
@@ -67,7 +69,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           ))}
         </nav>
         <div className="st-body">
-          {section === 'notifications' ? <Notifications userId={user.id} /> : section === 'calendar' ? <GoogleCalendar canEdit={isAdmin} status={typeof sp.calendar === 'string' ? sp.calendar : undefined} detail={typeof sp.detail === 'string' ? sp.detail : undefined} /> : section === 'emails' ? <EnquiryEmails canEdit={isAdmin} /> : section === 'team' ? <Team adminId={user.id} /> : section === 'invites' ? <Invites /> : <Forms />}
+          {section === 'notifications' ? <Notifications userId={user.id} /> : section === 'calendar' ? <GoogleCalendar canEdit={isAdmin} status={typeof sp.calendar === 'string' ? sp.calendar : undefined} detail={typeof sp.detail === 'string' ? sp.detail : undefined} /> : section === 'emails' ? <EnquiryEmails canEdit={isAdmin} /> : section === 'payments' ? <Payments canEdit={isAdmin} /> : section === 'team' ? <Team adminId={user.id} /> : section === 'invites' ? <Invites /> : <Forms />}
         </div>
       </div>
     </div>
@@ -392,6 +394,52 @@ async function EnquiryEmails({ canEdit }: { canEdit: boolean }) {
         </section>
       ) : (
         <p className="meta">Only admins can change this list.</p>
+      )}
+    </>
+  )
+}
+
+async function Payments({ canEdit }: { canEdit: boolean }) {
+  const settings = await getPaymentSettings()
+  return (
+    <>
+      <section className="d3-section" aria-labelledby="payments-title">
+        <SectionHead id="payments-title" title="Razorpay" meta={settings.accountId ? <Flag tone="blue">Account saved</Flag> : <Flag>Not set</Flag>} />
+        <p className="meta">Course payments on the TarunSpeaks website go through this Razorpay account. Each verified payment arrives in the Inbox and marks the buyer&apos;s lead won.</p>
+        <p className="notice">
+          Checkout keys are set on the website (<code>RAZORPAY_KEY_ID</code> / <code>RAZORPAY_KEY_SECRET</code>); live payments start once they are added. The key secret is never stored in the admin.
+        </p>
+        <dl className="st-facts">
+          <div>
+            <dt>Account ID</dt>
+            <dd>{settings.accountId ? <code>{settings.accountId}</code> : 'Not set'}</dd>
+          </div>
+          <div>
+            <dt>Merchant ID</dt>
+            <dd>{settings.merchantId ? <code>{settings.merchantId}</code> : 'Not set'}</dd>
+          </div>
+        </dl>
+        <p className="small muted">{settings.updatedAt ? `Last changed${settings.updatedByName ? ` by ${settings.updatedByName}` : ''} on ${formatDateTime(settings.updatedAt)}.` : 'Never changed here.'}</p>
+        <p className="meta">
+          Scholarship codes for the course are made and sent from <Link href="/coupons">Coupons</Link>.
+        </p>
+      </section>
+      {canEdit ? (
+        <section className="d3-section" aria-labelledby="payments-edit-title">
+          <SectionHead id="payments-edit-title" title="Change account details" />
+          <ActionForm action={savePaymentSettingsAction} submitLabel="Save" pendingLabel="Saving" submitClassName="btn btn-quiet" className="st-form" reset={false}>
+            <label className="field wide">
+              <span>Account ID</span>
+              <input className="input" name="accountId" defaultValue={settings.accountId} placeholder="acc_..." maxLength={44} autoComplete="off" spellCheck={false} />
+            </label>
+            <label className="field wide">
+              <span>Merchant ID</span>
+              <input className="input" name="merchantId" defaultValue={settings.merchantId} maxLength={40} autoComplete="off" spellCheck={false} />
+            </label>
+          </ActionForm>
+        </section>
+      ) : (
+        <p className="meta">Only admins can change these details.</p>
       )}
     </>
   )

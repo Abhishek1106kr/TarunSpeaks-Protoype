@@ -11,7 +11,7 @@
 //    name, email, organisation, format, when, message, submittedAt.
 //  - Course payment   (nextjs/lib/razorpay.ts, notifyPayment): source: 'Course payment', subject, text, paymentId,
 //    orderId, amount (rupees), name, email, phone, course, batch, scholarshipOff, via ('checkout' | 'webhook'),
-//    submittedAt. Sent once from the checkout confirmation and again from Razorpay's webhook: deduped on paymentId.
+//    couponCode ('' when none), submittedAt. Sent once from the checkout confirmation and again from Razorpay's webhook: deduped on paymentId.
 import { z } from 'zod'
 import type { Source } from '@/db/schema'
 
@@ -71,6 +71,7 @@ export const coursePaymentSchema = z.object({
   batch: str(100),
   scholarshipOff: rupees.optional().default(0),
   via: str(20),
+  couponCode: str(64),
 })
 
 // ₹4,999 or ₹4,999.50, Indian digit grouping.
@@ -91,7 +92,7 @@ export type MappedIntake = {
   // A bare email capture for someone who already has an open lead becomes a note on that lead, not a new lead.
   attachToOpenLead: boolean
   // Course payments only: recorded once per paymentId; the person's open lead (or a new one) is marked won.
-  payment?: { paymentId: string; orderId: string | null; amount: number; course: string; batch: string | null; scholarshipOff: number; via: string | null }
+  payment?: { paymentId: string; orderId: string | null; amount: number; course: string; batch: string | null; scholarshipOff: number; via: string | null; couponCode: string | null }
 }
 
 export type IntakeResult = { ok: true; value: MappedIntake } | { ok: false; error: string }
@@ -154,6 +155,7 @@ export function mapIntake(payload: unknown): IntakeResult {
             ...(v.batch ? { batch: v.batch } : {}),
             amount,
             ...(v.scholarshipOff ? { scholarship: `${formatRupees(v.scholarshipOff)} off` } : {}),
+            ...(v.couponCode ? { couponCode: v.couponCode.toUpperCase() } : {}),
             paymentId: v.paymentId,
             ...(v.orderId ? { orderId: v.orderId } : {}),
             sourceLabel: 'Razorpay course checkout',
@@ -162,7 +164,7 @@ export function mapIntake(payload: unknown): IntakeResult {
         },
         note: `Paid ${amount} for ${what} (payment ${v.paymentId})${v.text ? `\n\n${v.text}` : ''}`,
         attachToOpenLead: false,
-        payment: { paymentId: v.paymentId, orderId: orNull(v.orderId), amount: v.amount, course: v.course, batch: orNull(v.batch), scholarshipOff: v.scholarshipOff, via: orNull(v.via) },
+        payment: { paymentId: v.paymentId, orderId: orNull(v.orderId), amount: v.amount, course: v.course, batch: orNull(v.batch), scholarshipOff: v.scholarshipOff, via: orNull(v.via), couponCode: v.couponCode ? v.couponCode.toUpperCase() : null },
       },
     }
   }

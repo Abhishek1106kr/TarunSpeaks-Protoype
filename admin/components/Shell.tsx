@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Activity, BookOpen, Building2, CalendarDays, Check, ChartColumn, Ellipsis, GitCompareArrows, Globe, House, Inbox, ListChecks, LogOut, Mail, Menu, MessageSquareText, PanelsTopLeft, Plus, Search, Settings, Sparkles, UserRound, X, type LucideIcon } from 'lucide-react'
+import { Activity, BookOpen, Building2, CalendarDays, Check, ChartColumn, Ellipsis, GitCompareArrows, Globe, House, Inbox, ListChecks, LogOut, Mail, Menu, MessageSquareText, PanelsTopLeft, Plus, Search, Settings, Sparkles, UserRound, X, type LucideIcon, TicketPercent } from 'lucide-react'
 import { initials } from '@/lib/format'
 import { CommandPalette } from './CommandPalette'
 import { Toaster } from './Toaster'
@@ -28,14 +28,15 @@ const icons: Record<string, LucideIcon> = {
   site: PanelsTopLeft,
   changes: GitCompareArrows,
   outbox: Mail,
+  coupons: TicketPercent,
 }
 
 // `tile` shows a letter tile instead of an icon (built-in agents). `hot` counts are blue: something is waiting for you.
 export type ShellNavItem = { href: string; label: string; icon?: string; tile?: string; count?: number; hot?: boolean }
 export type ShellNavGroup = { name: string; items: ShellNavItem[] }
 
-const crumbNames: Record<string, string> = { leads: 'Leads', contacts: 'People', organisations: 'Organisations', tasks: 'Tasks', knowledge: 'Knowledge', source: 'Source', ask: 'Ask', agents: 'Agents', settings: 'Settings', inbox: 'Inbox', approvals: 'Approvals', calendar: 'Calendar', usage: 'Usage', website: 'Website', brand: 'TarunSpeaks', portfolio: 'Tarun Makhija', changes: 'Changes', outbox: 'Outbox', history: 'History', meetings: 'Meetings' }
-const recordNames: Record<string, string> = { leads: 'Lead', contacts: 'Person', organisations: 'Organisation', inbox: 'Message', agents: 'Agent', brand: 'Document', portfolio: 'Document', meetings: 'Meeting' }
+const crumbNames: Record<string, string> = { leads: 'Leads', contacts: 'People', organisations: 'Organisations', tasks: 'Tasks', knowledge: 'Knowledge', source: 'Source', ask: 'Ask', agents: 'Agents', settings: 'Settings', inbox: 'Inbox', approvals: 'Approvals', calendar: 'Calendar', usage: 'Usage', website: 'Website', brand: 'TarunSpeaks', portfolio: 'Tarun Makhija', changes: 'Changes', outbox: 'Outbox', history: 'History', meetings: 'Meetings', coupons: 'Coupons' }
+const recordNames: Record<string, string> = { leads: 'Lead', contacts: 'Person', organisations: 'Organisation', inbox: 'Message', agents: 'Agent', brand: 'Document', portfolio: 'Document', meetings: 'Meeting', coupons: 'Code' }
 
 function crumbsFor(pathname: string) {
   const parts = pathname.split('/').filter(Boolean)

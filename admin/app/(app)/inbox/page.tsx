@@ -70,6 +70,7 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
         ['Batch', str(payload.batch)],
         ['Amount paid', typeof payload.amount === 'number' ? formatRupees(payload.amount) : null],
         ['Scholarship', typeof payload.scholarshipOff === 'number' && payload.scholarshipOff > 0 ? `${formatRupees(payload.scholarshipOff)} off` : null],
+        ['Scholarship code', str(payload.couponCode)],
         ['Payment ID', str(payload.paymentId)],
         ['Order ID', str(payload.orderId)],
       ].filter(([, v]) => v) as [string, string][])

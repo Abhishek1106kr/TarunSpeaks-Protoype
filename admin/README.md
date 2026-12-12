@@ -83,6 +83,17 @@ Google Cloud setup (same OAuth client as "Continue with Google"):
 3. Credentials > your Web client > Authorised redirect URIs: add `{APP_URL}/api/google-calendar/callback` (local: `http://localhost:3300/api/google-calendar/callback`), next to `{APP_URL}/api/auth/google/callback`.
 4. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, restart, then Settings > Google Calendar > Connect Google Calendar.
 
+## Coupons and payments
+
+**Coupons** (sidebar, under Pipeline) holds scholarship codes for Roadmap to Digital Marketing 2.0 (fee ₹97,000).
+
+- **New code:** type a code (letters, numbers, dashes; unique whatever the case) or press Generate for an `RMDM-XXXX-XXXX` code without look-alike characters. Set ₹ off or % off (worked out from the fee and rounded down, never below ₹1 or above the fee), an optional expiry date (valid to the end of that day, India time), how many uses, and an internal note.
+- **Who gets it:** pick people from the CRM, type emails, or both; or let anyone with the code use it. A person's page has a **Give a code** button that opens the form with them already chosen.
+- **Email:** "Email the code now" (on by default) sends each person the standard email with their code, discount, expiry, an optional personal message and an **Enrol with your code** button to `{BRAND_SITE_URL}/courses/enrol?code=CODE`. Each send is recorded per person (date and count) and noted on their timeline. Without `RESEND_API_KEY` the emails go to the Outbox. The code's page can resend to one person or everyone, add people, disable or enable it, and delete it while unused.
+- **Use:** the brand site checks a code before checkout with `POST /api/public/coupons/validate?key=<INTAKE_SECRET>` and body `{ code, email }`. It answers `{ ok: true, code, offRupees, label }`, or `{ ok: false, reason }` with `not_found`, `expired`, `used_up`, `not_for_you` or `disabled`. A bad key gets 401; checks are limited to 30 a minute per IP. When a verified payment arrives with `couponCode`, the code's use is counted once per Razorpay payment ID and shown under "Payments with this code".
+
+**Settings > Payments** shows the Razorpay account and merchant IDs (admins can change them). They identify the account and are not secret. The checkout keys stay on the website (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`); the admin never stores the key secret.
+
 ## Production notes
 
 - `DATABASE_URL` can be any Postgres with pgvector. Neon works. Supabase works too: enable the `vector` extension (Database > Extensions) before `npm run db:migrate`; with its transaction pooler (port 6543) prepared statements are turned off automatically (or set `DB_PREPARE=false`). Run `npm run db:migrate` against it.
@@ -111,6 +122,7 @@ The panel is a separate Vercel project from the two sites, built from this repo 
 | `ANTHROPIC_API_KEY` | optional: Ask and the built-in agents |
 | `NEXT_PUBLIC_FIREBASE_*` (6), `FIREBASE_SERVICE_ACCOUNT` | optional: push notifications |
 | `APP_TIMEZONE` | `Asia/Kolkata` (default) |
+| `BRAND_SITE_URL` | the brand site's address, e.g. `https://tarunspeaks.in`, used for the enrol link in code emails (defaults to that in production, `http://localhost:3000` in development) |
 | `KNOWLEDGE_REPO_URL` | optional: `https://github.com/<owner>/<repo>` for source links |
 
 Leave `BRAND_LOCAL_DIR`, `PORTFOLIO_LOCAL_DIR` and `AGENT_SCHEDULER` unset in production.
@@ -134,6 +146,6 @@ Leave `BRAND_LOCAL_DIR`, `PORTFOLIO_LOCAL_DIR` and `AGENT_SCHEDULER` unset in pr
 
 In Razorpay > Webhooks, add `https://<brand-site>/api/payments/razorpay` with the event `payment.captured`.
 
-5. **Check:** sign in, send a test enquiry from each site (it appears in the Inbox and is emailed), make a test course payment in Razorpay test mode (one Inbox payment, even though it is delivered twice), approve a small website change (the site rebuilds through its deploy hook), and connect Google Calendar.
+5. **Check:** sign in, send a test enquiry from each site (it appears in the Inbox and is emailed), make a test course payment in Razorpay test mode (one Inbox payment, even though it is delivered twice; with a scholarship code it is counted once on the Coupons page), approve a small website change (the site rebuilds through its deploy hook), and connect Google Calendar.
 
 The Re-index button needs the repo on disk, which serverless hosts do not have: re-run `npm run ingest` from a checkout (with the production `DATABASE_URL`) after content changes.

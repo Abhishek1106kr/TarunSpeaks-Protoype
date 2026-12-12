@@ -7,6 +7,9 @@ import { recordIntake } from '@/lib/crm'
 import { enquiryFields, enquirySubject } from '@/lib/enquiry-email'
 import { formatRupees, mapIntake } from '@/lib/intake'
 
+// Not a real secret: the intake endpoint only needs 16+ characters in tests.
+const FAKE_INTAKE_SECRET = 'test-intake-secret-0123456789' // gitleaks:allow
+
 // The payload exactly as nextjs/lib/razorpay.ts (notifyPayment) sends it.
 function coursePaymentPayload(over: Record<string, unknown> = {}) {
   return {
@@ -37,7 +40,7 @@ describe('course payment mapping', () => {
     expect(r.value.contact).toEqual({ email: 'asha@example.test', name: 'Asha Example', phone: '+91 90000 00000', jobTitle: null })
     expect(r.value.lead.title).toBe('Course payment: ₹4,999 for Roadmap to Digital Marketing 2.0, Batch 3')
     expect(r.value.note.split('\n')[0]).toBe('Paid ₹4,999 for Roadmap to Digital Marketing 2.0, Batch 3 (payment pay_TEST)')
-    expect(r.value.payment).toEqual({ paymentId: 'pay_TEST', orderId: 'order_TEST', amount: 4999, course: 'Roadmap to Digital Marketing 2.0', batch: 'Batch 3', scholarshipOff: 1000, via: 'checkout' })
+    expect(r.value.payment).toEqual({ paymentId: 'pay_TEST', orderId: 'order_TEST', amount: 4999, course: 'Roadmap to Digital Marketing 2.0', batch: 'Batch 3', scholarshipOff: 1000, via: 'checkout', couponCode: null })
     expect(r.value.lead.details).toMatchObject({ amount: '₹4,999', scholarship: '₹1,000 off', paymentId: 'pay_TEST' })
   })
   it('accepts an empty batch and no scholarship, and rejects a payment without an id', () => {
@@ -74,7 +77,7 @@ describe.skipIf(!dbUp)('course payments in the CRM', () => {
   const saved = process.env.INTAKE_SECRET
 
   beforeAll(() => {
-    process.env.INTAKE_SECRET = 'test-intake-secret-0123456789'
+    process.env.INTAKE_SECRET = FAKE_INTAKE_SECRET
   })
   afterAll(async () => {
     if (saved === undefined) delete process.env.INTAKE_SECRET
@@ -133,10 +136,18 @@ describe.skipIf(!dbUp)('course payments in the CRM', () => {
     const { POST } = await import('@/app/api/intake/route')
     const body = coursePaymentPayload({ email: email('c'), paymentId: pid('c'), name: `Pay ${run} C` })
     const send = (via: string) =>
-      POST(new Request('http://localhost/api/intake', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer test-intake-secret-0123456789', 'x-forwarded-for': `10.9.${run.length}.1` }, body: JSON.stringify({ ...body, via }) }))
+      POST(new Request('http://localhost/api/intake', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${FAKE_INTAKE_SECRET}`, 'x-forwarded-for': `10.9.${run.length}.1` }, body: JSON.stringify({ ...body, via }) }))
+    const count = async () => (await getDb().select({ id: schema.outboxEmails.id }).from(schema.outboxEmails).where(like(schema.outboxEmails.subject, `New course payment: ₹4,999 from Pay ${run} C`))).length
+    // The emails go out one recipient at a time after the response: wait until the count settles.
     const mails = async () => {
-      await new Promise((r) => setTimeout(r, 1500))
-      return (await getDb().select({ id: schema.outboxEmails.id }).from(schema.outboxEmails).where(like(schema.outboxEmails.subject, `New course payment: ₹4,999 from Pay ${run} C`))).length
+      let last = -1
+      for (let i = 0; i < 20; i++) {
+        await new Promise((r) => setTimeout(r, 1000))
+        const now = await count()
+        if (now === last && now > 0) return now
+        last = now
+      }
+      return last
     }
     const first = await send('checkout')
     expect(first.status).toBe(201)

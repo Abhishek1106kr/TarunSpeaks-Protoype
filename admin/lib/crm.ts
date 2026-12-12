@@ -3,6 +3,7 @@ import { and, asc, count, desc, eq, ilike, inArray, lt, or, sql, type SQL } from
 import { getDb, schema } from '@/db'
 import type { Source, Stage } from '@/db/schema'
 import { organisationKey, type MappedIntake } from './intake'
+import { redeemCoupon } from './coupons'
 import { openStages, stageLabel } from './labels'
 import { todayIso } from './format'
 
@@ -70,6 +71,7 @@ export async function recordIntake(mapped: MappedIntake, raw: unknown): Promise<
         const [seen] = await tx.select().from(schema.coursePayments).where(eq(schema.coursePayments.paymentId, pay.paymentId))
         return { leadId: seen?.leadId ?? '', contactId: contact.id, leadCreated: false, contactCreated: false, inboxItemId: seen?.inboxItemId ?? '', duplicate: true }
       }
+      if (pay.couponCode) await redeemCoupon(tx, { code: pay.couponCode, paymentId: pay.paymentId, email: mapped.contact.email, amount: pay.amount })
 
       // The person's newest open lead becomes won; with none open, a new won lead records the sale.
       const [open] = await tx
