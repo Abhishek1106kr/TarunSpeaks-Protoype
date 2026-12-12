@@ -22,7 +22,10 @@ function connect() {
   if (!url) throw new Error('DATABASE_URL is not set. Copy .env.example to .env and fill it in.')
   // DB_POOL_MAX: connections per process. Keep it small on hosted poolers (Supabase free: use 5 on the session pooler).
   const max = Math.min(Math.max(Number(process.env.DB_POOL_MAX) || 10, 1), 50)
-  const client = postgres(url, { max, idle_timeout: 20, onnotice: () => {}, prepare: preparedStatementsAllowed(url) })
+  // Release idle connections quickly on Vercel: each warm function instance keeps its own pool, and Supabase's session
+  // pooler allows only 15 clients in total (shared with any local dev server). DB_IDLE_TIMEOUT overrides, in seconds.
+  const idle = Number(process.env.DB_IDLE_TIMEOUT) || (process.env.VERCEL ? 3 : 20)
+  const client = postgres(url, { max, idle_timeout: idle, max_lifetime: 60 * 5, onnotice: () => {}, prepare: preparedStatementsAllowed(url) })
   globalForDb.__adminSql = client
   globalForDb.__adminDb = drizzle(client, { schema })
   return globalForDb.__adminDb
