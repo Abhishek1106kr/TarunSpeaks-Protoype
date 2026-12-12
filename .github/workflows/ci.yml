@@ -88,6 +88,19 @@ jobs:
         run: npm run lint
       - name: Database migrations
         run: npm run db:migrate
+      - name: Test admin account
+        run: npm run create-admin -- --email ci-admin@example.com --name "CI Admin"
+        env:
+          ADMIN_PASSWORD: ci-only-password-not-secret
+      - name: Cache the local embedding model
+        uses: actions/cache@v4
+        with:
+          path: admin/.cache
+          key: embeddings-${{ hashFiles('admin/lib/embeddings.ts') }}
+      - name: Knowledge index
+        run: npm run ingest
+        env:
+          KNOWLEDGE_ROOT: ${{ github.workspace }}
       - name: Tests
         run: npm test
       - name: Build
