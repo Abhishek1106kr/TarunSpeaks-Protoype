@@ -1,5 +1,6 @@
 // Production trigger for the scheduled built-in agents. Vercel cron sends "Authorization: Bearer <CRON_SECRET>".
-// Call it hourly; runSchedule decides what is due (Follow-up daily 09:00 IST, digest Mondays 09:00 IST).
+// Called once a day at 04:00 UTC (09:30 IST; Hobby plans fire within that hour). runSchedule decides what is
+// due (Follow-up daily from 09:00 IST, digest Mondays from 09:00 IST), so calling it more often is also safe.
 import { runSchedule } from '@/lib/builtin/triggers'
 import { safeEqual } from '@/lib/crypto'
 import { bearerToken } from '@/lib/scopes'

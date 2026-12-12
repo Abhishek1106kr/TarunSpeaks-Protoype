@@ -1,20 +1,22 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { CalendarDays, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { CalendarDays, ChevronLeft, ChevronRight, Plus, Video } from 'lucide-react'
 import { ActionForm } from '@/components/ActionForm'
+import { MeetingForm } from '@/components/MeetingForm'
 import { EmptyState } from '@/components/ui'
 import { createSessionAction } from '@/lib/actions/calendar'
 import { requireUser } from '@/lib/auth'
 import { listCalendar, monthRange, sessionKinds, weekRange, type CalendarSession, type CalendarTask } from '@/lib/calendar'
 import { listLeads } from '@/lib/crm'
 import { todayIso } from '@/lib/format'
+import { appTimeZone, listMeetingsWithGoogle, suggestedStart, zonedParts, zonedToDate, type ExternalEvent, type Meeting } from '@/lib/meetings'
 
 export const metadata: Metadata = { title: 'Calendar' }
 
 type View = 'month' | 'week'
-type Event = { key: string; kind: string; title: string; href: string | null; sub: string; done?: boolean; overdue?: boolean; status?: string }
+type Event = { key: string; kind: string; title: string; href: string | null; sub: string; done?: boolean; overdue?: boolean; status?: string; external?: boolean }
 
-const kindLabel: Record<string, string> = { keynote: 'Keynote', workshop: 'Workshop', training: 'Training day', session: 'Session', task: 'Task due' }
+const kindLabel: Record<string, string> = { keynote: 'Keynote', workshop: 'Workshop', training: 'Training day', session: 'Session', meeting: 'Meeting', google: 'Google Calendar', task: 'Task due' }
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const isoDate = /^\d{4}-\d{2}-\d{2}$/
 
@@ -36,9 +38,23 @@ const daysBetween = (from: string, to: string) => {
   return out
 }
 
-function eventsByDay(sessions: CalendarSession[], tasks: CalendarTask[], today: string) {
+function eventsByDay(sessions: CalendarSession[], tasks: CalendarTask[], today: string, meetings: Meeting[] = [], external: ExternalEvent[] = []) {
   const map = new Map<string, Event[]>()
   const push = (day: string, event: Event) => map.set(day, [...(map.get(day) ?? []), event])
+  for (const m of meetings) {
+    const { day, time } = zonedParts(m.startsAt)
+    const cancelled = m.status === 'cancelled'
+    push(day, { key: m.id, kind: 'meeting', title: `${time} ${m.title}`, href: `/calendar/meetings/${m.id}`, sub: [cancelled ? 'Cancelled' : 'Meeting', `${Math.round((m.endsAt.getTime() - m.startsAt.getTime()) / 60_000)} min`, m.meetLink ? 'Google Meet' : m.location].filter(Boolean).join(', '), status: cancelled ? 'cancelled' : undefined })
+  }
+  for (const g of external) {
+    if (g.startsAt) {
+      const { day, time } = zonedParts(g.startsAt)
+      push(day, { key: `g-${g.id}`, kind: 'google', title: `${time} ${g.title}`, href: g.htmlLink, sub: ['Google Calendar', g.meetLink ? 'Google Meet' : g.location].filter(Boolean).join(', '), external: true })
+    } else if (g.allDay) {
+      const last = g.allDayEnd && g.allDayEnd > g.allDay ? addDays(g.allDayEnd, -1) : g.allDay
+      for (const day of daysBetween(g.allDay, last)) push(day, { key: `g-${g.id}-${day}`, kind: 'google', title: g.title, href: g.htmlLink, sub: 'Google Calendar, all day', external: true })
+    }
+  }
   for (const s of sessions) {
     const kind = sessionKinds.includes(s.kind as (typeof sessionKinds)[number]) ? s.kind : 'session'
     const where = [s.venue, s.city].filter(Boolean).join(', ')
@@ -60,6 +76,13 @@ function EventChip({ event }: { event: Event }) {
     </>
   )
   const label = `${event.title}, ${event.sub}`
+  if (event.href && event.external) {
+    return (
+      <a className="cal-event" href={event.href} target="_blank" rel="noreferrer" data-kind={event.kind} title={label} aria-label={`${label} (opens Google Calendar)`}>
+        {body}
+      </a>
+    )
+  }
   return event.href ? (
     <Link className="cal-event" href={event.href} data-kind={event.kind} data-done={event.done ? 'true' : undefined} data-overdue={event.overdue ? 'true' : undefined} data-status={event.status} title={label} aria-label={label}>
       {body}
@@ -82,8 +105,12 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
   const a = toDate(anchor)
   const month = monthRange(a.getUTCFullYear(), a.getUTCMonth() + 1)
   const range = view === 'month' ? { from: month.from, to: month.to } : weekRange(anchor)
-  const [{ sessions, tasks }, leads] = await Promise.all([listCalendar(range.from, range.to), listLeads({ limit: 100 })])
-  const byDay = eventsByDay(sessions, tasks, today)
+  const rangeStart = zonedToDate(`${range.from}T00:00`) ?? toDate(range.from)
+  const rangeEnd = zonedToDate(`${addDays(range.to, 1)}T00:00`) ?? toDate(addDays(range.to, 1))
+  const [{ sessions, tasks }, leads, google] = await Promise.all([listCalendar(range.from, range.to), listLeads({ limit: 100 }), listMeetingsWithGoogle(rangeStart, rangeEnd)])
+  const byDay = eventsByDay(sessions, tasks, today, google.meetings, google.external)
+  const timeZone = appTimeZone()
+  const defaultStart = anchor === today ? suggestedStart() : `${anchor}T10:00`
   const days = daysBetween(range.from, range.to)
 
   const prev = view === 'month' ? addMonths(anchor, -1) : addDays(anchor, -7)
@@ -98,8 +125,18 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
       <div className="page-head">
         <div>
           <h1>Calendar</h1>
-          <p>Sessions booked or pencilled in, and task due dates. Select an event to open its lead.</p>
+          <p>Meetings, sessions booked or pencilled in, and task due dates{google.connected ? ', with events from Google Calendar' : ''}. Select an event to open it.</p>
         </div>
+        <div className="cal-actions">
+        <details className="disclosure cal-add">
+          <summary className="btn btn-primary">
+            <Video className="icon-sm" aria-hidden="true" />
+            Schedule meeting
+          </summary>
+          <div className="cal-add-pop">
+            <MeetingForm connected={google.connected && !google.googleError} timeZone={timeZone} leads={leads.rows.map((l) => ({ id: l.id, title: l.title }))} defaults={{ start: defaultStart }} />
+          </div>
+        </details>
         <details className="disclosure cal-add">
           <summary className="btn btn-quiet">
             <Plus className="icon-sm" aria-hidden="true" />
@@ -158,7 +195,18 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
             </ActionForm>
           </div>
         </details>
+        </div>
       </div>
+
+      {google.googleError ? (
+        <p className="notice notice-error" role="alert">
+          Google Calendar could not be read: {google.googleError} <Link href="/settings?section=calendar">Check the connection</Link>
+        </p>
+      ) : !google.connected ? (
+        <p className="notice">
+          Meetings are kept in the panel only. <Link href="/settings?section=calendar">Connect Google Calendar</Link> to send invitations, add Meet links and see your Google events here.
+        </p>
+      ) : null}
 
       <div className="cal-bar">
         <div className="cal-nav">
@@ -265,7 +313,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
           </ol>
         ) : (
           <EmptyState icon={CalendarDays} title={view === 'month' ? 'Nothing this month' : 'Nothing this week'}>
-            Sessions and task due dates appear here. Add a session, or give a task a due date.
+            Meetings, sessions and task due dates appear here. Schedule a meeting, add a session, or give a task a due date.
           </EmptyState>
         )}
       </section>

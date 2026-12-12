@@ -1,9 +1,9 @@
 
-import { boolean, customType, date, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
+import { boolean, customType, date, index, integer, jsonb, numeric, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
 
 export const roleEnum = pgEnum('role', ['admin', 'staff'])
 export const stageEnum = pgEnum('lead_stage', ['new', 'contacted', 'proposal', 'won', 'lost'])
-export const sourceEnum = pgEnum('lead_source', ['company-enquiry', 'portfolio-invite', 'lead-email', 'manual'])
+export const sourceEnum = pgEnum('lead_source', ['company-enquiry', 'portfolio-invite', 'lead-email', 'manual', 'course-payment'])
 export const activityKindEnum = pgEnum('activity_kind', ['intake', 'note', 'stage', 'task'])
 
 const createdAt = () => timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
@@ -405,3 +405,62 @@ export const appSettings = pgTable('app_settings', {
 
 export type Stage = (typeof stageEnum.enumValues)[number]
 export type Source = (typeof sourceEnum.enumValues)[number]
+
+// The workspace's Google Calendar connection (one per panel). The refresh token is encrypted with
+// AES-256-GCM (see lib/google-calendar.ts) and never leaves the server.
+export const googleCalendarConnections = pgTable('google_calendar_connections', {
+  id: text('id').primaryKey().default('workspace'),
+  googleEmail: text('google_email').notNull(),
+  calendarId: text('calendar_id').notNull().default('primary'),
+  refreshTokenEnc: text('refresh_token_enc').notNull(),
+  connectedBy: uuid('connected_by').references(() => users.id, { onDelete: 'set null' }),
+  connectedAt: timestamp('connected_at', { withTimezone: true }).notNull().defaultNow(),
+  lastError: text('last_error'),
+})
+
+// Timed meetings scheduled from the panel. When Google Calendar is connected each one is mirrored as a
+// Google event (with invitations and an optional Meet link) and kept in step both ways.
+export const meetings = pgTable(
+  'meetings',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    title: text('title').notNull(),
+    description: text('description'),
+    location: text('location'),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
+    attendees: jsonb('attendees').$type<string[]>().notNull().default([]),
+    leadId: uuid('lead_id').references(() => leads.id, { onDelete: 'set null' }),
+    status: text('status').notNull().default('scheduled'),
+    withMeet: boolean('with_meet').notNull().default(false),
+    meetLink: text('meet_link'),
+    googleEventId: text('google_event_id'),
+    googleHtmlLink: text('google_html_link'),
+    syncError: text('sync_error'),
+    createdBy: uuid('created_by').references(() => users.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('meetings_start_idx').on(t.startsAt), index('meetings_lead_idx').on(t.leadId), uniqueIndex('meetings_google_event_idx').on(t.googleEventId)],
+)
+
+// Course payments confirmed by Razorpay on the brand site (checkout confirmation and/or the payment.captured
+// webhook, so the same payment can arrive twice). payment_id is unique: a repeat delivery records nothing.
+export const coursePayments = pgTable(
+  'course_payments',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    paymentId: text('payment_id').notNull(),
+    orderId: text('order_id'),
+    amount: numeric('amount', { precision: 12, scale: 2, mode: 'number' }).notNull(),
+    course: text('course').notNull(),
+    batch: text('batch'),
+    scholarshipOff: numeric('scholarship_off', { precision: 12, scale: 2, mode: 'number' }),
+    via: text('via'),
+    contactId: uuid('contact_id').references(() => contacts.id, { onDelete: 'set null' }),
+    leadId: uuid('lead_id').references(() => leads.id, { onDelete: 'set null' }),
+    inboxItemId: uuid('inbox_item_id').references(() => inboxItems.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex('course_payments_payment_idx').on(t.paymentId), index('course_payments_contact_idx').on(t.contactId)],
+)

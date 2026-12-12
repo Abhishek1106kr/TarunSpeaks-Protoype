@@ -62,6 +62,16 @@ export function enquiryFields(mapped: MappedIntake, payload: Record<string, unkn
     )
   } else if (mapped.source === 'portfolio-invite') {
     rows.push(['Format', p('format')], ['When and where', p('when')], ['Message', p('message')])
+  } else if (mapped.source === 'course-payment') {
+    rows.push(
+      ['Course', str(details.course)],
+      ['Batch', str(details.batch)],
+      ['Amount paid', str(details.amount)],
+      ['Scholarship', str(details.scholarship)],
+      ['Payment ID', str(details.paymentId)],
+      ['Order ID', str(details.orderId)],
+      ['Confirmed by', p('via') === 'webhook' ? 'Razorpay webhook' : p('via') === 'checkout' ? 'Checkout confirmation' : p('via')],
+    )
   } else {
     rows.push(['Captured from', str(details.sourceLabel)])
   }
@@ -74,6 +84,7 @@ export function enquirySubject(mapped: MappedIntake, payload: Record<string, unk
   let subject: string
   if (mapped.source === 'portfolio-invite') subject = `New speaking invitation: ${join(str(payload.format) || 'format not given', org)}`
   else if (mapped.source === 'lead-email') subject = `New email lead: ${mapped.contact.email}`
+  else if (mapped.source === 'course-payment') subject = `New course payment: ${str(mapped.lead.details.amount)} from ${mapped.contact.name || mapped.contact.email}`
   else subject = `${str(payload.request) === 'consultation' ? 'New consultation request' : 'New enquiry'}: ${join(mapped.lead.interest || 'general', org)}`
   return subject.replace(/[\r\n]+/g, ' ').slice(0, 180)
 }
@@ -83,7 +94,14 @@ export function enquiryEmail(input: { mapped: MappedIntake; payload: Record<stri
   const subject = enquirySubject(mapped, payload)
   const fields = enquiryFields(mapped, payload)
   const site = mapped.source === 'portfolio-invite' ? 'Tarun Makhija website' : 'TarunSpeaks website'
-  const intro = input.isNewLead ? 'A new enquiry arrived and was added to the pipeline as a lead.' : 'This was added to the sender’s open lead.'
+  const intro =
+    mapped.source === 'course-payment'
+      ? input.isNewLead
+        ? 'A course payment was confirmed by Razorpay and recorded as a won lead.'
+        : 'A course payment was confirmed by Razorpay; the buyer’s open lead is now marked won.'
+      : input.isNewLead
+        ? 'A new enquiry arrived and was added to the pipeline as a lead.'
+        : 'This was added to the sender’s open lead.'
   const cell = 'padding:9px 12px;border-top:1px solid #e3e6ee;vertical-align:top;font-size:14px;line-height:1.5;color:#1c2333;'
   const rows = fields
     .map(

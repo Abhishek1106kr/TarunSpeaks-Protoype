@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Building2, ExternalLink, Inbox as InboxIcon, Mail, Mic, PenLine, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, Building2, ExternalLink, IndianRupee, Inbox as InboxIcon, Mail, Mic, PenLine, type LucideIcon } from 'lucide-react'
 import { Avatar, EmptyState, Flag } from '@/components/ui'
 import { RunNowForm } from '@/components/BuiltinControls'
 import { markAllReadAction } from '@/lib/actions/inbox'
@@ -10,6 +10,7 @@ import { builtinAvailable, getBuiltinAgents } from '@/lib/builtin/runner'
 import type { Source } from '@/db/schema'
 import { formatDateTime } from '@/lib/format'
 import { getInboxItem, listInbox, type InboxStatus } from '@/lib/inbox'
+import { formatRupees } from '@/lib/intake'
 import { stageLabel } from '@/lib/labels'
 import { Ago } from '@/lib/ui/time'
 import { ReadToggle } from './ReadToggle'
@@ -21,6 +22,7 @@ const sourceMeta: Record<Source, { icon: LucideIcon; tag: string; label: string 
   'portfolio-invite': { icon: Mic, tag: 'Speaking invite', label: 'Portfolio speaking invite' },
   'lead-email': { icon: Mail, tag: 'Sign-up', label: 'Email sign-up' },
   manual: { icon: PenLine, tag: 'Manual', label: 'Added by hand' },
+  'course-payment': { icon: IndianRupee, tag: 'Payment', label: 'Course payment (Razorpay)' },
 }
 
 // The company site sends option values for these; show them as words.
@@ -64,6 +66,12 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
         ['Timeline', str(payload.timeline) ? (timeline[String(payload.timeline)] ?? str(payload.timeline)) : null],
         ['Format', str(payload.format)],
         ['Date and place', str(payload.when)],
+        ['Course', str(payload.course)],
+        ['Batch', str(payload.batch)],
+        ['Amount paid', typeof payload.amount === 'number' ? formatRupees(payload.amount) : null],
+        ['Scholarship', typeof payload.scholarshipOff === 'number' && payload.scholarshipOff > 0 ? `${formatRupees(payload.scholarshipOff)} off` : null],
+        ['Payment ID', str(payload.paymentId)],
+        ['Order ID', str(payload.orderId)],
       ].filter(([, v]) => v) as [string, string][])
     : []
   const message = item ? (str(payload.message) ?? item.body) : ''

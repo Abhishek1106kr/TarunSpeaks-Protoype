@@ -1,7 +1,7 @@
 // Parses the JSON the two sites already POST to CONTACT_WEBHOOK_URL and maps it to CRM records.
 // Pure: no database access, so it is unit-tested directly (tests/intake.test.ts).
 //
-// The three payloads, as built today:
+// The payloads, as built today:
 //  - Company enquiry  (nextjs/app/contact/actions.ts, submitEnquiry): subject, text, request, name, email,
 //    organisation, role, interest, message, phone, contactMethod, callTime, teamSize, timeline, interestLabel,
 //    requestLabel, contactMethodLabel, callTimeLabel, submittedAt. The call preferences also appear inside `text`.
@@ -9,6 +9,9 @@
 //    The capture point ("Footer email form" or "Floating email-capture widget") is only inside `text`.
 //  - Portfolio invite (personalwebsite/app/actions.ts, submitInvite): subject, text, source: 'Portfolio invite form',
 //    name, email, organisation, format, when, message, submittedAt.
+//  - Course payment   (nextjs/lib/razorpay.ts, notifyPayment): source: 'Course payment', subject, text, paymentId,
+//    orderId, amount (rupees), name, email, phone, course, batch, scholarshipOff, via ('checkout' | 'webhook'),
+//    submittedAt. Sent once from the checkout confirmation and again from Razorpay's webhook: deduped on paymentId.
 import { z } from 'zod'
 import type { Source } from '@/db/schema'
 
@@ -54,6 +57,25 @@ export const portfolioInviteSchema = z.object({
 
 export const leadEmailSchema = z.object(base)
 
+const rupees = z.coerce.number().finite().nonnegative().max(10_000_000)
+
+export const coursePaymentSchema = z.object({
+  ...base,
+  source: z.literal('Course payment'),
+  paymentId: z.string().trim().min(1).max(100),
+  orderId: str(100),
+  amount: rupees,
+  name: str(150),
+  phone: str(40),
+  course: z.string().trim().min(1).max(200),
+  batch: str(100),
+  scholarshipOff: rupees.optional().default(0),
+  via: str(20),
+})
+
+// ₹4,999 or ₹4,999.50, Indian digit grouping.
+export const formatRupees = (amount: number) => `₹${amount.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`
+
 // The company site sends option values for these two fields (labels only appear inside `text`).
 // Copied from nextjs/app/contact/enquiry.ts; an unknown value is kept as sent.
 const teamSizeLabels: Record<string, string> = { 'under-25': 'Under 25 people', '25-100': '25–100 people', '100-500': '100–500 people', '500-plus': '500+ people', 'not-sure': 'Not sure yet' }
@@ -68,6 +90,8 @@ export type MappedIntake = {
   note: string
   // A bare email capture for someone who already has an open lead becomes a note on that lead, not a new lead.
   attachToOpenLead: boolean
+  // Course payments only: recorded once per paymentId; the person's open lead (or a new one) is marked won.
+  payment?: { paymentId: string; orderId: string | null; amount: number; course: string; batch: string | null; scholarshipOff: number; via: string | null }
 }
 
 export type IntakeResult = { ok: true; value: MappedIntake } | { ok: false; error: string }
@@ -106,6 +130,39 @@ export function mapIntake(payload: unknown): IntakeResult {
         },
         note: v.text || v.message,
         attachToOpenLead: false,
+      },
+    }
+  }
+
+  if (body.source === 'Course payment') {
+    const parsed = coursePaymentSchema.safeParse(body)
+    if (!parsed.success) return { ok: false, error: firstIssue(parsed.error) }
+    const v = parsed.data
+    const amount = formatRupees(v.amount)
+    const what = [v.course, v.batch].filter(Boolean).join(', ')
+    return {
+      ok: true,
+      value: {
+        source: 'course-payment',
+        contact: { email: v.email, name: v.name, phone: orNull(v.phone), jobTitle: null },
+        organisation: null,
+        lead: {
+          title: `Course payment: ${amount} for ${what}`,
+          interest: v.course,
+          details: {
+            course: v.course,
+            ...(v.batch ? { batch: v.batch } : {}),
+            amount,
+            ...(v.scholarshipOff ? { scholarship: `${formatRupees(v.scholarshipOff)} off` } : {}),
+            paymentId: v.paymentId,
+            ...(v.orderId ? { orderId: v.orderId } : {}),
+            sourceLabel: 'Razorpay course checkout',
+            submittedAt: v.submittedAt ?? null,
+          },
+        },
+        note: `Paid ${amount} for ${what} (payment ${v.paymentId})${v.text ? `\n\n${v.text}` : ''}`,
+        attachToOpenLead: false,
+        payment: { paymentId: v.paymentId, orderId: orNull(v.orderId), amount: v.amount, course: v.course, batch: orNull(v.batch), scholarshipOff: v.scholarshipOff, via: orNull(v.via) },
       },
     }
   }

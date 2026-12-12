@@ -3,15 +3,18 @@ import Link from 'next/link'
 import { Fragment } from 'react'
 import { notFound } from 'next/navigation'
 import { z } from 'zod'
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, Video } from 'lucide-react'
 import { ActionForm } from '@/components/ActionForm'
 import { SourceLabel, StageFlag, TypeTag, When } from '@/components/LeadTable'
+import { MeetingForm } from '@/components/MeetingForm'
 import { QuickStage } from '@/components/QuickStage'
 import { TaskList } from '@/components/TaskList'
 import { RunNowForm } from '@/components/BuiltinControls'
 import { Avatar, SectionHead } from '@/components/ui'
 import { builtinAvailable } from '@/lib/builtin/runner'
 import { getLead } from '@/lib/crm'
+import { getConnection } from '@/lib/google-calendar'
+import { appTimeZone, listLeadMeetings, suggestedStart, zonedParts } from '@/lib/meetings'
 import { formatDateTime } from '@/lib/format'
 import { leadTasks } from '@/lib/ui/pipeline'
 import { addNoteAction, createTaskAction } from '../../actions'
@@ -27,13 +30,18 @@ const detailLabels: [string, string][] = [
   ['when', 'Date and city'],
   ['teamSize', 'Team size'],
   ['timeline', 'Timeline'],
+  ['course', 'Course'],
+  ['batch', 'Batch'],
+  ['amount', 'Amount paid'],
+  ['scholarship', 'Scholarship'],
+  ['paymentId', 'Payment ID'],
   ['sourceLabel', 'Captured by'],
 ]
 
 export default async function LeadPage({ params }: PageProps<'/leads/[id]'>) {
   const { id } = await params
   if (!z.uuid().safeParse(id).success) notFound()
-  const [lead, tasks] = await Promise.all([getLead(id), leadTasks(id)])
+  const [lead, tasks, meetings, calendar] = await Promise.all([getLead(id), leadTasks(id), listLeadMeetings(id), getConnection()])
   if (!lead) notFound()
   const details = lead.details as Record<string, unknown>
   const contactName = lead.contact.name || lead.contact.email
@@ -133,6 +141,42 @@ export default async function LeadPage({ params }: PageProps<'/leads/[id]'>) {
               <dt>Created</dt>
               <dd className={s.num}>{formatDateTime(lead.createdAt)}</dd>
             </dl>
+          </section>
+
+          <section aria-labelledby="meetings-title">
+            <SectionHead title="Meetings" id="meetings-title" meta={meetings.filter((m) => m.status !== 'cancelled' && m.endsAt > new Date()).length ? 'Upcoming' : undefined} />
+            {meetings.length ? (
+              <ul className="lead-meetings">
+                {meetings.map((m) => {
+                  const p = zonedParts(m.startsAt)
+                  return (
+                    <li key={m.id} data-status={m.status}>
+                      <Link href={`/calendar/meetings/${m.id}`}>{m.title}</Link>
+                      <span className={s.sub}>
+                        {new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${p.day}T00:00:00Z`))} at {p.time}
+                        {m.status === 'cancelled' ? ', cancelled' : ''}
+                      </span>
+                      {m.meetLink && m.status !== 'cancelled' ? (
+                        <a className="btn btn-quiet btn-tiny" href={m.meetLink} target="_blank" rel="noreferrer">
+                          <Video className="icon-sm" aria-hidden="true" />
+                          Join Meet
+                        </a>
+                      ) : null}
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : (
+              <p className={s.note}>No meetings with this lead yet.</p>
+            )}
+            <details className="disclosure">
+              <summary className="btn btn-quiet btn-tiny">Schedule a meeting</summary>
+              <MeetingForm
+                connected={Boolean(calendar && !calendar.lastError)}
+                timeZone={appTimeZone()}
+                defaults={{ title: `Call with ${contactName}${lead.organisation ? `, ${lead.organisation.name}` : ''}`, attendees: [lead.contact.email], leadId: lead.id, start: suggestedStart(1) }}
+              />
+            </details>
           </section>
 
           <section aria-labelledby="tasks-title">

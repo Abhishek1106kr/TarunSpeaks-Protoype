@@ -48,13 +48,20 @@ export async function POST(request: Request) {
 
   try {
     const result = await recordIntake(mapped.value, payload)
-    // Built-in agents (triage, keynote) run in the background when the Claude API is configured.
-    if (result.leadCreated) onIntake(result.leadId, mapped.value.source)
+    // A course payment delivered a second time (checkout confirmation and Razorpay webhook): already recorded.
+    if (result.duplicate) return Response.json({ ok: true, source: mapped.value.source, duplicate: true }, { status: 200 })
+    const payment = mapped.value.source === 'course-payment'
+    // Built-in agents (triage, keynote) run in the background when the Claude API is configured; not for payments.
+    if (result.leadCreated && !payment) onIntake(result.leadId, mapped.value.source)
     // Email the enquiry recipients after the response (Resend, or the Outbox without a key). Never fails the request.
     emailEnquiryLater({ mapped: mapped.value, payload, inboxItemId: result.inboxItemId, isNewLead: result.leadCreated })
     // Push to admins' devices after the response; a no-op when push is not set up.
     const contact = mapped.value.contact
-    onEnquiryReceived({ inboxItemId: result.inboxItemId, subject: mapped.value.lead.title, from: [contact.name, mapped.value.organisation].filter(Boolean).join(', ') || contact.email })
+    onEnquiryReceived(
+      payment
+        ? { inboxItemId: result.inboxItemId, title: 'New course payment', subject: [`${String(mapped.value.lead.details.amount)} from ${contact.name || contact.email}`, mapped.value.lead.interest].filter(Boolean).join(', '), from: '' }
+        : { inboxItemId: result.inboxItemId, subject: mapped.value.lead.title, from: [contact.name, mapped.value.organisation].filter(Boolean).join(', ') || contact.email },
+    )
     return Response.json({ ok: true, source: mapped.value.source, ...result }, { status: result.leadCreated ? 201 : 200 })
   } catch (error) {
     console.error('Intake failed to save', error instanceof Error ? error.message : error)

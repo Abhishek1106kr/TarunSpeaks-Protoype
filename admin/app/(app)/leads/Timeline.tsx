@@ -46,7 +46,7 @@ export function Timeline({ items, showLead = false, empty }: { items: TimelineEn
             )}
             <div>
               <p className={s.eventHead}>
-                <b>{actor}</b> {item.kind === 'intake' && !agent && !item.userName ? 'brought in a new enquiry' : kind.verb}
+                <b>{actor}</b> {item.kind === 'intake' && item.actorLabel === 'Razorpay' ? 'confirmed a course payment' : item.kind === 'intake' && !agent && !item.userName ? 'brought in a new enquiry' : kind.verb}
                 {item.actorLabel && item.userName ? `, approved by ${item.userName}` : ''}
                 <When value={item.createdAt} className={s.when} />
               </p>

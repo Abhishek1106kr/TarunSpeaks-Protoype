@@ -165,6 +165,9 @@ a.d3-chip:active, .code-block .copy-btn:active, .run-toggle:active, .state-pill:
 [data-kind='training'] { --kind: var(--warning); }
 [data-kind='session'] { --kind: var(--color-ink-2); }
 [data-kind='task'] { --kind: var(--color-muted); }
+[data-kind='meeting'] { --kind: var(--color-accent); }
+[data-kind='google'] { --kind: var(--info); }
+[data-kind='google'] > .cal-swatch { background: transparent; border: 1.5px dashed var(--kind); }
 .cal-swatch { width: 8px; height: 8px; flex: none; border-radius: 2px; background: var(--kind); }
 [data-kind='task'] > .cal-swatch { background: transparent; border: 1.5px solid var(--kind); }
 table.cal-grid { table-layout: fixed; border: 1px solid var(--color-rule); border-radius: var(--radius-panel); overflow: clip; }
@@ -283,6 +286,7 @@ a.cal-event:hover { background: var(--color-paper-4); color: var(--color-ink); }
   table.cal-grid { display: none; }
   .cal-agenda { display: block; }
   .cal-legend { margin-top: 0; }
+  .cal-actions { flex: 1 1 100%; min-width: 0; }
   .cal-add { flex: 1 1 100%; min-width: 0; }
   .cal-add-pop { position: static; width: auto; max-width: none; margin-top: var(--space-xs); box-shadow: none; }
   .ap { grid-template-columns: auto minmax(0, 1fr); }
@@ -312,3 +316,17 @@ td.num details form { display: flex; justify-content: flex-end; }
 .st-recipients li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 44px; padding: var(--space-2xs) var(--space-md); }
 .st-recipients li + li { border-top: 1px solid var(--color-rule); }
 .st-recipient { min-width: 0; overflow-wrap: anywhere; font-size: var(--text-sm); }
+
+/* Settings > Google Calendar, and meetings */
+.notice-error { border-color: color-mix(in oklab, var(--danger) 55%, transparent); color: var(--color-ink); }
+.st-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-sm) var(--space-lg); max-width: 640px; margin: 0; }
+.st-facts dt { color: var(--color-ink-3, var(--color-ink-2)); font-size: var(--text-xs, 0.75rem); }
+.st-facts dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.st-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.cal-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: flex-start; }
+.lead-meetings { list-style: none; margin: 0 0 var(--space-sm); padding: 0; display: grid; gap: var(--space-xs); }
+.lead-meetings li { display: grid; gap: var(--space-3xs); justify-items: start; }
+.lead-meetings li[data-status='cancelled'] a:first-child { text-decoration: line-through; color: var(--color-muted); }
+.meeting-agenda { white-space: pre-wrap; max-width: 640px; }
+.meeting-edit { max-width: 520px; }
+.crumb { display: inline-flex; align-items: center; gap: var(--space-3xs); margin-bottom: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 500; }

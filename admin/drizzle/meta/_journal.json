@@ -64,6 +64,20 @@
       "when": 1797067907509,
       "tag": "0008_app_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797095057177,
+      "tag": "0009_google_calendar",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797096988879,
+      "tag": "0010_course_payments",
+      "breakpoints": true
     }
   ]
 }

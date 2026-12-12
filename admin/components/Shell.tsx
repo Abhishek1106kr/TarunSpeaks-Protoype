@@ -34,8 +34,8 @@ const icons: Record<string, LucideIcon> = {
 export type ShellNavItem = { href: string; label: string; icon?: string; tile?: string; count?: number; hot?: boolean }
 export type ShellNavGroup = { name: string; items: ShellNavItem[] }
 
-const crumbNames: Record<string, string> = { leads: 'Leads', contacts: 'People', organisations: 'Organisations', tasks: 'Tasks', knowledge: 'Knowledge', source: 'Source', ask: 'Ask', agents: 'Agents', settings: 'Settings', inbox: 'Inbox', approvals: 'Approvals', calendar: 'Calendar', usage: 'Usage', website: 'Website', brand: 'TarunSpeaks', portfolio: 'Tarun Makhija', changes: 'Changes', outbox: 'Outbox', history: 'History' }
-const recordNames: Record<string, string> = { leads: 'Lead', contacts: 'Person', organisations: 'Organisation', inbox: 'Message', agents: 'Agent', brand: 'Document', portfolio: 'Document' }
+const crumbNames: Record<string, string> = { leads: 'Leads', contacts: 'People', organisations: 'Organisations', tasks: 'Tasks', knowledge: 'Knowledge', source: 'Source', ask: 'Ask', agents: 'Agents', settings: 'Settings', inbox: 'Inbox', approvals: 'Approvals', calendar: 'Calendar', usage: 'Usage', website: 'Website', brand: 'TarunSpeaks', portfolio: 'Tarun Makhija', changes: 'Changes', outbox: 'Outbox', history: 'History', meetings: 'Meetings' }
+const recordNames: Record<string, string> = { leads: 'Lead', contacts: 'Person', organisations: 'Organisation', inbox: 'Message', agents: 'Agent', brand: 'Document', portfolio: 'Document', meetings: 'Meeting' }
 
 function crumbsFor(pathname: string) {
   const parts = pathname.split('/').filter(Boolean)

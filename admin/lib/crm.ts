@@ -45,10 +45,58 @@ async function upsertContact(tx: Tx, contact: MappedIntake['contact'], organisat
 
 const toPayload = (raw: unknown): Record<string, unknown> => (raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {})
 
-export async function recordIntake(mapped: MappedIntake, raw: unknown) {
+export type IntakeRecord = { leadId: string; contactId: string; leadCreated: boolean; contactCreated: boolean; inboxItemId: string; duplicate?: boolean }
+
+export async function recordIntake(mapped: MappedIntake, raw: unknown): Promise<IntakeRecord> {
   return getDb().transaction(async (tx) => {
+    // A course payment that was already recorded (checkout confirmation, then Razorpay's webhook): nothing new.
+    // Checked before any write; the unique payment_id below also stops two deliveries racing each other.
+    if (mapped.payment) {
+      const [seen] = await tx.select().from(schema.coursePayments).where(eq(schema.coursePayments.paymentId, mapped.payment.paymentId))
+      if (seen) return { leadId: seen.leadId ?? '', contactId: seen.contactId ?? '', leadCreated: false, contactCreated: false, inboxItemId: seen.inboxItemId ?? '', duplicate: true }
+    }
+
     const organisationId = await upsertOrganisation(tx, mapped.organisation)
     const contact = await upsertContact(tx, mapped.contact, organisationId)
+
+    if (mapped.payment) {
+      const pay = mapped.payment
+      const [claimed] = await tx
+        .insert(schema.coursePayments)
+        .values({ paymentId: pay.paymentId, orderId: pay.orderId, amount: pay.amount, course: pay.course, batch: pay.batch, scholarshipOff: pay.scholarshipOff || null, via: pay.via, contactId: contact.id })
+        .onConflictDoNothing({ target: schema.coursePayments.paymentId })
+        .returning({ id: schema.coursePayments.id })
+      if (!claimed) {
+        const [seen] = await tx.select().from(schema.coursePayments).where(eq(schema.coursePayments.paymentId, pay.paymentId))
+        return { leadId: seen?.leadId ?? '', contactId: contact.id, leadCreated: false, contactCreated: false, inboxItemId: seen?.inboxItemId ?? '', duplicate: true }
+      }
+
+      // The person's newest open lead becomes won; with none open, a new won lead records the sale.
+      const [open] = await tx
+        .select({ id: leads.id, stage: leads.stage })
+        .from(leads)
+        .where(and(eq(leads.contactId, contact.id), inArray(leads.stage, openStages)))
+        .orderBy(desc(leads.createdAt))
+        .limit(1)
+      let leadId: string
+      if (open) {
+        leadId = open.id
+        await tx.update(leads).set({ stage: 'won', updatedAt: new Date() }).where(eq(leads.id, open.id))
+        await tx.insert(activities).values({ leadId, contactId: contact.id, kind: 'stage', body: `Stage moved from ${stageLabel(open.stage)} to ${stageLabel('won')} (course payment)`, actorLabel: 'Razorpay' })
+      } else {
+        ;[{ id: leadId }] = await tx
+          .insert(leads)
+          .values({ title: mapped.lead.title, contactId: contact.id, organisationId, source: mapped.source, stage: 'won', interest: mapped.lead.interest, details: { ...mapped.lead.details, raw } })
+          .returning({ id: leads.id })
+      }
+      const [activity] = await tx.insert(activities).values({ leadId, contactId: contact.id, kind: 'intake', body: mapped.note, actorLabel: 'Razorpay' }).returning({ id: activities.id })
+      const [item] = await tx
+        .insert(schema.inboxItems)
+        .values({ source: mapped.source, subject: mapped.lead.title, body: mapped.note, payload: toPayload(raw), contactId: contact.id, leadId, activityId: activity.id })
+        .returning({ id: schema.inboxItems.id })
+      await tx.update(schema.coursePayments).set({ leadId, inboxItemId: item.id }).where(eq(schema.coursePayments.id, claimed.id))
+      return { leadId, contactId: contact.id, leadCreated: !open, contactCreated: contact.created, inboxItemId: item.id }
+    }
 
     if (mapped.attachToOpenLead) {
       const [open] = await tx

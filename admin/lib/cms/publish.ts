@@ -54,11 +54,11 @@ export async function publishSite(site: Site): Promise<PublishResult> {
 
   const dir = localDir(site)
   if (dir) {
-    const file = path.resolve(dir, 'data', 'cms.json')
+    const file = path.resolve(/* turbopackIgnore: true */ dir, 'data', 'cms.json')
     try {
       await writeJsonAtomic(file, content)
       local = file
-      parts.push(`Wrote ${path.join(path.basename(path.resolve(dir)), 'data', 'cms.json')}`)
+      parts.push(`Wrote ${path.join(path.basename(path.resolve(/* turbopackIgnore: true */ dir)), 'data', 'cms.json')}`)
     } catch (error) {
       ok = false
       parts.push(`Could not write the local file: ${error instanceof Error ? error.message : 'unknown error'}`)

@@ -15,7 +15,8 @@ const globalForModel = globalThis as unknown as { __adminExtractor?: Promise<Fea
 async function localExtractor() {
   globalForModel.__adminExtractor ??= (async () => {
     const { pipeline, env } = await import('@huggingface/transformers')
-    env.cacheDir = path.resolve(/* turbopackIgnore: true */ process.cwd(), '.cache', 'models')
+    // Serverless hosts (Vercel) only allow writes under /tmp; elsewhere keep the model next to the app.
+    env.cacheDir = process.env.VERCEL ? '/tmp/models' : path.resolve(/* turbopackIgnore: true */ process.cwd(), '.cache', 'models')
     return (await pipeline('feature-extraction', LOCAL_MODEL, { dtype: 'fp32' })) as unknown as FeatureExtractor
   })()
   try {

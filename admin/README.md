@@ -65,8 +65,75 @@ Optional web push through Firebase Cloud Messaging. Set the seven variables in `
 - The service worker is served by `app/firebase-messaging-sw.js/route.ts` from the public config. Messages are data-only, so the worker draws each notification once; while a panel tab is in front it shows as a toast instead.
 - Tokens that FCM reports as unregistered or invalid are deleted on the next send. Browsers need HTTPS (localhost is fine); on iPhone and iPad the panel must be added to the Home Screen first.
 
+## Google Calendar
+
+Settings > Google Calendar connects one Google account for the whole panel (an admin does it once). After that:
+
+- **Schedule a meeting** from the Calendar page or from a lead (the lead's email is filled in as a guest). Pick a start time (in `APP_TIMEZONE`), a length, guests and, optionally, a Google Meet link. The meeting is saved in the panel and added to the connected Google Calendar; Google emails every guest an invitation.
+- **Change or cancel** it on its meeting page: guests get an updated invitation or a cancellation. A note is added to the lead's timeline either way.
+- **Two-way:** the panel's calendar also shows the Google calendar's own events (dashed marker, opening in Google), and a meeting moved or cancelled in Google is updated in the panel the next time the calendar is opened.
+- Without a connection, meetings are kept in the panel only; saving one again after connecting adds it to Google.
+
+The refresh token is encrypted (AES-256-GCM, key from `GOOGLE_TOKEN_KEY` or the client secret) and stays on the server. Disconnect revokes it at Google.
+
+Google Cloud setup (same OAuth client as "Continue with Google"):
+
+1. APIs & Services > Library: enable **Google Calendar API**.
+2. OAuth consent screen > Data access (scopes): add `https://www.googleapis.com/auth/calendar.events`. While the app is in "Testing", add the connecting Google account under Test users.
+3. Credentials > your Web client > Authorised redirect URIs: add `{APP_URL}/api/google-calendar/callback` (local: `http://localhost:3300/api/google-calendar/callback`), next to `{APP_URL}/api/auth/google/callback`.
+4. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, restart, then Settings > Google Calendar > Connect Google Calendar.
+
 ## Production notes
 
 - `DATABASE_URL` can be any Postgres with pgvector. Neon works. Supabase works too: enable the `vector` extension (Database > Extensions) before `npm run db:migrate`; with its transaction pooler (port 6543) prepared statements are turned off automatically (or set `DB_PREPARE=false`). Run `npm run db:migrate` against it.
 - The Re-index button reads the repo from `KNOWLEDGE_ROOT`. Where the repo is not on disk (most serverless hosts), run `npm run ingest` from a checkout with `DATABASE_URL` set to production.
 - Rate limits (intake, MCP, sign-in) are in memory, per process. On several instances, put a shared store behind `lib/ratelimit.ts`.
+
+## Deploy to Vercel
+
+The panel is a separate Vercel project from the two sites, built from this repo with **Root Directory `admin`** (framework Next.js; `vercel.json` sets `npm ci`, `npm run build` and the daily agent cron at 04:00 UTC, which works on the Hobby plan). Functions stay well under the size limit: only the Linux x64 ONNX runtime is shipped, and the embedding model is downloaded to `/tmp` on first use.
+
+1. **Database (Supabase).** Enable the `vector` extension. Use the **session pooler** connection string (port 5432, user `postgres.<project-ref>`, `?sslmode=require`; percent-encode special characters in the password, e.g. `@` as `%40`) and set `DB_POOL_MAX=5`. From a checkout, with `DATABASE_URL` pointing at it: `npm run db:migrate`, `npm run create-admin -- --email ... --name ...`, `npm run cms:seed`, `npm run ingest`.
+2. **Create the Vercel project** (Import the GitHub repo, Root Directory `admin`) and set these environment variables for Production:
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | Supabase session pooler string (see step 1) |
+| `DB_POOL_MAX` | `5` |
+| `APP_URL` | the panel's public URL, e.g. `https://admin.tarunspeaks.in` (no trailing slash) |
+| `INTAKE_SECRET` | random, 32+ characters (`node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`) |
+| `CMS_READ_KEY` | random, 16+ characters; the same value goes on both sites |
+| `CRON_SECRET` | random, 16+ characters (Vercel cron sends it automatically) |
+| `OWNER_EMAIL` | who approves website changes (comma separated) |
+| `RESEND_API_KEY`, `MAIL_FROM` | Resend key, and a sender on a domain verified in Resend |
+| `BRAND_DEPLOY_HOOK_URL`, `PORTFOLIO_DEPLOY_HOOK_URL` | each site's Deploy Hook (site project > Settings > Git > Deploy Hooks) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in and Google Calendar |
+| `ANTHROPIC_API_KEY` | optional: Ask and the built-in agents |
+| `NEXT_PUBLIC_FIREBASE_*` (6), `FIREBASE_SERVICE_ACCOUNT` | optional: push notifications |
+| `APP_TIMEZONE` | `Asia/Kolkata` (default) |
+| `KNOWLEDGE_REPO_URL` | optional: `https://github.com/<owner>/<repo>` for source links |
+
+Leave `BRAND_LOCAL_DIR`, `PORTFOLIO_LOCAL_DIR` and `AGENT_SCHEDULER` unset in production.
+
+3. **Google:** add `{APP_URL}/api/auth/google/callback` and `{APP_URL}/api/google-calendar/callback` as authorised redirect URIs (see Google Calendar above).
+4. **Both site projects** (TarunSpeaks with Root Directory `nextjs`, Tarun Makhija with Root Directory `personalwebsite`), then redeploy each:
+
+| Variable | Value |
+|---|---|
+| `CONTACT_WEBHOOK_URL` | `{APP_URL}/api/intake?key=<INTAKE_SECRET>` |
+| `CMS_URL` | `{APP_URL}` |
+| `CMS_READ_KEY` | the same value as on the panel |
+
+**Course payments (brand site, Razorpay).** The brand site posts each verified payment to the same `CONTACT_WEBHOOK_URL` (`source: 'Course payment'`); the panel records it once per Razorpay payment ID (the checkout confirmation and the webhook both send it), marks the buyer's open lead won (or adds a won lead), puts it in the Inbox as a payment and sends the enquiry email and push notification. On the brand site project also set:
+
+| Variable | Value |
+|---|---|
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Razorpay Dashboard > Account & Settings > API keys (live keys in production) |
+| `RAZORPAY_WEBHOOK_SECRET` | the secret you type when adding the webhook below |
+| `COURSE_SCHOLARSHIP_CODES` | scholarship codes as `CODE=rupees` pairs, e.g. `MERIT1000=1000,EARLY500=500` |
+
+In Razorpay > Webhooks, add `https://<brand-site>/api/payments/razorpay` with the event `payment.captured`.
+
+5. **Check:** sign in, send a test enquiry from each site (it appears in the Inbox and is emailed), make a test course payment in Razorpay test mode (one Inbox payment, even though it is delivered twice), approve a small website change (the site rebuilds through its deploy hook), and connect Google Calendar.
+
+The Re-index button needs the repo on disk, which serverless hosts do not have: re-run `npm run ingest` from a checkout (with the production `DATABASE_URL`) after content changes.

@@ -4,6 +4,7 @@ export type LeadType = 'Keynote' | 'Consulting' | 'Training' | 'AI capability' |
 // Read from where the lead came from and what it asked for.
 export function leadType(source: string, interest: string | null | undefined): LeadType {
   if (source === 'lead-email') return 'Sign-up'
+  if (source === 'course-payment') return 'Course'
   const text = (interest ?? '').toLowerCase()
   if (source === 'portfolio-invite') return /workshop|training/.test(text) ? 'Training' : 'Keynote'
   if (/\bai\b|artificial/.test(text)) return 'AI capability'

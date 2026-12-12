@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Bell, Globe, Mail, MailPlus, Users } from 'lucide-react'
+import { Bell, CalendarDays, Globe, Mail, MailPlus, Users } from 'lucide-react'
 import { ActionForm } from '@/components/ActionForm'
 import { CodeBlock } from '@/components/CopyButton'
 import { PushSettings } from '@/components/push/PushSettings'
 import { Avatar, EmptyState, Flag, SectionHead, type FlagTone } from '@/components/ui'
 import { revokeInviteAction } from '@/lib/actions/invites'
+import { disconnectCalendarAction } from '@/lib/actions/meetings'
 import { addEnquiryRecipientAction, removeEnquiryRecipientAction } from '@/lib/actions/settings'
 import { requireUser } from '@/lib/auth'
 import { listUsers } from '@/lib/crm'
@@ -13,6 +14,7 @@ import { MIN_PASSWORD_LENGTH } from '@/lib/crypto'
 import { formatDate, formatDateTime } from '@/lib/format'
 import { mailMode } from '@/lib/enquiry-email'
 import { getEnquiryRecipients, MAX_RECIPIENTS } from '@/lib/enquiry-notify'
+import { calendarConfigured, calendarRedirectUri, getConnection } from '@/lib/google-calendar'
 import { listInvites, type InviteStatus } from '@/lib/invites'
 import { listPushDevices } from '@/lib/push'
 import { publicPushConfig } from '@/lib/push-config'
@@ -28,6 +30,7 @@ const sections = [
   { key: 'forms', label: 'Website forms', icon: Globe },
   { key: 'emails', label: 'Enquiry emails', icon: Mail },
   { key: 'notifications', label: 'Notifications', icon: Bell },
+  { key: 'calendar', label: 'Google Calendar', icon: CalendarDays },
 ] as const
 type Section = (typeof sections)[number]['key']
 
@@ -42,7 +45,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   // Everyone can manage their own notifications and see who gets enquiry emails; the rest is for admins.
   const user = await requireUser()
   const isAdmin = user.role === 'admin'
-  const visible = sections.filter((s) => isAdmin || s.key === 'notifications' || s.key === 'emails')
+  const visible = sections.filter((s) => isAdmin || s.key === 'notifications' || s.key === 'emails' || s.key === 'calendar')
   const sp = await searchParams
   const section: Section = visible.some((s) => s.key === sp.section) ? (sp.section as Section) : visible[0].key
 
@@ -64,7 +67,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           ))}
         </nav>
         <div className="st-body">
-          {section === 'notifications' ? <Notifications userId={user.id} /> : section === 'emails' ? <EnquiryEmails canEdit={isAdmin} /> : section === 'team' ? <Team adminId={user.id} /> : section === 'invites' ? <Invites /> : <Forms />}
+          {section === 'notifications' ? <Notifications userId={user.id} /> : section === 'calendar' ? <GoogleCalendar canEdit={isAdmin} status={typeof sp.calendar === 'string' ? sp.calendar : undefined} detail={typeof sp.detail === 'string' ? sp.detail : undefined} /> : section === 'emails' ? <EnquiryEmails canEdit={isAdmin} /> : section === 'team' ? <Team adminId={user.id} /> : section === 'invites' ? <Invites /> : <Forms />}
         </div>
       </div>
     </div>
@@ -236,6 +239,75 @@ function Forms() {
         The key travels in the query string because the sites send no custom headers. URLs can end up in logs, so keep the address private and change <code>INTAKE_SECRET</code> if it leaks. A sender that can set headers should use <code>Authorization: Bearer &lt;INTAKE_SECRET&gt;</code> with the plain address.
       </p>
     </section>
+  )
+}
+
+const calendarMessages: Record<string, { tone: 'ok' | 'error'; text: string }> = {
+  connected: { tone: 'ok', text: 'Google Calendar is connected. New meetings go straight to it.' },
+  cancelled: { tone: 'error', text: 'Google sign-in was cancelled, so nothing changed.' },
+  failed: { tone: 'error', text: 'Google Calendar could not be connected.' },
+  off: { tone: 'error', text: 'Google is not set up on the server yet.' },
+  'admin-only': { tone: 'error', text: 'Only an admin can connect Google Calendar.' },
+}
+
+async function GoogleCalendar({ canEdit, status, detail }: { canEdit: boolean; status?: string; detail?: string }) {
+  const configured = calendarConfigured()
+  const conn = configured ? await getConnection() : null
+  const message = status ? calendarMessages[status] : undefined
+  return (
+    <>
+      <section className="d3-section" aria-labelledby="gcal-title">
+        <SectionHead id="gcal-title" title="Google Calendar" meta={<Flag tone={conn ? (conn.lastError ? 'amber' : 'green') : 'off'}>{conn ? (conn.lastError ? 'Needs attention' : 'Connected') : configured ? 'Not connected' : 'Not set up'}</Flag>} />
+        <p className="meta">Meetings you schedule in the panel (from the Calendar or a lead) are added to this Google Calendar with invitations to every guest and an optional Google Meet link. Events already in that calendar show in the panel, and moving or cancelling a meeting in Google updates it here.</p>
+        {message ? (
+          <p className={message.tone === 'ok' ? 'notice' : 'notice notice-error'} role={message.tone === 'ok' ? 'status' : 'alert'}>
+            {message.text}
+            {detail && message.tone === 'error' ? ` ${detail}` : ''}
+          </p>
+        ) : null}
+        {!configured ? (
+          <p className="notice">Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to the server environment (the same Google client as Google sign-in), turn on the Google Calendar API in that Google Cloud project, and add <code>{calendarRedirectUri()}</code> as an authorised redirect URI. The README lists every step.</p>
+        ) : conn ? (
+          <>
+            <dl className="st-facts">
+              <div>
+                <dt>Google account</dt>
+                <dd>{conn.googleEmail}</dd>
+              </div>
+              <div>
+                <dt>Calendar</dt>
+                <dd>{conn.calendarId === 'primary' ? 'Main calendar' : conn.calendarId}</dd>
+              </div>
+              <div>
+                <dt>Connected</dt>
+                <dd>{formatDateTime(conn.connectedAt)}</dd>
+              </div>
+            </dl>
+            {conn.lastError ? <p className="notice notice-error">{conn.lastError}</p> : null}
+            {canEdit ? (
+              <div className="st-actions">
+                <a className="btn btn-quiet" href="/api/google-calendar/connect">
+                  Reconnect
+                </a>
+                <form action={disconnectCalendarAction}>
+                  <button type="submit" className="btn btn-ghost">
+                    Disconnect
+                  </button>
+                </form>
+              </div>
+            ) : null}
+          </>
+        ) : canEdit ? (
+          <div className="st-actions">
+            <a className="btn btn-primary" href="/api/google-calendar/connect">
+              Connect Google Calendar
+            </a>
+          </div>
+        ) : (
+          <p className="meta">Ask an admin to connect the team&apos;s Google Calendar.</p>
+        )}
+      </section>
+    </>
   )
 }
 

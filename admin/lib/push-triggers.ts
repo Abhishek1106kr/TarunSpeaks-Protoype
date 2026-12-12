@@ -18,10 +18,10 @@ export function onSiteChangeProposed(change: { id: string; site: string; title: 
 }
 
 // A website enquiry arrived through /api/intake: tell every admin.
-export function onEnquiryReceived(item: { inboxItemId: string | null | undefined; subject: string; from: string }) {
+export function onEnquiryReceived(item: { inboxItemId: string | null | undefined; subject: string; from: string; title?: string }) {
   inBackground(() =>
     notifyAdmins({
-      title: 'New website enquiry',
+      title: item.title ?? 'New website enquiry',
       body: item.from ? `${item.subject}. From ${item.from}.` : item.subject,
       link: item.inboxItemId ? `/inbox?item=${item.inboxItemId}` : '/inbox',
     }),
