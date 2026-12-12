@@ -20,33 +20,8 @@ env:
   NEXT_TELEMETRY_DISABLED: '1'
 
 jobs:
-  changes:
-    name: Detect changed apps
-    runs-on: ubuntu-latest
-    outputs:
-      brand: ${{ steps.filter.outputs.brand }}
-      portfolio: ${{ steps.filter.outputs.portfolio }}
-      admin: ${{ steps.filter.outputs.admin }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
-        id: filter
-        with:
-          filters: |
-            brand:
-              - 'nextjs/**'
-              - '.github/workflows/ci.yml'
-            portfolio:
-              - 'personalwebsite/**'
-              - '.github/workflows/ci.yml'
-            admin:
-              - 'admin/**'
-              - '.github/workflows/ci.yml'
-
   site:
     name: ${{ matrix.name }}
-    needs: changes
-    if: needs.changes.outputs[matrix.key] == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -54,10 +29,8 @@ jobs:
       matrix:
         include:
           - name: Brand site (tarunspeaks.in)
-            key: brand
             dir: nextjs
           - name: Portfolio (tarunmakhija.in)
-            key: portfolio
             dir: personalwebsite
     defaults:
       run:
@@ -79,8 +52,6 @@ jobs:
 
   admin:
     name: Admin panel
-    needs: changes
-    if: needs.changes.outputs.admin == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     services:
