@@ -283,3 +283,52 @@ html[data-festive="diwali"] body {
   background-size: 100% 56rem, 56px 56px, 56px 56px;
   background-position: 0 0, 0 0, 0 0;
 }
+
+/*
+ * Course page (app/courses). Motion carries meaning here: seats filling, a deadline ticking, the 90-day path
+ * drawing as you read it. Each plays once on entering view; without JS or with reduced motion the final state shows.
+ */
+.course-seat-taken { background: var(--color-brand-bright); border-color: var(--color-brand-bright); }
+.course-bar > span { width: var(--fill); }
+.course-sticky { transform: translateY(110%); transition: transform 0.45s var(--ease-editorial); }
+.course-sticky[data-shown] { transform: none; }
+.course-mentor-track { display: flex; flex-wrap: wrap; justify-content: center; }
+.course-mentor-dup { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .course-seats .course-seat-taken { background: transparent; transition: background-color 0.3s ease, border-color 0.3s ease; transition-delay: calc(var(--i) * 45ms); }
+  html.js .course-seats[data-shown] .course-seat-taken { background: var(--color-brand-bright); }
+  html.js .course-bar > span { width: 0; transition: width 1.4s var(--ease-editorial) 0.15s; }
+  html.js .course-bar[data-shown] > span { width: var(--fill); }
+  .course-tick-num { animation: course-tick 0.35s var(--ease-editorial); }
+  @keyframes course-tick { from { opacity: 0.2; transform: translateY(-0.35rem); } }
+  html.js [data-reveal="stage"] .course-node { background: var(--color-canvas); transition: background-color 0.5s ease, transform 0.5s var(--ease-editorial); transform: scale(0.7); }
+  html.js [data-reveal="stage"][data-shown] .course-node { background: var(--color-brand-bright); transform: none; }
+  @supports (animation-timeline: view()) {
+    .course-path-fill { transform-origin: top; animation: course-path linear both; animation-timeline: view(); animation-range: entry 20% cover 70%; }
+    @keyframes course-path { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  }
+  .course-mentor-track { flex-wrap: nowrap; width: max-content; animation: client-marquee 60s linear infinite; }
+  .course-mentor-dup { display: contents; }
+  .course-mentor-track-reverse { animation-direction: reverse; }
+  .course-mentors:hover .course-mentor-track, .course-mentors:focus-within .course-mentor-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-sticky { transition: none; }
+}
+.course-glow { background: radial-gradient(60% 80% at 85% 50%, color-mix(in srgb, var(--color-brand) 28%, transparent), transparent 70%); }
+.course-lift { transition: transform 0.3s var(--ease-editorial), border-color 0.3s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .course-lift:hover { transform: translateY(-3px); border-color: var(--color-brand-bright); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .course-live::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: inherit; animation: course-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  @keyframes course-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+  html.js [data-reveal="tile"].course-tile { opacity: 0; transform: translateY(0.75rem); transition: opacity 0.5s ease, transform 0.6s var(--ease-editorial); transition-delay: calc(var(--i) * 40ms); }
+  html.js [data-reveal="tile"].course-tile[data-shown] { opacity: 1; transform: none; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.js .course-tile[data-shown].course-lift:hover { transform: translateY(-3px); transition-delay: 0s; }
+}
+/* Lift the floating contact buttons above a bottom enrol bar while it is showing. */
+[aria-label="Contact options"] { transition: bottom 0.45s var(--ease-editorial); }
+body:has(.course-sticky[data-shown]) [aria-label="Contact options"] { bottom: 5.75rem; }

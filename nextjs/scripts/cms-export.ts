@@ -18,6 +18,7 @@ const pageNames: Record<string, string> = {
   speaking: 'speaking',
   consulting: 'consulting',
   'corporate-training': 'corporate training',
+  course: 'course page',
 }
 
 async function main() {
@@ -67,7 +68,8 @@ async function main() {
     insightTopics: { label: 'Insight topics', group: 'Insights', description: 'The topic filters on the insights page.', value: insights.insightTopics },
     insights: { label: 'Insight cards', group: 'Insights', description: 'Article cards. slug must match an article.', value: insights.insights },
     articles: { label: 'Articles', group: 'Insights', description: 'Full text of the articles from tarunmakhija.in. Change wording only with the owner’s approval.', value: articles.articles },
-    rmdm: { label: 'RMDM course', group: 'Courses', description: 'Everything on the RMDM course page: summary, audiences, phases, modules, pricing, FAQ, mentors and testimonials.', value: courses.rmdm },
+    rmdm: { label: 'Roadmap to Digital Marketing course', group: 'Courses', description: 'Everything on the course page: summary, audiences, stages, pricing, FAQ, mentors and testimonials. Mentor and alumni photos are found by name in public/images/rmdm.', value: courses.rmdm },
+    rmdmCohort: { label: 'Current batch (seats, deadline)', group: 'Courses', description: 'The live batch status on the course page. Update seatsTaken and scholarshipsLeft as people enrol. Dates as YYYY-MM-DD in IST; applyBy may add a time (YYYY-MM-DDTHH:mm). Leave a value empty (or null) to hide it: never enter a number that is not true.', value: courses.rmdmCohort },
     sectors: { label: 'Client sectors', group: 'Clients', description: 'Industry groups used to filter client logos. Each client names one sector id.', value: clients.sectors },
     clients: { label: 'Clients', group: 'Clients', description: 'The approved client list and logos. Names and sectors exactly as supplied by the owner.', value: clients.clients },
   }

@@ -4028,12 +4028,12 @@
       ]
     },
     "rmdm": {
-      "label": "RMDM course",
+      "label": "Roadmap to Digital Marketing course",
       "group": "Courses",
-      "description": "Everything on the RMDM course page: summary, audiences, phases, modules, pricing, FAQ, mentors and testimonials.",
+      "description": "Everything on the course page: summary, audiences, stages, pricing, FAQ, mentors and testimonials. Mentor and alumni photos are found by name in public/images/rmdm.",
       "value": {
         "slug": "rmdm",
-        "name": "RMDM",
+        "name": "Roadmap to Digital Marketing 2.0",
         "title": "Real Marketing. Real Results. 90 Days.",
         "summary": "A 90-day, cohort-based, AI-first career accelerator in marketing, led by Tarun Makhija and built from real campaigns.",
         "durationDays": 90,
@@ -4215,11 +4215,11 @@
         "faq": [
           {
             "question": "What does the application process involve?",
-            "answer": "You fill a short form with your background and goals. Our team calls you within 48 hours for a 15 to 20 minute conversation to understand if RMDM is the right fit for you right now. If accepted, you receive a confirmation and payment details. Not every applicant is accepted: each cohort is meant to be the right mix of people."
+            "answer": "You fill a short form with your background and goals. Our team calls you within 48 hours for a 15 to 20 minute conversation to understand if the course is the right fit for you right now. If accepted, you receive a confirmation and payment details. Not every applicant is accepted: each cohort is meant to be the right mix of people."
           },
           {
             "question": "Do I need prior experience in marketing?",
-            "answer": "No. RMDM starts from first principles before building into strategy and execution. We’ve had students who had never run a single ad come out managing full campaigns. What matters more is your commitment and clarity of goal, which is why we have the interview."
+            "answer": "No. The course starts from first principles before building into strategy and execution. We’ve had students who had never run a single ad come out managing full campaigns. What matters more is your commitment and clarity of goal, which is why we have the interview."
           },
           {
             "question": "I work full-time. Can I manage weekend sessions?",
@@ -4424,6 +4424,20 @@
             "Top 50 Upcoming Podcasters in India, 2021"
           ]
         }
+      }
+    },
+    "rmdmCohort": {
+      "label": "Current batch (seats, deadline)",
+      "group": "Courses",
+      "description": "The live batch status on the course page. Update seatsTaken and scholarshipsLeft as people enrol. Dates as YYYY-MM-DD in IST; applyBy may add a time (YYYY-MM-DDTHH:mm). Leave a value empty (or null) to hide it: never enter a number that is not true.",
+      "value": {
+        "batch": "",
+        "startDate": "2027-01-11",
+        "applyBy": "",
+        "seatsTotal": 30,
+        "seatsTaken": null,
+        "scholarshipsTotal": 10,
+        "scholarshipsLeft": null
       }
     },
     "sectors": {
@@ -5696,6 +5710,61 @@
         },
         {
           "id": "programs",
+          "visible": true
+        },
+        {
+          "id": "faq",
+          "visible": true
+        },
+        {
+          "id": "enquiry",
+          "visible": true
+        }
+      ]
+    },
+    "layout.course": {
+      "label": "Sections: course page",
+      "group": "Page layout",
+      "description": "Order and visibility of the page sections. Sections: hero: Hero with batch status; proof: Proof figures and awards; audiences: Who it is for; mentors: Mentor wall; journey: The 90-day journey; format: Format and what you get; tools: Tools covered; alumni: Alumni voices and where they work; instructor: Meet Tarun; pricing: Investment, seats and scholarships; faq: Questions; enquiry: Closing enquiry.",
+      "value": [
+        {
+          "id": "hero",
+          "visible": true
+        },
+        {
+          "id": "proof",
+          "visible": true
+        },
+        {
+          "id": "audiences",
+          "visible": true
+        },
+        {
+          "id": "mentors",
+          "visible": true
+        },
+        {
+          "id": "journey",
+          "visible": true
+        },
+        {
+          "id": "format",
+          "visible": true
+        },
+        {
+          "id": "tools",
+          "visible": true
+        },
+        {
+          "id": "alumni",
+          "visible": true
+        },
+        {
+          "id": "instructor",
+          "visible": true
+        },
+        {
+          "id": "pricing",
           "visible": true
         },
         {

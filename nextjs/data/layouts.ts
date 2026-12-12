@@ -51,6 +51,21 @@ export const layoutSections = {
     { id: 'faq', label: 'Questions' },
     { id: 'enquiry', label: 'Closing enquiry' },
   ],
+  course: [
+    { id: 'hero', label: 'Hero with batch status' },
+    { id: 'proof', label: 'Proof figures and awards' },
+    { id: 'audiences', label: 'Who it is for' },
+    { id: 'mentors', label: 'Mentor wall' },
+    { id: 'journey', label: 'The 90-day journey' },
+    { id: 'format', label: 'Format and what you get' },
+    { id: 'tools', label: 'Tools covered' },
+    { id: 'alumni', label: 'Alumni voices and where they work' },
+    { id: 'instructor', label: 'Meet Tarun' },
+    { id: 'countdown', label: 'Countdown and seats band' },
+    { id: 'pricing', label: 'Investment, seats and scholarships' },
+    { id: 'faq', label: 'Questions' },
+    { id: 'enquiry', label: 'Closing enquiry' },
+  ],
 } as const
 
 export type LayoutPage = keyof typeof layoutSections
