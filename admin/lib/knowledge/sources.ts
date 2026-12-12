@@ -30,8 +30,13 @@ const humanise = (name: string) =>
 
 function unwrap(node: ts.Expression): ts.Expression {
   let current = node
-  while (ts.isAsExpression(current) || ts.isSatisfiesExpression(current) || ts.isParenthesizedExpression(current) || ts.isTypeAssertionExpression(current)) {
-    current = current.expression
+  for (;;) {
+    if (ts.isAsExpression(current) || ts.isSatisfiesExpression(current) || ts.isParenthesizedExpression(current) || ts.isTypeAssertionExpression(current)) {
+      current = current.expression
+    } else if (ts.isCallExpression(current) && ts.isIdentifier(current.expression) && current.expression.text === 'cmsDoc' && current.arguments.length >= 2) {
+      // Site data is wrapped as cmsDoc('key', value) so the admin can override it; index the value in the code.
+      current = current.arguments[current.arguments.length - 1]
+    } else break
   }
   return current
 }
