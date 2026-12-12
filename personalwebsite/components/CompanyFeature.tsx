@@ -8,7 +8,7 @@ export function CompanyFeature() {
       <div className="wrap company-grid" data-reveal="rise">
         <div>
           <a className="company-logo" href={contact.companySite}>
-            <Image src="/images/tarunspeaks-logo.webp" alt="TarunSpeaks website" width={300} height={53} />
+            <Image src="/images/tarunspeaks-logo.webp" alt="TarunSpeaks website" width={235} height={37} />
           </a>
           <h2 id="company-title">I lead TarunSpeaks</h2>
           <p>A corporate training and consulting company built to inspire action, drive growth and spark transformation.</p>

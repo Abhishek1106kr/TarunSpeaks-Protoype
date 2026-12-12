@@ -37,3 +37,9 @@ public/drive-download*
 *.njsproj
 *.sln
 *.sw?
+
+# Local agent worktrees and internal design drafts (large, not for the public repo)
+.claude/worktrees/
+drafts/
+# Third-party skill with large assets; reinstall from skills-lock.json
+.claude/skills/design-taste-frontend/

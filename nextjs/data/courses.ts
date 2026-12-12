@@ -1,12 +1,13 @@
+import { cmsDoc } from './cms'
 // RMDM course facts. Sources, read 3 Dec 2026: the owner's live RMDM page (rmdm.tarunspeaks.in) and the syllabus
 // PDF it links (rmdm.tarunspeaks.in/syllabus.pdf, "Roadmap to Digital Marketing 2.0", Batch 12 edition).
 // The PDF's 5 stages and the page's 4 modules describe the same 90 days from two angles; both are kept and labelled.
 // Still left out: batch number and dates (the live page says "Batch 14, April 2026", now stale) and the
 // seat-availability counters. Alumni are shown as names only; no logos are reproduced.
 
-export const rmdm = {
+export const rmdm = cmsDoc('rmdm', {
   slug: 'rmdm',
-  name: 'RMDM',
+  name: 'Roadmap to Digital Marketing 2.0',
   title: 'Real Marketing. Real Results. 90 Days.',
   summary: 'A 90-day, cohort-based, AI-first career accelerator in marketing, led by Tarun Makhija and built from real campaigns.',
   durationDays: 90,
@@ -65,8 +66,8 @@ export const rmdm = {
     disclaimer: 'Previous achievements do not ensure future results. Securing employment or internships is contingent upon individual qualifications, experience and personal effort.',
   },
   faq: [
-    { question: 'What does the application process involve?', answer: 'You fill a short form with your background and goals. Our team calls you within 48 hours for a 15 to 20 minute conversation to understand if RMDM is the right fit for you right now. If accepted, you receive a confirmation and payment details. Not every applicant is accepted: each cohort is meant to be the right mix of people.' },
-    { question: 'Do I need prior experience in marketing?', answer: 'No. RMDM starts from first principles before building into strategy and execution. We’ve had students who had never run a single ad come out managing full campaigns. What matters more is your commitment and clarity of goal, which is why we have the interview.' },
+    { question: 'What does the application process involve?', answer: 'You fill a short form with your background and goals. Our team calls you within 48 hours for a 15 to 20 minute conversation to understand if the course is the right fit for you right now. If accepted, you receive a confirmation and payment details. Not every applicant is accepted: each cohort is meant to be the right mix of people.' },
+    { question: 'Do I need prior experience in marketing?', answer: 'No. The course starts from first principles before building into strategy and execution. We’ve had students who had never run a single ad come out managing full campaigns. What matters more is your commitment and clarity of goal, which is why we have the interview.' },
     { question: 'I work full-time. Can I manage weekend sessions?', answer: 'Yes, that’s exactly what the weekend format is designed for. Live sessions happen only on Saturday and Sunday, typically 2 to 3 hours each. You also get 30 hours of recorded content to catch up at your own pace if you miss a session.' },
     { question: 'What makes this different from a ₹5,000 online course?', answer: 'The cohort size (30 people), the live format, the 1:1 feedback, the application process, and the fact that Tarun has worked with 300+ real brands. You’re not watching videos: you’re building real work with a practitioner in the room, alongside peers who were selected for the same reason you were.' },
     { question: 'Will I get a certificate?', answer: 'Yes. Upon completion you receive a TarunSpeaks certificate you can add to your LinkedIn profile and resume.' },
@@ -113,4 +114,51 @@ export const rmdm = {
     line: 'A marketing practitioner, not only a trainer. Chief Educator and CEO of TarunSpeaks, and co-founder of Big Mouth Digital & Media.',
     recognition: ['BW Marketing 30 Under 30, 2023', 'Unacademy Top 50 Educators in India (ranked 38th)', 'Top 50 Upcoming Podcasters in India, 2021'],
   },
-} as const
+} as const)
+
+// The current batch, edited from the admin panel (Website > TarunSpeaks > rmdmCohort) as seats fill.
+// Every value here must be real. A blank value hides its element on the course page: no countdown without a
+// real deadline, no "seats left" without a real count. seatsTotal (30) and scholarshipsTotal (10) are from the
+// syllabus (p.2 "30 exclusive seats", p.22 "10 deserving learners").
+export type RmdmCohort = {
+  batch: string // e.g. "Batch 15"
+  startDate: string // YYYY-MM-DD (IST)
+  applyBy: string // YYYY-MM-DD or YYYY-MM-DDTHH:mm (IST); applications close at the end of that day if no time
+  seatsTotal: number
+  seatsTaken: number | null
+  scholarshipsTotal: number
+  scholarshipsLeft: number | null
+}
+export const rmdmCohort: RmdmCohort = cmsDoc('rmdmCohort', {
+  batch: '',
+  startDate: '2027-01-11', // revised start date, confirmed by the owner on 12 Dec 2026
+  applyBy: '',
+  seatsTotal: 30,
+  seatsTaken: null,
+  scholarshipsTotal: 10,
+  scholarshipsLeft: null,
+} as RmdmCohort)
+
+// Images extracted from the syllabus PDF into public/images/rmdm (Dec 2026).
+export const rmdmImages = {
+  mentor: (name: string) => `/images/rmdm/mentors/${slugify(name)}.webp`,
+  alumnus: (name: string) => `/images/rmdm/alumni/${slugify(name)}.webp`,
+  alumniWork: (name: string) => `/images/rmdm/alumni-work/${slugify(name)}.webp`,
+  // Tool logos: from the syllabus (p.18), Simple Icons (CC0) and each company's own site icon. Paths under /images/rmdm/tools.
+  toolLogos: {
+    ChatGPT: 'chatgpt.webp', 'Google Analytics': 'google-analytics.webp', 'NotJust Analytics': 'notjust-analytics.webp', SimilarWeb: 'similarweb.webp',
+    'Meta Ads': 'meta.webp', HypeAuditor: 'hypeauditor.webp', 'Google Ads': 'google-ads.webp', Pexels: 'pexels.webp', SEMrush: 'semrush.svg',
+    Ahrefs: 'ahrefs.webp', Canva: 'canva.webp', Pingdom: 'pingdom.svg', SocialBlade: 'socialblade.svg', 'Yoast SEO': 'yoast.webp',
+    'WordPress.com': 'wordpress.svg', Typeform: 'typeform.svg', 'Copy.ai': 'copy-ai.webp', Bitly: 'bitly.svg', NotebookLM: 'notebooklm.svg',
+  } as Record<string, string>,
+  // Recognition, cropped to each mark from the syllabus p.4; wording from the same page.
+  awards: [
+    { src: '/images/rmdm/awards/bw-mark.webp', w: 536, h: 92, title: 'Marketing 30 Under 30', by: 'BW Businessworld, 2023' },
+    { src: '/images/rmdm/awards/unacademy-mark.webp', w: 284, h: 192, title: 'Top 50 Educators in India', by: 'Graphy by Unacademy, ranked 38th, 2021' },
+    { src: '/images/rmdm/awards/spotify-mark.webp', w: 244, h: 184, title: 'Voice of Anchor', by: 'Spotify' },
+  ],
+}
+
+function slugify(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}

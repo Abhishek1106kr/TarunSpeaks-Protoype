@@ -1,5 +1,6 @@
+import { cmsDoc } from './cms'
 // Buyer FAQs. Every answer restates documented facts (company profile, tarunmakhija.in); none promise outcomes.
-export const faqs = [
+export const faqs = cmsDoc('faqs', [
   {
     question: 'What does TarunSpeaks do?',
     answer: 'TarunSpeaks is a corporate training and consulting company. We train teams in AI tools, sales, marketing, personal branding, communication and leadership; consult on branding, growth and AI implementation; and deliver keynotes for corporate and institutional audiences.',
@@ -36,4 +37,4 @@ export const faqs = [
     question: 'What happens after we submit an enquiry?',
     answer: 'The TarunSpeaks team reads your enquiry and gets back to you using the contact details you provided, to understand your team, goals and constraints. From there we recommend a program, custom modules or a consulting scope, and a delivery format.',
   },
-]
+])

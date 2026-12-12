@@ -3,6 +3,7 @@ import type { NextConfig } from 'next'
 // URLs from the previous sites (tarunmakhija.in and the Vite app), kept alive as permanent redirects so
 // existing links and search results land on the closest current page. Article URLs now point to local pages.
 const legacyRedirects: [string, string][] = [
+  ['/courses/rmdm', '/courses'],
   ['/digital-marketing-consultant', '/consulting'],
   ['/digitial-marketing-consultant', '/consulting'],
   ['/training', '/corporate-training'],

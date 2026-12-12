@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { Fragment, type ReactNode } from 'react'
+import { pageLayout, type SectionId } from '../../data/layouts'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CaseStudyCard } from '../../components/blocks/CaseStudyCard'
@@ -18,12 +20,11 @@ export const metadata: Metadata = pageMetadata({
   path: '/consulting',
 })
 
-const aiCases = ['nawany-group', 'newtech-insurance-brokers', 'godrej-properties'].map((slug) => caseStudyBySlug(slug)!)
+const aiCases = ['nawany-group', 'newtech-insurance-brokers', 'godrej-properties'].flatMap((slug) => caseStudyBySlug(slug) ?? [])
 
 export default function Page() {
-  return (
-    <>
-      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Consulting', path: '/consulting' }])} />
+  const sections: Record<SectionId<'consulting'>, ReactNode> = {
+    intro: (
       <PageIntro
         crumbs={[{ name: 'Home', path: '/' }, { name: 'Consulting', path: '/consulting' }]}
         eyebrow="For founders and business leaders"
@@ -39,7 +40,8 @@ export default function Page() {
           </figure>
         }
       />
-
+    ),
+    modes: (
       <section aria-labelledby="modes-title" className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
@@ -61,7 +63,8 @@ export default function Page() {
           </ol>
         </div>
       </section>
-
+    ),
+    areas: (
       <section id="areas" aria-labelledby="areas-title" className="section-y scroll-mt-20 border-t border-line-soft bg-canvas-2">
         <div className="container-x">
           <SectionHeader id="areas-title" title="What we consult on" lead="Six areas in two groups: growth and brand, and AI." />
@@ -85,7 +88,8 @@ export default function Page() {
           </div>
         </div>
       </section>
-
+    ),
+    process: (
       <section aria-labelledby="process-title" className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4"><SectionHeader id="process-title" title="How a consulting engagement runs" lead="The four-step process we use to understand, map and manage the work." /></div>
@@ -102,7 +106,8 @@ export default function Page() {
           </ol>
         </div>
       </section>
-
+    ),
+    aiCases: (
       <section aria-labelledby="ai-cases-title" className="section-y border-t border-line-soft bg-canvas-2">
         <div className="container-x">
           <SectionHeader id="ai-cases-title" eyebrow="AI trainings & consultation" title="AI work we can point to" aside={<Link href="/case-studies" className="link-arrow">View Case Studies</Link>} />
@@ -111,12 +116,20 @@ export default function Page() {
           </ul>
         </div>
       </section>
-
+    ),
+    enquiry: (
       <EnquiryCta
         title="Tell us where you are with AI."
         body="Exploring, rolling out tools, or trying to make adoption stick? Share what success would look like and we’ll recommend whether training, advisory or adoption support fits."
         primary={{ label: 'Request a Consultation', to: '/contact?interest=consulting' }}
       />
+    ),
+  }
+
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Consulting', path: '/consulting' }])} />
+      {pageLayout('consulting').map((id) => <Fragment key={id}>{sections[id]}</Fragment>)}
     </>
   )
 }

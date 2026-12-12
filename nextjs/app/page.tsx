@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { Fragment, type ReactNode } from 'react'
+import { pageLayout, type SectionId } from '../data/layouts'
 import Link from 'next/link'
 import { ClientSectors } from '../components/blocks/ClientSectors'
 import { EnquiryCta } from '../components/blocks/EnquiryCta'
@@ -23,16 +25,23 @@ export const metadata: Metadata = {
 // Buyer journey (docs/UX.md): proposition + evidence → choose an objective → what you can commission →
 // the eight programs → proof → how the work runs → client ecosystem → the practitioner → FAQ → invitation.
 const homeFaqs = ['Who are the programs designed for?', 'Can a program be designed for our roles and industry?', 'How long are your programs?', 'What happens after we submit an enquiry?', 'How do we start?']
-  .map((question) => faqs.find((faq) => faq.question === question)!)
+  .flatMap((question) => faqs.find((faq) => faq.question === question) ?? [])
 
 export default function Page() {
-  return (
-    <>
+  const sections: Record<SectionId<'home'>, ReactNode> = {
+    hero: (
       <Hero />
+    ),
+    trust: (
       <TrustStrip />
+    ),
+    objectives: (
       <Objectives />
+    ),
+    whatWeDo: (
       <WhatWeDo />
-
+    ),
+    programs: (
       <section aria-labelledby="programs-title" className="on-paper section-y">
         <div className="container-x">
           <SectionHeader
@@ -45,12 +54,20 @@ export default function Page() {
           <Link href="/programs" className="link-arrow mt-10">Compare programs in detail</Link>
         </div>
       </section>
-
+    ),
+    featuredCase: (
       <FeaturedCase />
+    ),
+    delivery: (
       <Delivery />
+    ),
+    clients: (
       <div className="border-t border-line-soft"><ClientSectors /></div>
+    ),
+    founder: (
       <Founder />
-
+    ),
+    testimonials: (
       <section aria-labelledby="voice-title" className="section-y">
         <div className="container-x">
           <Testimonials />
@@ -63,18 +80,26 @@ export default function Page() {
           </div>
         </div>
       </section>
-
+    ),
+    faq: (
       <section aria-labelledby="faq-title" className="section-y border-t border-line-soft">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4"><SectionHeader id="faq-title" eyebrow="Questions buyers ask" title="Before you get in touch" /></div>
           <div className="lg:col-span-8"><FaqList items={homeFaqs} /></div>
         </div>
       </section>
-
+    ),
+    enquiry: (
       <EnquiryCta
         title="Let’s discuss the capability your organisation needs to build."
         primary={{ label: 'Discuss Your Requirements', to: '/contact' }}
       />
+    ),
+  }
+
+  return (
+    <>
+      {pageLayout('home').map((id) => <Fragment key={id}>{sections[id]}</Fragment>)}
     </>
   )
 }

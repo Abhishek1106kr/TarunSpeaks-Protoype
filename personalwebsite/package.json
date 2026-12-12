@@ -3,11 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/cms-sync.mjs",
     "dev": "next dev -p 3200",
+    "prebuild": "node scripts/cms-sync.mjs",
     "build": "next build",
     "start": "next start -p 3200",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "pretypecheck": "node scripts/cms-sync.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "postinstall": "node scripts/cms-sync.mjs",
+    "cms:sync": "node scripts/cms-sync.mjs",
+    "cms:export": "tsx scripts/cms-export.ts"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -20,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

@@ -1,11 +1,11 @@
 'use client'
 
-import { useActionState, useEffect, useRef } from 'react'
+import { useActionState, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { AlertTriangle, Check } from 'lucide-react'
+import { AlertTriangle, Check, MessageCircle, Phone, Video } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { submitEnquiry } from '../../app/contact/actions'
-import { type EnquiryFields, type EnquiryState, interestOptions, requestOptions, teamSizeOptions, timelineOptions } from '../../app/contact/enquiry'
+import { callTimeOptions, contactMethodOptions, type EnquiryFields, type EnquiryState, interestOptions, requestOptions, teamSizeOptions, timelineOptions } from '../../app/contact/enquiry'
 import { company } from '../../data/company'
 import { programBySlug } from '../../data/programs'
 import { track } from '../../lib/analytics'
@@ -27,7 +27,7 @@ function usePrefill(initialRequest?: RequestValue) {
   const caseSlug = params.get('case')
   const course = params.get('course')
   const message = course === 'rmdm'
-    ? 'I’d like to know more about the RMDM 90-day marketing course: the next cohort, the syllabus and the application process.'
+    ? 'I’d like to know more about Roadmap to Digital Marketing 2.0, the 90-day marketing course: the next cohort, the syllabus and the application process.'
     : program
     ? `We’re interested in the “${program.title}” program for our team.`
     : caseSlug ? 'We have a challenge similar to one of your case studies and would like to discuss it.' : ''
@@ -40,6 +40,10 @@ function mailtoFor(values: EnquiryFields) {
   const interest = interestOptions.find((option) => option.value === values.interest)?.label ?? ''
   const lines = [`Name: ${values.name}`, `Organisation: ${values.organisation}`, `Role: ${values.role}`, `Interest: ${interest}`]
   if (values.phone) lines.push(`Phone: ${values.phone}`)
+  const method = contactMethodOptions.find((option) => option.value === values.contactMethod)?.label
+  const time = callTimeOptions.find((option) => option.value === values.callTime)?.label
+  if (values.request === 'consultation' && method) lines.push(`Preferred way to talk: ${method}`)
+  if (values.request === 'consultation' && time) lines.push(`Best time to call: ${time}`)
   const body = [...lines, '', values.message].join('\n')
   const subject = `${values.request === 'consultation' ? 'Consultation request' : 'Enquiry'}: ${interest}, ${values.organisation}`
   return `${company.email.href}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
@@ -54,6 +58,8 @@ export function EnquiryForm({ initialRequest }: { initialRequest?: RequestValue 
   const startedRef = useRef<HTMLInputElement>(null)
   const startedAt = useRef(0)
   const reportedStart = useRef(false)
+  // The radio the visitor picked, tied to the form state it was picked under: a new server response resets it.
+  const [pick, setPick] = useState<{ under: EnquiryState; value: string } | null>(null)
 
   // Stamp when the form first became interactive (client only, so no hydration mismatch). Re-applied after
   // React resets the form, keeping the original time so a quick correction is never mistaken for a bot.
@@ -103,7 +109,10 @@ export function EnquiryForm({ initialRequest }: { initialRequest?: RequestValue 
   const errors = state.status === 'invalid' ? state.errors : {}
   const errorCount = Object.keys(errors).length
   const request = values?.request ?? prefill.request
-  const hasOptional = Boolean(values?.phone || values?.teamSize || values?.timeline || errors.phone)
+  const current = pick && pick.under === state ? pick.value : request
+  const isCall = current === 'consultation'
+  const hasOptional = Boolean((!isCall && (values?.phone || errors.phone)) || values?.teamSize || values?.timeline)
+  const methodIcons = { call: Phone, whatsapp: MessageCircle, video: Video } as const
 
   return (
     <>
@@ -135,7 +144,7 @@ export function EnquiryForm({ initialRequest }: { initialRequest?: RequestValue 
           <div className="grid gap-3 sm:grid-cols-2">
             {requestOptions.map((option) => (
               <label key={option.value} className="flex cursor-pointer gap-3 rounded-[0.3rem] border border-line p-4 transition-colors hover:border-fg-3 has-[:checked]:border-brand-bright has-[:checked]:bg-brand/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-text">
-                <input type="radio" name="request" value={option.value} defaultChecked={request === option.value} className="mt-1 size-4 accent-brand-bright focus-visible:outline-none" />
+                <input type="radio" name="request" value={option.value} defaultChecked={request === option.value} onChange={() => setPick({ under: state, value: option.value })} className="mt-1 size-4 accent-brand-bright focus-visible:outline-none" />
                 <span>
                   <span className="block font-semibold">{option.label}</span>
                   <span className="block text-[0.88rem] text-fg-3">{option.hint}</span>
@@ -164,19 +173,51 @@ export function EnquiryForm({ initialRequest }: { initialRequest?: RequestValue 
           className="sm:col-span-2"
         />
 
+        {/* A call needs a way to reach the person: asked only when they request a consultation call. */}
+        {isCall && (
+          <fieldset className="grid gap-6 rounded-[0.3rem] border border-line bg-surface/40 p-5 sm:col-span-2 sm:grid-cols-2 sm:p-6">
+            <legend className="px-1 text-[0.95rem] font-semibold">How should we reach you for the call?</legend>
+            <Field label="Phone number" name="phone" type="tel" required autoComplete="tel" inputMode="tel" placeholder="+91 98765 43210" defaultValue={values?.phone} error={errors.phone} maxLength={30} />
+            <SelectField key={`time-${values?.callTime ?? ''}`} label="Best time to call" name="callTime" optional options={callTimeOptions} placeholder="Choose…" defaultValue={values?.callTime ?? ''} error={errors.callTime} />
+            <div className="sm:col-span-2" role="radiogroup" aria-labelledby="contact-method-label" aria-describedby={errors.contactMethod ? 'contact-method-error' : undefined}>
+              <p id="contact-method-label" className="mb-3 text-[0.9rem] font-semibold">Preferred way to talk <span className="text-error" aria-hidden="true">*</span></p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {contactMethodOptions.map((option, i) => {
+                  const Icon = methodIcons[option.value]
+                  return (
+                    <label key={option.value} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[0.3rem] border border-line px-4 py-3 transition-colors hover:border-fg-3 has-[:checked]:border-brand-bright has-[:checked]:bg-brand/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-text">
+                      <input
+                        type="radio"
+                        name="contactMethod"
+                        value={option.value}
+                        required
+                        defaultChecked={(values?.contactMethod || 'call') === option.value}
+                        aria-invalid={errors.contactMethod && i === 0 ? true : undefined}
+                        className="size-4 accent-brand-bright focus-visible:outline-none"
+                      />
+                      <Icon size={17} aria-hidden="true" className="text-brand-text" />
+                      <span className="text-[0.95rem]">{option.label}</span>
+                    </label>
+                  )
+                })}
+              </div>
+              {errors.contactMethod && <p id="contact-method-error" className="mt-2 text-[0.88rem] text-error">{errors.contactMethod}</p>}
+            </div>
+          </fieldset>
+        )}
+
         {/* Progressive disclosure: qualifiers that help the team prepare, never required. */}
         <details open={hasOptional} className="group sm:col-span-2">
           <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[0.95rem] font-semibold text-fg-2 hover:text-fg [&::-webkit-details-marker]:hidden">
             <span aria-hidden="true" className="text-brand-text transition-transform group-open:rotate-45">+</span>
-            Add optional details: phone, team size, timeline
+            {isCall ? 'Add optional details: team size, timeline' : 'Add optional details: phone, team size, timeline'}
           </summary>
           <div className="mt-4 grid gap-6 sm:grid-cols-3">
-            <Field label="Phone" name="phone" type="tel" optional autoComplete="tel" placeholder="+91" defaultValue={values?.phone} error={errors.phone} maxLength={30} />
+            {!isCall && <Field label="Phone" name="phone" type="tel" optional autoComplete="tel" placeholder="+91" defaultValue={values?.phone} error={errors.phone} maxLength={30} />}
             <SelectField key={`team-${values?.teamSize ?? ''}`} label="Team size" name="teamSize" optional options={teamSizeOptions} placeholder="Choose…" defaultValue={values?.teamSize ?? ''} />
             <SelectField key={`timeline-${values?.timeline ?? ''}`} label="Timeline" name="timeline" optional options={timelineOptions} placeholder="Choose…" defaultValue={values?.timeline ?? ''} />
           </div>
         </details>
-
         {/* Spam guards: humans never see this field; the timestamp enforces a minimum fill time. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label htmlFor="company_website">Leave this field empty</label>
@@ -185,9 +226,9 @@ export function EnquiryForm({ initialRequest }: { initialRequest?: RequestValue 
         <input ref={startedRef} type="hidden" name="started_at" defaultValue="" />
 
         <div className="flex flex-col gap-4 border-t border-line pt-6 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="t-meta max-w-sm">We use these details only to reply to you.</p>
+          <p className="t-meta max-w-sm">{isCall ? 'We use these details only to arrange your call.' : 'We use these details only to reply to you.'}</p>
           {/* Disabled while pending: prevents duplicate submissions. */}
-          <Button type="submit" size="lg" arrow disabled={pending}>{pending ? 'Sending…' : 'Send'}</Button>
+          <Button type="submit" size="lg" arrow disabled={pending}>{pending ? 'Sending…' : isCall ? 'Request the call' : 'Send'}</Button>
         </div>
         <p aria-live="polite" className="sr-only">{pending ? 'Sending your enquiry' : ''}</p>
       </form>

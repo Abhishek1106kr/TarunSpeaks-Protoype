@@ -36,7 +36,7 @@ export function Footer() {
         <div className="footer-end">
           <a className="footer-brand" href={contact.companySite}>
             <span>Founder of</span>
-            <Image src="/images/tarunspeaks-logo.webp" alt="TarunSpeaks" width={300} height={53} />
+            <Image src="/images/tarunspeaks-logo.webp" alt="TarunSpeaks" width={235} height={37} />
             <strong>tarunspeaks.in <span aria-hidden="true">↗</span></strong>
           </a>
           <a href="#main">Back to top <span aria-hidden="true">↑</span></a>

@@ -1,0 +1,2 @@
+# Fake INTAKE_SECRET used only by the admin tests, not a real secret.
+a6b240ff9f055f996f8f383b2ee226860965210a:admin/tests/course-payment.test.ts:generic-api-key:77

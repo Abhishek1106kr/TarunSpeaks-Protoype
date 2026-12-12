@@ -1,5 +1,6 @@
 import type { PhotoName } from '../lib/images'
 import { proofSummary } from './company'
+import { cmsDoc } from './cms'
 
 export type JourneyStep = {
   phase: string
@@ -13,7 +14,7 @@ export type JourneyStep = {
 
 // Verified against tarunmakhija.in/journey-from-it-engineering-to-digital-marketing/ and the company profile.
 // Only two dates are published (TCS in 2015, Big Mouth in 2016); later chapters are deliberately undated.
-export const journey: JourneyStep[] = [
+export const journey: JourneyStep[] = cmsDoc('journey', [
   {
     phase: 'Engineering',
     marker: '2015',
@@ -59,13 +60,13 @@ export const journey: JourneyStep[] = [
     image: 'nawany-workshop',
     imageAlt: 'Tarun Makhija leading an AI training session',
   },
-]
+])
 
 // tarunmakhija.in journey page
-export const recognitions = [
+export const recognitions = cmsDoc('recognitions', [
   { title: 'BW Marketing 30 Under 30', detail: 'Recognised as a top marketing professional under 30', year: '2023' },
   { title: 'Featured on Times Square, New York', detail: 'By Topmate, as one of the Top 10 Global Creators', year: '2023' },
   { title: 'Unacademy Top 50 Educators in India', detail: 'Ranked 38th on the list' },
   { title: 'Top 50 Upcoming Podcasters in India', detail: 'Host of the BE LIMITLESS podcast', year: '2021' },
   { title: 'Captain of the Year (Top 3)', detail: 'Recognised as a top mentor', year: '2021' },
-]
+])

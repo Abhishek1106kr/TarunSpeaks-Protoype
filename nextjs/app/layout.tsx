@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, DM_Sans, Poppins } from 'next/font/google'
 import { ConsultationPopup } from '../components/layout/ConsultationPopup'
 import { ContactDock } from '../components/layout/ContactDock'
+import { SiteCourseBar } from '../components/course/SiteCourseBar'
+import { cohortClock, cohortFacts, courseMoney, formatIstDate } from '../components/course/cohort'
+import { rmdm, rmdmCohort } from '../data/courses'
 import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
 import { PreviewNotice } from '../components/layout/PreviewNotice'
@@ -77,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
         <ContactDock />
+        <CourseBar />
         <PreviewNotice />
         <ConsultationPopup />
         <GridSpotlight />
@@ -84,5 +88,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AnalyticsListener />
       </body>
     </html>
+  )
+}
+
+// The current course batch, promoted on every page except the course and contact pages.
+function CourseBar() {
+  const facts = cohortFacts(rmdmCohort)
+  const money = courseMoney(rmdm.pricing.price, rmdm.pricing.was)
+  return (
+    <SiteCourseBar
+      name={rmdm.name}
+      price={rmdm.pricing.price}
+      monthly={money.inr(money.monthly)}
+      startLabel={facts.start ? `starts ${formatIstDate(facts.start)}` : ''}
+      clock={cohortClock(facts)}
+    />
   )
 }

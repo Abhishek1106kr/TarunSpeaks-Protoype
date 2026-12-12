@@ -1,3 +1,4 @@
+import { cmsDoc } from './cms'
 // Copied unchanged from nextjs/data/clients.ts. Update there first, then copy again.
 // Approved client list — names and industry groupings exactly as supplied (59 organisations).
 // They are a selection: the company-level claim is 300+ brands trained & consulted across 15+ industries.
@@ -8,12 +9,12 @@
 
 export type SectorId = 'bfsi' | 'education' | 'retail' | 'others'
 
-export const sectors: { id: SectorId; label: string; short: string }[] = [
+export const sectors: { id: SectorId; label: string; short: string }[] = cmsDoc('sectors', [
   { id: 'bfsi', label: 'BFSI, Real Estate, Furnishings & Logistics', short: 'BFSI & Real Estate' },
   { id: 'education', label: 'Education & Training', short: 'Education' },
   { id: 'retail', label: 'Retail, FMCG, Media & Entertainment', short: 'Retail & Media' },
   { id: 'others', label: 'Others', short: 'Others' },
-]
+])
 
 export type Client = {
   name: string
@@ -27,7 +28,7 @@ export type Client = {
   curated?: true // part of the default mixed-industry view
 }
 
-export const clients: Client[] = [
+export const clients: Client[] = cmsDoc('clients', [
   { name: 'HDFC Bank', sector: 'bfsi', logo: { src: '/images/clients/hdfc-bank.webp', width: 169, height: 132 }, colorLogo: { src: '/images/clients-color/hdfc-bank.webp', width: 380, height: 74, source: 'https://www.hdfc.bank.in/' }, source: { kind: 'company-profile', page: 9 }, verification: 'verified-profile-asset', caseStudy: 'hdfc-bank', curated: true },
   { name: 'Axis Bank', sector: 'bfsi', logo: { src: '/images/clients/axis-bank.webp', width: 380, height: 100 }, colorLogo: { src: '/images/clients-color/axis-bank.webp', width: 380, height: 96, source: 'https://en.wikipedia.org/wiki/File:AXISBank_Logo.svg' }, source: { kind: 'company-profile', page: 9 }, verification: 'verified-profile-asset', curated: true },
   { name: 'LIC', sector: 'bfsi', logo: { src: '/images/clients/lic.webp', width: 267, height: 132 }, colorLogo: { src: '/images/clients-color/lic.webp', width: 266, height: 132, source: 'https://www.licindia.in/' }, source: { kind: 'company-profile', page: 9 }, verification: 'verified-profile-asset', curated: true },
@@ -87,6 +88,6 @@ export const clients: Client[] = [
   { name: 'Bindani', sector: 'others', logo: { src: '/images/clients/bindani.webp', width: 380, height: 114 }, source: { kind: 'company-profile', page: 12 }, verification: 'verified-profile-asset' },
   { name: 'Pavitra', sector: 'others', logo: { src: '/images/clients/pavitra.webp', width: 313, height: 132 }, source: { kind: 'company-profile', page: 12 }, verification: 'verified-profile-asset' },
   { name: 'Roots', sector: 'others', logo: { src: '/images/clients/roots.webp', width: 131, height: 132 }, source: { kind: 'company-profile', page: 12 }, verification: 'verified-profile-asset' },
-]
+])
 
 export const clientsBySector = (sector: SectorId) => clients.filter((client) => client.sector === sector)

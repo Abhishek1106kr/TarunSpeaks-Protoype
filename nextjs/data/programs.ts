@@ -1,4 +1,5 @@
 import type { PhotoName } from '../lib/images'
+import { cmsDoc } from './cms'
 
 // Flagship programs — profile pp.54–65. Titles, durations and modules are verbatim from the profile;
 // `audience` and `problem` restate each program's own "Designed for / Designed to" line, nothing more.
@@ -19,7 +20,7 @@ export type Program = {
   caseStudies: string[]
 }
 
-export const programs: Program[] = [
+export const programs: Program[] = cmsDoc('programs', [
   {
     slug: 'ai-tools-for-productivity-and-marketing',
     title: 'AI Tools for Productivity & Marketing',
@@ -172,14 +173,14 @@ export const programs: Program[] = [
     imageAlt: 'Tarun Makhija speaking to an audience from the floor of an auditorium',
     caseStudies: ['godrej-properties', 'bentley-systems'],
   },
-]
+])
 
-export const programCategories: ProgramCategory[] = ['AI capability', 'Sales & client growth', 'Leadership', 'Marketing & brand', 'Communication']
+export const programCategories: ProgramCategory[] = cmsDoc('programCategories', ['AI capability', 'Sales & client growth', 'Leadership', 'Marketing & brand', 'Communication'])
 
 export const programBySlug = (slug: string) => programs.find((program) => program.slug === slug)
 
 // profile p.64 — "We can train on"
-export const trainingTopics = [
+export const trainingTopics = cmsDoc('trainingTopics', [
   'Digital Marketing Fundamentals',
   'Performance Marketing (Google Ads & Meta Ads)',
   'Instagram & LinkedIn Growth Masterclass',
@@ -194,25 +195,25 @@ export const trainingTopics = [
   'Using ChatGPT for Content Creation & Campaigns',
   'From 0 to 30 Reels with AI',
   'The Future of Work: AI, Personal Branding & Digital Skills',
-]
+])
 
 // profile p.65
-export const customModuleAreas = ['AI x Industry Deep Dives', 'Sales & Leadership Training', 'Digital Marketing & Personal Branding']
+export const customModuleAreas = cmsDoc('customModuleAreas', ['AI x Industry Deep Dives', 'Sales & Leadership Training', 'Digital Marketing & Personal Branding'])
 
 // profile p.65 — delivery terms that apply to every program.
-export const deliveryTerms = {
+export const deliveryTerms = cmsDoc('deliveryTerms', {
   duration: '3–30 hours',
   basis: 'based on depth, team size, and format',
   formats: ['Workshop', 'Masterclass', 'Full learning journey'],
   note: 'All training programs are modular and customisable.',
-}
+})
 
 // profile p.10 — "What we train on"
-export const trainingAreas = [
+export const trainingAreas = cmsDoc('trainingAreas', [
   'Digital Marketing & Growth',
   'Personal Branding & Communication',
   'Presentation & Business Skills',
   'Sales & Leadership',
   'Specialised Masterclasses',
   'AI-Powered Workshops',
-]
+])

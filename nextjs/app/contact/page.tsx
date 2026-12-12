@@ -61,7 +61,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ [
             </div>
           </div>
 
-          <div className="enter order-2 border-t-2 border-brand-bright pt-8 lg:order-none lg:col-span-7 lg:col-start-6" style={{ '--enter-delay': '0.18s' } as React.CSSProperties}>
+          <div className="enter order-2 rounded-[0.6rem] border border-line border-t-2 border-t-brand-bright bg-canvas/75 p-5 shadow-[0_24px_60px_-28px_rgb(0_0_0/0.7)] backdrop-blur-md sm:p-8 lg:order-none lg:col-span-7 lg:col-start-6" style={{ '--enter-delay': '0.18s' } as React.CSSProperties}>
             <p className="t-meta mb-3">Requesting a consultation books a callback; it does not confirm an appointment.</p>
             <p className="t-meta mb-8">Fields are required unless marked optional.</p>
             <Suspense fallback={<div className="min-h-[40rem]" />}>

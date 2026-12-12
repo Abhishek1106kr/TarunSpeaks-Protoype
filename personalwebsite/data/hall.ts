@@ -1,19 +1,20 @@
+import { cmsDoc } from './cms'
 // Photographs for the hall of fame, copied from nextjs/public/images. `source` is the key in
 // nextjs/data/images.profile.ts, which records provenance. Name a client only where that manifest shows
 // the photo belongs to that client alone. Photos with third-party watermarks are left out.
 
 export type Group = 'stage' | 'rooms' | 'clients' | 'people'
 
-export const groups: { id: Group; label: string }[] = [
+export const groups: { id: Group; label: string }[] = cmsDoc('hallGroups', [
   { id: 'stage', label: 'Big stages' },
   { id: 'rooms', label: 'Session rooms' },
   { id: 'clients', label: 'With organisations' },
   { id: 'people', label: 'People' },
-]
+])
 
 export type Photo = { source: string; src: string; width: number; height: number; group: Group; caption: string; alt: string }
 
-export const wall: Photo[] = [
+export const wall: Photo[] = cmsDoc('hallPhotos', [
   { source: 'photo-keynote-hall', src: '/images/hall/photo-keynote-hall.webp', width: 1800, height: 1020, group: 'stage', caption: 'Keynote stage', alt: 'Tarun on a wide auditorium stage in front of three screens' },
   { source: 'motilal-kochi-stage', src: '/images/hall/motilal-kochi-stage.webp', width: 800, height: 1067, group: 'clients', caption: 'Motilal Oswal, Kochi', alt: 'Tarun on a low stage in a banquet room with participants at round tables' },
   { source: 'godrej-tarun', src: '/images/hall/godrej-tarun.webp', width: 600, height: 800, group: 'clients', caption: 'Godrej Properties', alt: 'Tarun standing beside a Godrej Properties reception desk' },
@@ -43,4 +44,4 @@ export const wall: Photo[] = [
   { source: 'motilal-kochi-room', src: '/images/hall/motilal-kochi-room.webp', width: 800, height: 600, group: 'clients', caption: 'Motilal Oswal, Kochi', alt: 'Participants seated at round tables during a session' },
   { source: 'photo-consultation-table', src: '/images/hall/photo-consultation-table.webp', width: 1800, height: 1350, group: 'people', caption: 'One table at a time', alt: 'Tarun in discussion with two people across a wooden table' },
   { source: 'photo-consultation-pair', src: '/images/hall/photo-consultation-pair.webp', width: 1350, height: 1800, group: 'people', caption: 'A one to one consultation', alt: 'Tarun in conversation with one person at a small table' },
-]
+])

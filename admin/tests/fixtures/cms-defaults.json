@@ -1,0 +1,29 @@
+{
+  "site": "brand",
+  "documents": {
+    "testimonials": {
+      "label": "Fixture testimonials",
+      "group": "Fixture page",
+      "description": "Test fixture, not site content.",
+      "value": [
+        { "id": "a", "quote": "Fixture quote A", "name": "Fixture person A" },
+        { "id": "b", "quote": "Fixture quote B", "name": "Fixture person B" },
+        { "id": "c", "quote": "Fixture quote C", "name": "Fixture person C" }
+      ]
+    },
+    "hero": {
+      "label": "Fixture hero",
+      "group": "Fixture page",
+      "value": { "title": "Fixture title", "lede": "Fixture lede" }
+    },
+    "layout.home": {
+      "label": "Fixture home layout",
+      "group": "Layout",
+      "value": [
+        { "id": "hero", "visible": true },
+        { "id": "clients", "visible": true },
+        { "id": "faq", "visible": false }
+      ]
+    }
+  }
+}
