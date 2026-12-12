@@ -1,3 +1,4 @@
+import { cmsDoc } from './cms'
 // "What we consult on" — company profile p.13. Area names are verbatim; each `scope` line describes
 // the area in plain terms without claiming outcomes. `evidence` links only to documented engagements.
 
@@ -9,7 +10,7 @@ export type ConsultingArea = {
   evidence?: { label: string; href: string }
 }
 
-export const consultingAreas: ConsultingArea[] = [
+export const consultingAreas: ConsultingArea[] = cmsDoc('consultingAreas', [
   {
     slug: 'branding-digital-marketing',
     title: 'Branding & Digital Marketing',
@@ -49,18 +50,18 @@ export const consultingAreas: ConsultingArea[] = [
     scope: 'Mapping where generative and agentic AI fit into existing workflows, from prompt and context engineering to automation.',
     evidence: { label: 'Nawany Group', href: '/case-studies/nawany-group' },
   },
-]
+])
 
 // The consultation process published on tarunmakhija.in/digital-marketing-consultant (spelling corrected).
-export const consultationProcess = [
+export const consultationProcess = cmsDoc('consultationProcess', [
   { number: '01', title: 'Process identification', description: 'Identify objectives, scope, players and work areas.' },
   { number: '02', title: 'Assemble a team', description: 'Find people who work well with the process.' },
   { number: '03', title: 'Process mapping', description: 'Turn the collected information into a process map.' },
   { number: '04', title: 'Manage the process', description: 'Maintain, store and routinely review the map.' },
-]
+])
 
 // How the three kinds of engagement differ. Each line is grounded in a documented engagement.
-export const engagementModes = [
+export const engagementModes = cmsDoc('engagementModes', [
   {
     title: 'Training',
     question: 'Your people need a new capability.',
@@ -85,4 +86,4 @@ export const engagementModes = [
     href: '/contact?interest=ai',
     cta: 'Discuss AI Capability Building',
   },
-]
+])

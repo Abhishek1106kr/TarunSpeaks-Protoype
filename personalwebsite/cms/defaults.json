@@ -1,0 +1,1798 @@
+{
+  "site": "portfolio",
+  "documents": {
+    "contact": {
+      "label": "Contact details",
+      "group": "Contact & social",
+      "description": "Email, phone, the company site link and the Topmate booking link. The \"Book a call\" option appears only when booking is set.",
+      "value": {
+        "email": "teamtarunspeaks@gmail.com",
+        "phone": {
+          "label": "+91 97702 23646",
+          "href": "tel:+919770223646"
+        },
+        "companySite": "https://tarunspeaks.in",
+        "booking": ""
+      }
+    },
+    "socials": {
+      "label": "Social profiles",
+      "group": "Contact & social",
+      "description": "Social links shown in the footer and listed for search engines.",
+      "value": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/tarunmakhija01/"
+        },
+        {
+          "label": "Instagram",
+          "href": "https://www.instagram.com/tarunmakhija01/"
+        },
+        {
+          "label": "YouTube",
+          "href": "https://www.youtube.com/@tarunmakhija01"
+        },
+        {
+          "label": "X (Twitter)",
+          "href": "https://twitter.com/tarunmakhija01"
+        }
+      ]
+    },
+    "stats": {
+      "label": "Numbers",
+      "group": "Home page",
+      "description": "The experience figures under the hero, also on the hall of fame page.",
+      "value": [
+        {
+          "value": "30,000+",
+          "label": "people trained"
+        },
+        {
+          "value": "2,700+",
+          "label": "training sessions"
+        },
+        {
+          "value": "100+",
+          "label": "keynotes"
+        },
+        {
+          "value": "10+",
+          "label": "years of experience"
+        }
+      ]
+    },
+    "topics": {
+      "label": "Speaking topics",
+      "group": "Speaking",
+      "description": "The \"What I talk about\" list. deliveredAt names only documented engagements.",
+      "value": [
+        {
+          "title": "Personal branding and LinkedIn growth",
+          "question": "Why should clients trust you before they have met you?",
+          "audience": "Sales leaders, entrepreneurs, client-facing professionals",
+          "takeaway": "A clear personal brand narrative and the LinkedIn habits that make credibility visible.",
+          "deliveredAt": [
+            "Motilal Oswal, city tour for entrepreneurs",
+            "Reliance Entertainment, keynote for employees"
+          ]
+        },
+        {
+          "title": "The future of work: AI, branding and digital skills",
+          "question": "What should professionals learn now so AI works for them, not around them?",
+          "audience": "Corporate teams, leadership offsites, institutions",
+          "takeaway": "A practical view of which AI and digital skills matter, and how to start building them.",
+          "deliveredAt": []
+        },
+        {
+          "title": "Digital marketing trends and innovations",
+          "question": "What is actually changing in how brands grow online?",
+          "audience": "Marketing teams, business schools, industry events",
+          "takeaway": "The trends worth acting on, illustrated with campaigns and platform shifts.",
+          "deliveredAt": [
+            "NMIMS, Mumbai, keynote",
+            "Google HQ, Mumbai, meet for Mumbai’s Top 50 digital marketing agencies"
+          ]
+        },
+        {
+          "title": "Entrepreneurship and business growth",
+          "question": "How do founders turn digital visibility into business?",
+          "audience": "Founders, business owners, entrepreneurship programmes",
+          "takeaway": "Storytelling, digital presence and client acquisition practices founders can apply immediately.",
+          "deliveredAt": [
+            "APCA, Mumbai, entrepreneurship and content marketing for chefs",
+            "Masters’ Union, Gurgaon, keynote and Marketing Hackathon judge"
+          ]
+        },
+        {
+          "title": "Storytelling for sales",
+          "question": "How do teams sell value, not just product?",
+          "audience": "Retail and sales teams, store managers",
+          "takeaway": "Story-led selling aligned with the brand’s purpose, practised on real scenarios.",
+          "deliveredAt": [
+            "Sansaar by D’Decor, 42-city retail program"
+          ]
+        },
+        {
+          "title": "Communication and public speaking",
+          "question": "How do you present, pitch and handle objections with clarity?",
+          "audience": "Professionals at every level",
+          "takeaway": "Frameworks for presentations, elevator pitches and high-stakes conversations.",
+          "deliveredAt": [
+            "Bentley Systems, interview communication through roleplay"
+          ]
+        }
+      ]
+    },
+    "formats": {
+      "label": "Session formats",
+      "group": "Speaking",
+      "description": "Keynote, masterclass and workshop, shown under the topics.",
+      "value": [
+        {
+          "title": "Keynote",
+          "body": "A single session for a conference, offsite or leadership gathering."
+        },
+        {
+          "title": "Masterclass",
+          "body": "A deeper, practical session with frameworks the audience applies in the room."
+        },
+        {
+          "title": "Workshop",
+          "body": "Hands-on, scenario-based work for teams: profile reviews, live exercises and role-play."
+        }
+      ]
+    },
+    "story": {
+      "label": "Story timeline",
+      "group": "Home page",
+      "description": "The chapters of \"From writing code to holding a room\". A chapter with href links to that address.",
+      "value": [
+        {
+          "marker": "2015",
+          "title": "I started as an IT engineer",
+          "body": "After a degree in IT engineering I worked at L&T Infotech, Tech Mahindra and Zensar Technologies, then Tata Consultancy Services from 2015. Marketing, branding and education kept pulling me away."
+        },
+        {
+          "marker": "2016",
+          "title": "I co-founded an agency",
+          "body": "I co-founded Big Mouth Digital & Media, a branding and digital marketing agency in Mumbai. We went on to run more than 750 digital campaigns."
+        },
+        {
+          "marker": "Then",
+          "title": "I found my real work",
+          "body": "Running the agency showed me what I enjoy most: mentoring and teaching people about digital growth, in companies and on campuses."
+        },
+        {
+          "marker": "Now",
+          "title": "I lead TarunSpeaks",
+          "href": "https://tarunspeaks.in",
+          "body": "As Chief Educator and Founder, I train and consult with teams. The work now includes helping them put AI tools to use."
+        }
+      ]
+    },
+    "recognitions": {
+      "label": "Recognition",
+      "group": "Recognition",
+      "description": "Awards and features, on the home page and the hall of fame. Leave year empty when no year is published.",
+      "value": [
+        {
+          "year": "2023",
+          "title": "Featured on Times Square, New York",
+          "detail": "By Topmate, as one of the Top 10 Global Creators"
+        },
+        {
+          "year": "2023",
+          "title": "BW Marketing 30 Under 30",
+          "detail": "Recognised as a top marketing professional under 30"
+        },
+        {
+          "year": "2021",
+          "title": "Top 50 Upcoming Podcasters in India",
+          "detail": "Host of the BE LIMITLESS podcast"
+        },
+        {
+          "year": "2021",
+          "title": "Captain of the Year, top 3",
+          "detail": "Recognised as a top mentor"
+        },
+        {
+          "year": "",
+          "title": "Unacademy Top 50 Educators in India",
+          "detail": "Ranked 38th on the list"
+        }
+      ]
+    },
+    "testimonials": {
+      "label": "Testimonials",
+      "group": "Home page",
+      "description": "The \"In their words\" quotes, reproduced verbatim. avatar is an image path under /images; leave it out to show initials.",
+      "value": [
+        {
+          "name": "Ram Raju",
+          "role": "Entrepreneur, Motilal Oswal Franchise",
+          "avatar": "/images/avatar-ram-raju-160.webp",
+          "quote": "Today I was in your session with Motilal Oswal at Cochin. It was really a beautiful session. I really had serious thoughts when you talk about the need building a personal brand. I believe today's session helped me get to think about techniques to build audience, consistency. Thank you so much sir for coming and giving us a wonderful session."
+        },
+        {
+          "name": "Shivani Sahay",
+          "role": "Marketing Specialist, Canada Mentors",
+          "avatar": "/images/avatar-shivani-sahay-160.webp",
+          "quote": "Enthusiastic, Cheerful, highly skilled at what he does, that's how I would introduce Captain Tarun to anyone. He was my mentor in My Captain's Social media content creation course. The way he delivers his learnings to his mentees is entirely different from the rest. His passion is what makes him a great teacher."
+        },
+        {
+          "name": "Alan Paul",
+          "role": "Digital marketing consultation",
+          "quote": "Tarun help me scale my business at an amazing pace. I love how quickly he understands your business"
+        }
+      ]
+    },
+    "advisory": {
+      "label": "Consulting areas",
+      "group": "Home page",
+      "description": "The list in \"Work with me, one table at a time\".",
+      "value": [
+        "Branding and digital marketing",
+        "Business growth",
+        "Campaign-led advertising consulting",
+        "Personal branding for CXOs and founders",
+        "AI tools and agent deployment",
+        "Generative and agentic AI implementation"
+      ]
+    },
+    "sectors": {
+      "label": "Client sectors",
+      "group": "Clients",
+      "description": "The industry groups used to filter the client logos. Each client names one sector id.",
+      "value": [
+        {
+          "id": "bfsi",
+          "label": "BFSI, Real Estate, Furnishings & Logistics",
+          "short": "BFSI & Real Estate"
+        },
+        {
+          "id": "education",
+          "label": "Education & Training",
+          "short": "Education"
+        },
+        {
+          "id": "retail",
+          "label": "Retail, FMCG, Media & Entertainment",
+          "short": "Retail & Media"
+        },
+        {
+          "id": "others",
+          "label": "Others",
+          "short": "Others"
+        }
+      ]
+    },
+    "clients": {
+      "label": "Clients",
+      "group": "Clients",
+      "description": "Organisations and their logos, copied from the company site. curated marks the default mixed view.",
+      "value": [
+        {
+          "name": "HDFC Bank",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/hdfc-bank.webp",
+            "width": 169,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/hdfc-bank.webp",
+            "width": 380,
+            "height": 74,
+            "source": "https://www.hdfc.bank.in/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset",
+          "caseStudy": "hdfc-bank",
+          "curated": true
+        },
+        {
+          "name": "Axis Bank",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/axis-bank.webp",
+            "width": 380,
+            "height": 100
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/axis-bank.webp",
+            "width": 380,
+            "height": 96,
+            "source": "https://en.wikipedia.org/wiki/File:AXISBank_Logo.svg"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "LIC",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/lic.webp",
+            "width": 267,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/lic.webp",
+            "width": 266,
+            "height": 132,
+            "source": "https://www.licindia.in/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "Motilal Oswal",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/motilal-oswal.webp",
+            "width": 337,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/motilal-oswal.webp",
+            "width": 123,
+            "height": 71,
+            "source": "https://www.motilaloswal.com/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset",
+          "caseStudy": "motilal-oswal",
+          "curated": true
+        },
+        {
+          "name": "Dhanvarsha",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/dhanvarsha.webp",
+            "width": 380,
+            "height": 71
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Mirae Asset",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/mirae-asset.webp",
+            "width": 350,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/mirae-asset.webp",
+            "width": 380,
+            "height": 119,
+            "source": "https://www.miraeassetmf.co.in/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "NewTech Insurance Brokers",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/newtech-insurance-brokers.webp",
+            "width": 380,
+            "height": 49
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset",
+          "caseStudy": "newtech-insurance-brokers",
+          "curated": true
+        },
+        {
+          "name": "Flomic Global Logistics",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/flomic-global-logistics.webp",
+            "width": 380,
+            "height": 83
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/flomic-global-logistics.webp",
+            "width": 187,
+            "height": 39,
+            "source": "https://www.flomicgroup.com/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Godrej Properties",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/godrej-properties.webp",
+            "width": 380,
+            "height": 81
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/godrej-properties.webp",
+            "width": 380,
+            "height": 78,
+            "source": "https://www.godrejproperties.com/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset",
+          "caseStudy": "godrej-properties",
+          "curated": true
+        },
+        {
+          "name": "D’Decor",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/ddecor.webp",
+            "width": 379,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/d-decor.webp",
+            "width": 380,
+            "height": 131,
+            "source": "https://ddecor.com/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Sansaar",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/sansaar.webp",
+            "width": 380,
+            "height": 129
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/sansaar.webp",
+            "width": 174,
+            "height": 60,
+            "source": "https://sansaar.co.in/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset",
+          "caseStudy": "sansaar-by-ddecor",
+          "curated": true
+        },
+        {
+          "name": "Nawany Group",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/nawany-group.webp",
+            "width": 380,
+            "height": 81
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/nawany-group.webp",
+            "width": 380,
+            "height": 80,
+            "source": "https://nawanygroup.com/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset",
+          "caseStudy": "nawany-group",
+          "curated": true
+        },
+        {
+          "name": "BoxCo Logistics",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/boxco-logistics.webp",
+            "width": 380,
+            "height": 89
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "HSA",
+          "sector": "bfsi",
+          "logo": {
+            "src": "/images/clients/hsa.webp",
+            "width": 277,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 9
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "NMIMS",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/nmims.webp",
+            "width": 150,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/nmims.webp",
+            "width": 281,
+            "height": 101,
+            "source": "https://nmims.edu/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "Chitkara University",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/chitkara-university.webp",
+            "width": 166,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/chitkara-university.webp",
+            "width": 380,
+            "height": 126,
+            "source": "https://www.chitkara.edu.in/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "JECRC University",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/jecrc-university.webp",
+            "width": 113,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "APCA India",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/apca-india.webp",
+            "width": 163,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "VIT",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/vit.webp",
+            "width": 380,
+            "height": 99
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/vit.webp",
+            "width": 125,
+            "height": 132,
+            "source": "https://vit.ac.in/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "CollegeDekho",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/collegedekho.webp",
+            "width": 362,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/collegedekho.webp",
+            "width": 180,
+            "height": 65,
+            "source": "https://www.collegedekho.com/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Growth School",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/growth-school.webp",
+            "width": 307,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/growth-school.webp",
+            "width": 304,
+            "height": 132,
+            "source": "https://growthschool.io/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "MyCaptain",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/mycaptain.webp",
+            "width": 380,
+            "height": 72
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/mycaptain.webp",
+            "width": 181,
+            "height": 39,
+            "source": "https://mycaptain.in/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Capturing Wow",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/capturing-wow.webp",
+            "width": 380,
+            "height": 126
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Ascent",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/ascent.webp",
+            "width": 123,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Graphy by Unacademy",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/graphy-by-unacademy.webp",
+            "width": 263,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/graphy-by-unacademy.webp",
+            "width": 380,
+            "height": 109,
+            "source": "https://graphy.com/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "BNI",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/bni.webp",
+            "width": 344,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/bni.webp",
+            "width": 344,
+            "height": 132,
+            "source": "BNI's own press-kit image (via PR Newswire), matches BNI's 2020 Brand Standards Manual"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "PromotEdge",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/promotedge.webp",
+            "width": 380,
+            "height": 61
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/promotedge.webp",
+            "width": 380,
+            "height": 71,
+            "source": "https://promotedge.com/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Masters’ Union",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/masters-union.webp",
+            "width": 380,
+            "height": 87
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/masters-union.webp",
+            "width": 347,
+            "height": 132,
+            "source": "https://en.wikipedia.org/wiki/File:Masters%27_Union_Logo.png"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "SP Jain School of Global Management",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/sp-jain-school-of-global-management.webp",
+            "width": 319,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/sp-jain-school-of-global-management.webp",
+            "width": 184,
+            "height": 93,
+            "source": "https://www.spjain.org/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "iLearngrow",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/ilearngrow.webp",
+            "width": 161,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "WeSchool",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/weschool.webp",
+            "width": 380,
+            "height": 97
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/weschool.webp",
+            "width": 380,
+            "height": 96,
+            "source": "https://www.welingkar.org/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Shiminly",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/shiminly.webp",
+            "width": 380,
+            "height": 95
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Bentley Systems",
+          "sector": "education",
+          "logo": {
+            "src": "/images/clients/bentley.webp",
+            "width": 380,
+            "height": 92
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/bentley-systems.webp",
+            "width": 380,
+            "height": 91,
+            "source": "https://en.wikipedia.org/wiki/File:Bentley_Systems_company_logo.png"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 10
+          },
+          "verification": "verified-profile-asset",
+          "caseStudy": "bentley-systems",
+          "curated": true
+        },
+        {
+          "name": "Reliance Retail",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/reliance-retail.webp",
+            "width": 266,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/reliance-retail.webp",
+            "width": 193,
+            "height": 101,
+            "source": "https://www.ril.com/businesses/retail"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "Flipkart",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/flipkart.webp",
+            "width": 380,
+            "height": 99
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/flipkart.webp",
+            "width": 120,
+            "height": 39,
+            "source": "https://en.wikipedia.org/wiki/File:The_Flipkart_Logo_-_from_Official_Website.png"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "Organic Harvest",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/organic-harvest.webp",
+            "width": 380,
+            "height": 115
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Gatsby",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/gatsby.webp",
+            "width": 380,
+            "height": 121
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/gatsby.webp",
+            "width": 380,
+            "height": 103,
+            "source": "https://www.gatsbyglobal.com/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Kra",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/kra.webp",
+            "width": 100,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Gourmax",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/gourmax.webp",
+            "width": 198,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Purplle",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/purplle.webp",
+            "width": 284,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/purplle.webp",
+            "width": 380,
+            "height": 111,
+            "source": "https://purplle.com/"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "SportZine",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/sportzine.webp",
+            "width": 377,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Sony Pictures",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/sony-pictures.webp",
+            "width": 86,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/sony-pictures.webp",
+            "width": 85,
+            "height": 132,
+            "source": "https://commons.wikimedia.org/wiki/File:Sony_Pictures_Inc._logo.svg"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "Blazo",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/blazo.webp",
+            "width": 107,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Tata Play",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/tata-play.webp",
+            "width": 380,
+            "height": 45
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/tata-play.webp",
+            "width": 380,
+            "height": 45,
+            "source": "https://www.tataplay.com/dth/tata-play-media-assets"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "Reliance Entertainment",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/reliance-entertainment.webp",
+            "width": 380,
+            "height": 88
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/reliance-entertainment.webp",
+            "width": 345,
+            "height": 132,
+            "source": "https://en.wikipedia.org/wiki/File:Reliance_Entertainment.svg"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "Sound & Vision India",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/sound-and-vision-india.webp",
+            "width": 244,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Rising Events",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/rising-events.webp",
+            "width": 195,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Vaunt",
+          "sector": "retail",
+          "logo": {
+            "src": "/images/clients/vaunt.webp",
+            "width": 380,
+            "height": 115
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 11
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Maruti Suzuki",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/maruti-suzuki.webp",
+            "width": 380,
+            "height": 41
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/maruti-suzuki.webp",
+            "width": 380,
+            "height": 42,
+            "source": "https://www.marutisuzuki.com"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "B.K. InfoTech",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/b-k-infotech.webp",
+            "width": 165,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "BlueSea",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/bluesea.webp",
+            "width": 380,
+            "height": 95
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/bluesea.webp",
+            "width": 380,
+            "height": 101,
+            "source": "https://www.k-hospitality.com"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "Save Tears Foundation",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/save-tears-foundation.webp",
+            "width": 352,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "Diamantina",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/diamantina.webp",
+            "width": 380,
+            "height": 75
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/diamantina.webp",
+            "width": 380,
+            "height": 95,
+            "source": "https://diamantina.in"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Bharat Lifestyle",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/bharat-lifestyle.webp",
+            "width": 254,
+            "height": 132
+          },
+          "colorLogo": {
+            "src": "/images/clients-color/bharat-lifestyle.webp",
+            "width": 246,
+            "height": 132,
+            "source": "https://bharatlifestylefurniture.com"
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Bharat",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/bharat.webp",
+            "width": 380,
+            "height": 110
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Synova",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/synova.webp",
+            "width": 380,
+            "height": 104
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset",
+          "curated": true
+        },
+        {
+          "name": "Bindani",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/bindani.webp",
+            "width": 380,
+            "height": 114
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Pavitra",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/pavitra.webp",
+            "width": 313,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset"
+        },
+        {
+          "name": "Roots",
+          "sector": "others",
+          "logo": {
+            "src": "/images/clients/roots.webp",
+            "width": 131,
+            "height": 132
+          },
+          "source": {
+            "kind": "company-profile",
+            "page": 12
+          },
+          "verification": "verified-profile-asset"
+        }
+      ]
+    },
+    "hallGroups": {
+      "label": "Photo wall groups",
+      "group": "Hall of fame",
+      "description": "The filters of the photo wall. Each photograph names one group id.",
+      "value": [
+        {
+          "id": "stage",
+          "label": "Big stages"
+        },
+        {
+          "id": "rooms",
+          "label": "Session rooms"
+        },
+        {
+          "id": "clients",
+          "label": "With organisations"
+        },
+        {
+          "id": "people",
+          "label": "People"
+        }
+      ]
+    },
+    "hallPhotos": {
+      "label": "Photo wall",
+      "group": "Hall of fame",
+      "description": "Photographs on the hall of fame page, in order. Name a client in a caption only when the photo belongs to that client alone.",
+      "value": [
+        {
+          "source": "photo-keynote-hall",
+          "src": "/images/hall/photo-keynote-hall.webp",
+          "width": 1800,
+          "height": 1020,
+          "group": "stage",
+          "caption": "Keynote stage",
+          "alt": "Tarun on a wide auditorium stage in front of three screens"
+        },
+        {
+          "source": "motilal-kochi-stage",
+          "src": "/images/hall/motilal-kochi-stage.webp",
+          "width": 800,
+          "height": 1067,
+          "group": "clients",
+          "caption": "Motilal Oswal, Kochi",
+          "alt": "Tarun on a low stage in a banquet room with participants at round tables"
+        },
+        {
+          "source": "godrej-tarun",
+          "src": "/images/hall/godrej-tarun.webp",
+          "width": 600,
+          "height": 800,
+          "group": "clients",
+          "caption": "Godrej Properties",
+          "alt": "Tarun standing beside a Godrej Properties reception desk"
+        },
+        {
+          "source": "photo-auditorium-floor",
+          "src": "/images/hall/photo-auditorium-floor.webp",
+          "width": 1800,
+          "height": 1019,
+          "group": "stage",
+          "caption": "On the auditorium floor",
+          "alt": "Tarun talking with a crowd gathered at the front of an auditorium"
+        },
+        {
+          "source": "hdfc-partnership-meet-speaking",
+          "src": "/images/hall/hdfc-partnership-meet-speaking.webp",
+          "width": 800,
+          "height": 533,
+          "group": "clients",
+          "caption": "HDFC Bank, Business Growth Partnership Meet",
+          "alt": "Tarun speaking into a microphone beside seated participants"
+        },
+        {
+          "source": "program-leadership",
+          "src": "/images/hall/program-leadership.webp",
+          "width": 599,
+          "height": 800,
+          "group": "stage",
+          "caption": "Facing a full atrium",
+          "alt": "A speaker seen from behind, facing an audience in a tall atrium"
+        },
+        {
+          "source": "session-hands-raised",
+          "src": "/images/hall/session-hands-raised.webp",
+          "width": 800,
+          "height": 533,
+          "group": "stage",
+          "caption": "Hands up across the room",
+          "alt": "A speaker with both arms raised, facing an auditorium of people with their hands up"
+        },
+        {
+          "source": "motilal-stage",
+          "src": "/images/hall/motilal-stage.webp",
+          "width": 600,
+          "height": 800,
+          "group": "clients",
+          "caption": "Motilal Oswal",
+          "alt": "Two people standing together on stage steps under a Motilal Oswal screen"
+        },
+        {
+          "source": "photo-session-aisle",
+          "src": "/images/hall/photo-session-aisle.webp",
+          "width": 1800,
+          "height": 1200,
+          "group": "rooms",
+          "caption": "Taking it into the aisle",
+          "alt": "Tarun speaking with a participant between rows of seats"
+        },
+        {
+          "source": "bentley-cohort",
+          "src": "/images/hall/bentley-cohort.webp",
+          "width": 800,
+          "height": 600,
+          "group": "clients",
+          "caption": "Bentley Systems",
+          "alt": "A large group photograph in a classroom"
+        },
+        {
+          "source": "program-group",
+          "src": "/images/hall/program-group.webp",
+          "width": 720,
+          "height": 540,
+          "group": "people",
+          "caption": "After the session",
+          "alt": "A smiling group crowded together for a photograph"
+        },
+        {
+          "source": "photo-ai-session-lectern",
+          "src": "/images/hall/photo-ai-session-lectern.webp",
+          "width": 1800,
+          "height": 1200,
+          "group": "rooms",
+          "caption": "At the lectern",
+          "alt": "Tarun speaking at a lectern with a microphone"
+        },
+        {
+          "source": "godrej-cohort",
+          "src": "/images/hall/godrej-cohort.webp",
+          "width": 800,
+          "height": 600,
+          "group": "clients",
+          "caption": "Godrej Properties",
+          "alt": "A group photograph in an office training space"
+        },
+        {
+          "source": "photo-personal-brand-session",
+          "src": "/images/hall/photo-personal-brand-session.webp",
+          "width": 1800,
+          "height": 1350,
+          "group": "rooms",
+          "caption": "A personal branding session",
+          "alt": "Tarun presenting a personal branding slide to participants at round tables"
+        },
+        {
+          "source": "nawany-workshop",
+          "src": "/images/hall/nawany-workshop.webp",
+          "width": 600,
+          "height": 800,
+          "group": "clients",
+          "caption": "Nawany Corporation",
+          "alt": "A presenter standing beside a flip chart with participants seated nearby"
+        },
+        {
+          "source": "photo-session-audience",
+          "src": "/images/hall/photo-session-audience.webp",
+          "width": 1800,
+          "height": 1200,
+          "group": "rooms",
+          "caption": "Close to the audience",
+          "alt": "Tarun speaking into a microphone beside a seated audience"
+        },
+        {
+          "source": "about-audience",
+          "src": "/images/hall/about-audience.webp",
+          "width": 800,
+          "height": 482,
+          "group": "stage",
+          "caption": "Leaning in to listen",
+          "alt": "Tarun leaning in with a microphone to hear someone in the audience"
+        },
+        {
+          "source": "hdfc-partnership-meet-wide",
+          "src": "/images/hall/hdfc-partnership-meet-wide.webp",
+          "width": 800,
+          "height": 533,
+          "group": "clients",
+          "caption": "HDFC Bank, Business Growth Partnership Meet",
+          "alt": "A presenter in front of a projection screen with an audience seated"
+        },
+        {
+          "source": "photo-video-marketing",
+          "src": "/images/hall/photo-video-marketing.webp",
+          "width": 1800,
+          "height": 1350,
+          "group": "rooms",
+          "caption": "On video marketing",
+          "alt": "Tarun gesturing at a slide about video marketing"
+        },
+        {
+          "source": "bentley-session",
+          "src": "/images/hall/bentley-session.webp",
+          "width": 800,
+          "height": 600,
+          "group": "clients",
+          "caption": "Bentley Systems",
+          "alt": "A presenter in front of a projected slide in a classroom"
+        },
+        {
+          "source": "photo-full-hall",
+          "src": "/images/hall/photo-full-hall.webp",
+          "width": 1800,
+          "height": 1200,
+          "group": "rooms",
+          "caption": "A full room",
+          "alt": "Tarun presenting to rows of seated participants"
+        },
+        {
+          "source": "nawany-team",
+          "src": "/images/hall/nawany-team.webp",
+          "width": 800,
+          "height": 600,
+          "group": "clients",
+          "caption": "Nawany Corporation",
+          "alt": "Four people standing together for a photograph"
+        },
+        {
+          "source": "sophos-speaker",
+          "src": "/images/hall/sophos-speaker.webp",
+          "width": 451,
+          "height": 800,
+          "group": "clients",
+          "caption": "Project Sophos",
+          "alt": "A speaker standing next to a presentation screen"
+        },
+        {
+          "source": "godrej-session",
+          "src": "/images/hall/godrej-session.webp",
+          "width": 800,
+          "height": 600,
+          "group": "clients",
+          "caption": "Godrej Properties",
+          "alt": "A presenter speaking beside a screen in a training room"
+        },
+        {
+          "source": "photo-workshop-tables",
+          "src": "/images/hall/photo-workshop-tables.webp",
+          "width": 1800,
+          "height": 1350,
+          "group": "rooms",
+          "caption": "Table by table",
+          "alt": "Tarun working with participants seated at workshop tables"
+        },
+        {
+          "source": "newtech-workshop",
+          "src": "/images/hall/newtech-workshop.webp",
+          "width": 800,
+          "height": 600,
+          "group": "clients",
+          "caption": "NewTech Insurance Brokers",
+          "alt": "A presenter facing participants working at desks"
+        },
+        {
+          "source": "motilal-kochi-room",
+          "src": "/images/hall/motilal-kochi-room.webp",
+          "width": 800,
+          "height": 600,
+          "group": "clients",
+          "caption": "Motilal Oswal, Kochi",
+          "alt": "Participants seated at round tables during a session"
+        },
+        {
+          "source": "photo-consultation-table",
+          "src": "/images/hall/photo-consultation-table.webp",
+          "width": 1800,
+          "height": 1350,
+          "group": "people",
+          "caption": "One table at a time",
+          "alt": "Tarun in discussion with two people across a wooden table"
+        },
+        {
+          "source": "photo-consultation-pair",
+          "src": "/images/hall/photo-consultation-pair.webp",
+          "width": 1350,
+          "height": 1800,
+          "group": "people",
+          "caption": "A one to one consultation",
+          "alt": "Tarun in conversation with one person at a small table"
+        }
+      ]
+    },
+    "pages": {
+      "label": "Navigation",
+      "group": "Navigation",
+      "description": "Pages and the section links in the header, phone menu and footer. path must stay one of the existing pages.",
+      "value": [
+        {
+          "path": "/",
+          "label": "Portfolio",
+          "sections": [
+            {
+              "id": "clients",
+              "label": "Clients"
+            },
+            {
+              "id": "topics",
+              "label": "Topics"
+            },
+            {
+              "id": "stage",
+              "label": "On stage"
+            },
+            {
+              "id": "story",
+              "label": "Story"
+            },
+            {
+              "id": "consulting",
+              "label": "Consulting"
+            }
+          ]
+        },
+        {
+          "path": "/hall-of-fame",
+          "label": "Hall of fame",
+          "sections": [
+            {
+              "id": "honours",
+              "label": "Recognition"
+            },
+            {
+              "id": "moments",
+              "label": "Stages"
+            },
+            {
+              "id": "films",
+              "label": "Films"
+            },
+            {
+              "id": "wall",
+              "label": "Photo wall"
+            }
+          ]
+        }
+      ]
+    },
+    "invite": {
+      "label": "Main action",
+      "group": "Navigation",
+      "description": "The \"Invite me\" link shown on every page. id is the section it scrolls to.",
+      "value": {
+        "id": "invite",
+        "label": "Invite me"
+      }
+    },
+    "seo": {
+      "label": "Page titles and descriptions",
+      "group": "SEO",
+      "description": "Search and share title and description for each page.",
+      "value": {
+        "/": {
+          "title": "Tarun Makhija: trainer, speaker and consultant",
+          "description": "Tarun Makhija, founder of TarunSpeaks, is a trainer, speaker and consultant on branding, digital marketing and AI adoption. Invite Tarun to speak."
+        },
+        "/hall-of-fame": {
+          "title": "Hall of fame: Tarun Makhija, speaker and trainer",
+          "description": "Recognition, stages and session rooms from the work of speaker and trainer Tarun Makhija, in photographs and video."
+        }
+      }
+    },
+    "layout.home": {
+      "label": "Sections: home page",
+      "group": "Page layout",
+      "description": "Order and visibility of the page sections. Sections: hero: Hero; proof: Numbers; company: TarunSpeaks feature; room: Full-width photo; clients: Clients; topics: Topics and formats; stage: On stage (videos and gallery); story: Story; honours: Recognition; words: Testimonials; consulting: Consulting; invite: Invite form.",
+      "value": [
+        {
+          "id": "hero",
+          "visible": true
+        },
+        {
+          "id": "proof",
+          "visible": true
+        },
+        {
+          "id": "company",
+          "visible": true
+        },
+        {
+          "id": "room",
+          "visible": true
+        },
+        {
+          "id": "clients",
+          "visible": true
+        },
+        {
+          "id": "topics",
+          "visible": true
+        },
+        {
+          "id": "stage",
+          "visible": true
+        },
+        {
+          "id": "story",
+          "visible": true
+        },
+        {
+          "id": "honours",
+          "visible": true
+        },
+        {
+          "id": "words",
+          "visible": true
+        },
+        {
+          "id": "consulting",
+          "visible": true
+        },
+        {
+          "id": "invite",
+          "visible": true
+        }
+      ]
+    },
+    "layout.hall-of-fame": {
+      "label": "Sections: hall of fame",
+      "group": "Page layout",
+      "description": "Order and visibility of the page sections. Sections: hero: Hero mosaic; proof: Numbers; honours: Recognition; moments: Big photographs; films: Videos; wall: Photo wall; next: Closing invitation.",
+      "value": [
+        {
+          "id": "hero",
+          "visible": true
+        },
+        {
+          "id": "proof",
+          "visible": true
+        },
+        {
+          "id": "honours",
+          "visible": true
+        },
+        {
+          "id": "moments",
+          "visible": true
+        },
+        {
+          "id": "films",
+          "visible": true
+        },
+        {
+          "id": "wall",
+          "visible": true
+        },
+        {
+          "id": "next",
+          "visible": true
+        }
+      ]
+    }
+  }
+}

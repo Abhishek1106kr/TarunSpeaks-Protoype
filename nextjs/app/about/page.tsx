@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { Fragment, type ReactNode } from 'react'
+import { pageLayout, type SectionId } from '../../data/layouts'
 import { EnquiryCta } from '../../components/blocks/EnquiryCta'
 import { PageIntro } from '../../components/blocks/PageIntro'
 import { Journey } from '../../components/sections/Journey'
@@ -26,9 +28,8 @@ const principles = [
 ]
 
 export default function Page() {
-  return (
-    <>
-      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])} />
+  const sections: Record<SectionId<'about'>, ReactNode> = {
+    intro: (
       <PageIntro
         crumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
         eyebrow="The practitioner behind the work"
@@ -50,7 +51,8 @@ export default function Page() {
           </figure>
         }
       />
-
+    ),
+    mission: (
       <section aria-labelledby="mission-title" className="section-y">
         <div className="container-x">
           <h2 id="mission-title" className="sr-only">Mission and vision</h2>
@@ -64,9 +66,11 @@ export default function Page() {
           </div>
         </div>
       </section>
-
+    ),
+    journey: (
       <div className="border-t border-line-soft bg-canvas-2"><Journey /></div>
-
+    ),
+    principles: (
       <section aria-labelledby="principles-title" className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5"><SectionHeader id="principles-title" eyebrow="How we teach" title="We don’t just train individuals. We transform them." lead={company.approach} /></div>
@@ -80,7 +84,8 @@ export default function Page() {
           </ol>
         </div>
       </section>
-
+    ),
+    recognition: (
       <section aria-labelledby="recognition-title" className="section-y border-t border-line-soft bg-canvas-2">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
@@ -105,7 +110,8 @@ export default function Page() {
           </ul>
         </div>
       </section>
-
+    ),
+    community: (
       <section aria-labelledby="community-title" className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4"><SectionHeader id="community-title" title="Beyond the boardroom" lead="Alongside corporate work, Tarun runs the Be Limitless learning community for marketers, creators and entrepreneurs." /></div>
@@ -119,8 +125,16 @@ export default function Page() {
           </ul>
         </div>
       </section>
-
+    ),
+    enquiry: (
       <EnquiryCta />
+    ),
+  }
+
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])} />
+      {pageLayout('about').map((id) => <Fragment key={id}>{sections[id]}</Fragment>)}
     </>
   )
 }

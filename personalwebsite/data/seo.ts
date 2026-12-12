@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { contact, recognitions, socials, topics } from './content'
 import { pages, type PagePath } from './nav'
+import { cmsDoc } from './cms'
 
 // The portfolio has no domain yet. Set NEXT_PUBLIC_SITE_URL to it. Until then a Vercel production
 // build uses the project's own address. With neither, no canonical address is claimed.
@@ -11,7 +12,7 @@ export const isPreview = process.env.VERCEL_ENV === 'preview'
 
 export const absolute = (path: string) => `${siteUrl}${path === '/' ? '' : path}`
 
-export const seo: Record<PagePath, { title: string; description: string }> = {
+export const seo: Record<PagePath, { title: string; description: string }> = cmsDoc('seo', {
   '/': {
     title: 'Tarun Makhija: trainer, speaker and consultant',
     description: 'Tarun Makhija, founder of TarunSpeaks, is a trainer, speaker and consultant on branding, digital marketing and AI adoption. Invite Tarun to speak.',
@@ -20,7 +21,7 @@ export const seo: Record<PagePath, { title: string; description: string }> = {
     title: 'Hall of fame: Tarun Makhija, speaker and trainer',
     description: 'Recognition, stages and session rooms from the work of speaker and trainer Tarun Makhija, in photographs and video.',
   },
-}
+})
 
 // A page that sets openGraph replaces the whole inherited object, so the share image is named here.
 const image = { url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Tarun Makhija, trainer, speaker and consultant, smiling in a blue jacket' }

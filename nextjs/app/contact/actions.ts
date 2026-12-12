@@ -1,8 +1,8 @@
 'use server'
 
-import { type EnquiryFields, type EnquiryState, interestOptions, type LeadEmailFields, type LeadEmailState, requestOptions, teamSizeOptions, timelineOptions } from './enquiry'
+import { callTimeOptions, contactMethodOptions, type EnquiryFields, type EnquiryState, interestOptions, type LeadEmailFields, type LeadEmailState, requestOptions, teamSizeOptions, timelineOptions } from './enquiry'
 
-const limits: Record<keyof EnquiryFields, number> = { request: 20, name: 100, email: 200, organisation: 150, role: 100, interest: 40, message: 3000, phone: 30, teamSize: 20, timeline: 20 }
+const limits: Record<keyof EnquiryFields, number> = { request: 20, name: 100, email: 200, organisation: 150, role: 100, interest: 40, message: 3000, phone: 30, contactMethod: 20, callTime: 20, teamSize: 20, timeline: 20 }
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const phonePattern = /^[+\d][\d\s()-]{6,}$/
 const MIN_FILL_MS = 2500
@@ -19,7 +19,13 @@ function validate(values: EnquiryFields) {
   if (!values.organisation) errors.organisation = 'Please enter your organisation.'
   if (!interestOptions.some((option) => option.value === values.interest)) errors.interest = 'Please choose what you’d like to discuss.'
   if (values.message.length < 10) errors.message = 'Please tell us a little about the challenge (at least 10 characters).'
-  if (values.phone && !phonePattern.test(values.phone)) errors.phone = 'Please enter a phone number with digits only, e.g. +91 98765 43210, or leave it blank.'
+  if (values.request === 'consultation') {
+    // A call needs a number to call: required for consultation requests only.
+    if (!values.phone) errors.phone = 'Please enter a phone number so the team can call you.'
+    else if (!phonePattern.test(values.phone)) errors.phone = 'Please enter a phone number with digits only, e.g. +91 98765 43210.'
+    if (!contactMethodOptions.some((option) => option.value === values.contactMethod)) errors.contactMethod = 'Please choose how you’d like to talk.'
+    if (values.callTime && !callTimeOptions.some((option) => option.value === values.callTime)) errors.callTime = 'Please choose a time from the list.'
+  } else if (values.phone && !phonePattern.test(values.phone)) errors.phone = 'Please enter a phone number with digits only, e.g. +91 98765 43210, or leave it blank.'
   return errors
 }
 
@@ -38,6 +44,9 @@ async function deliver(values: EnquiryFields | LeadEmailFields, leadSource = 'Fl
         `Role: ${values.role || 'Not provided'}`,
         `Interest: ${labelOf(interestOptions, values.interest)}`,
         `Phone: ${values.phone || 'Not provided'}`,
+        ...(values.request === 'consultation'
+          ? [`Preferred way to talk: ${labelOf(contactMethodOptions, values.contactMethod) || 'Not provided'}`, `Best time to call: ${labelOf(callTimeOptions, values.callTime) || 'Not provided'}`]
+          : []),
         `Team size: ${labelOf(teamSizeOptions, values.teamSize) || 'Not provided'}`,
         `Timeline: ${labelOf(timelineOptions, values.timeline) || 'Not provided'}`,
         '',
@@ -54,7 +63,7 @@ async function deliver(values: EnquiryFields | LeadEmailFields, leadSource = 'Fl
         subject,
         text,
         ...values,
-        ...(isEnquiry ? { interestLabel: labelOf(interestOptions, values.interest), requestLabel: labelOf(requestOptions, values.request) } : {}),
+        ...(isEnquiry ? { interestLabel: labelOf(interestOptions, values.interest), requestLabel: labelOf(requestOptions, values.request), contactMethodLabel: labelOf(contactMethodOptions, values.contactMethod), callTimeLabel: labelOf(callTimeOptions, values.callTime) } : {}),
         submittedAt: new Date().toISOString(),
       }),
       signal: AbortSignal.timeout(10_000),
@@ -107,6 +116,8 @@ export async function submitEnquiry(_previous: EnquiryState, formData: FormData)
     interest: read(formData, 'interest'),
     message: read(formData, 'message'),
     phone: read(formData, 'phone'),
+    contactMethod: read(formData, 'contactMethod'),
+    callTime: read(formData, 'callTime'),
     teamSize: read(formData, 'teamSize'),
     timeline: read(formData, 'timeline'),
   }

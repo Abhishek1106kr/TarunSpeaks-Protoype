@@ -1,4 +1,5 @@
 import type { ImageName } from './images.generated'
+import { cmsDoc } from './cms'
 
 export type Testimonial = {
   name: string
@@ -8,7 +9,7 @@ export type Testimonial = {
 }
 
 // Quotes are reproduced verbatim from tarunmakhija.in.
-export const testimonials: Testimonial[] = [
+export const testimonials: Testimonial[] = cmsDoc('testimonials', [
   {
     name: 'Shivani Sahay',
     role: 'Marketing Specialist, Canada Mentors',
@@ -49,4 +50,4 @@ export const testimonials: Testimonial[] = [
     name: 'Raghav',
     quote: 'Enjoyed the session soo much. Thank you, Captain Tarun. Excited for ahead.',
   },
-]
+])

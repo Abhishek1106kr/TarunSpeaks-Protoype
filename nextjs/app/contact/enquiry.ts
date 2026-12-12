@@ -31,6 +31,20 @@ export const timelineOptions = [
   { value: 'exploring', label: 'Exploring options' },
 ] as const
 
+// Asked only for a consultation call: how and when the team should get in touch.
+export const contactMethodOptions = [
+  { value: 'call', label: 'Phone call' },
+  { value: 'whatsapp', label: 'WhatsApp' },
+  { value: 'video', label: 'Video call' },
+] as const
+
+export const callTimeOptions = [
+  { value: 'morning', label: 'Morning, 10 am to 1 pm IST' },
+  { value: 'afternoon', label: 'Afternoon, 1 pm to 4 pm IST' },
+  { value: 'evening', label: 'Evening, 4 pm to 7 pm IST' },
+  { value: 'any', label: 'Any time during the day' },
+] as const
+
 export type InterestValue = (typeof interestOptions)[number]['value']
 
 export type EnquiryFields = {
@@ -42,6 +56,8 @@ export type EnquiryFields = {
   interest: string
   message: string
   phone: string
+  contactMethod: string
+  callTime: string
   teamSize: string
   timeline: string
 }

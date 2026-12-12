@@ -1,34 +1,35 @@
+import { cmsDoc } from './cms'
 // Every fact on the site lives here. Sources are the company site's verified data (nextjs/data/*)
 // and the saved copy of tarunmakhija.in. Never add a figure, quote or credential without a source.
 // First-person wording around these facts is a draft that needs the owner's approval.
 
-export const contact = {
+export const contact = cmsDoc('contact', {
   email: 'teamtarunspeaks@gmail.com',
   phone: { label: '+91 97702 23646', href: 'tel:+919770223646' },
   companySite: 'https://tarunspeaks.in',
   // Tarun's booking page (Topmate). Left empty until the owner confirms the exact link; the
   // "Book a call" option appears on the page only once it is set.
   booking: '' as string,
-}
+})
 
 // nextjs/data/company.ts
-export const socials = [
+export const socials = cmsDoc('socials', [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tarunmakhija01/' },
   { label: 'Instagram', href: 'https://www.instagram.com/tarunmakhija01/' },
   { label: 'YouTube', href: 'https://www.youtube.com/@tarunmakhija01' },
   { label: 'X (Twitter)', href: 'https://twitter.com/tarunmakhija01' },
-]
+])
 
 // nextjs/data/company.ts: proofStats (owner-confirmed, Oct 2026) and keynoteStat (tarunmakhija.in)
-export const stats = [
+export const stats = cmsDoc('stats', [
   { value: '30,000+', label: 'people trained' },
   { value: '2,700+', label: 'training sessions' },
   { value: '100+', label: 'keynotes' },
   { value: '10+', label: 'years of experience' },
-]
+])
 
 // nextjs/data/speaking.ts
-export const topics = [
+export const topics = cmsDoc('topics', [
   {
     title: 'Personal branding and LinkedIn growth',
     question: 'Why should clients trust you before they have met you?',
@@ -71,16 +72,16 @@ export const topics = [
     takeaway: 'Frameworks for presentations, elevator pitches and high-stakes conversations.',
     deliveredAt: ['Bentley Systems, interview communication through roleplay'],
   },
-]
+])
 
-export const formats = [
+export const formats = cmsDoc('formats', [
   { title: 'Keynote', body: 'A single session for a conference, offsite or leadership gathering.' },
   { title: 'Masterclass', body: 'A deeper, practical session with frameworks the audience applies in the room.' },
   { title: 'Workshop', body: 'Hands-on, scenario-based work for teams: profile reviews, live exercises and role-play.' },
-]
+])
 
 // nextjs/data/journey.ts. Only 2015 and 2016 are published dates; other chapters stay undated.
-export const story = [
+export const story = cmsDoc('story', [
   {
     marker: '2015',
     title: 'I started as an IT engineer',
@@ -102,19 +103,19 @@ export const story = [
     href: contact.companySite,
     body: 'As Chief Educator and Founder, I train and consult with teams. The work now includes helping them put AI tools to use.',
   },
-]
+])
 
 // nextjs/data/journey.ts: recognitions
-export const recognitions = [
+export const recognitions = cmsDoc('recognitions', [
   { year: '2023', title: 'Featured on Times Square, New York', detail: 'By Topmate, as one of the Top 10 Global Creators' },
   { year: '2023', title: 'BW Marketing 30 Under 30', detail: 'Recognised as a top marketing professional under 30' },
   { year: '2021', title: 'Top 50 Upcoming Podcasters in India', detail: 'Host of the BE LIMITLESS podcast' },
   { year: '2021', title: 'Captain of the Year, top 3', detail: 'Recognised as a top mentor' },
   { year: '', title: 'Unacademy Top 50 Educators in India', detail: 'Ranked 38th on the list' },
-]
+])
 
 // Verbatim from tarunmakhija.in (nextjs/data/testimonials.ts). Do not edit the wording.
-export const testimonials = [
+export const testimonials = cmsDoc('testimonials', [
   {
     name: 'Ram Raju',
     role: 'Entrepreneur, Motilal Oswal Franchise',
@@ -132,14 +133,14 @@ export const testimonials = [
     role: 'Digital marketing consultation',
     quote: 'Tarun help me scale my business at an amazing pace. I love how quickly he understands your business',
   },
-]
+])
 
 // nextjs/data/consulting.ts
-export const advisory = [
+export const advisory = cmsDoc('advisory', [
   'Branding and digital marketing',
   'Business growth',
   'Campaign-led advertising consulting',
   'Personal branding for CXOs and founders',
   'AI tools and agent deployment',
   'Generative and agentic AI implementation',
-]
+])

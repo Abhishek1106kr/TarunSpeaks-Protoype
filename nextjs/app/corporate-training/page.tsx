@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { Fragment, type ReactNode } from 'react'
+import { pageLayout, type SectionId } from '../../data/layouts'
 import Link from 'next/link'
 import { EnquiryCta } from '../../components/blocks/EnquiryCta'
 import { FaqList } from '../../components/blocks/FaqList'
@@ -23,7 +25,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 // Scale evidence, straight from the case studies.
-const atScale = ['sansaar-by-ddecor', 'motilal-oswal', 'hdfc-bank', 'nawany-group'].map((slug) => caseStudyBySlug(slug)!)
+const atScale = ['sansaar-by-ddecor', 'motilal-oswal', 'hdfc-bank', 'nawany-group'].flatMap((slug) => caseStudyBySlug(slug) ?? [])
 
 const formats = [
   { title: 'Workshop', body: 'Hands-on, scenario-based sessions for a team or function: live exercises, profile reviews, role-play.' },
@@ -32,13 +34,12 @@ const formats = [
 ]
 
 const trainingFaqs = ['Who are the programs designed for?', 'Can a program be designed for our roles and industry?', 'What happens after the training?', 'Can you deliver across multiple cities?', 'What happens after we submit an enquiry?']
-  .map((question) => faqs.find((faq) => faq.question === question)!)
+  .flatMap((question) => faqs.find((faq) => faq.question === question) ?? [])
 
 export default function Page() {
   const quote = testimonials.find((testimonial) => testimonial.name === 'Shailesh Benedict')!
-  return (
-    <>
-      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Corporate Training', path: '/corporate-training' }])} />
+  const sections: Record<SectionId<'corporate-training'>, ReactNode> = {
+    intro: (
       <PageIntro
         crumbs={[{ name: 'Home', path: '/' }, { name: 'Corporate Training', path: '/corporate-training' }]}
         eyebrow="For CHROs, L&D and business leaders"
@@ -54,7 +55,8 @@ export default function Page() {
           </figure>
         }
       />
-
+    ),
+    areas: (
       <section aria-labelledby="areas-title" className="section-y">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4"><SectionHeader id="areas-title" title="What we train on" lead="Every program draws on six capability areas, combined to match the roles in the room and the outcome you need." /></div>
@@ -68,7 +70,8 @@ export default function Page() {
           </ol>
         </div>
       </section>
-
+    ),
+    formats: (
       <section aria-labelledby="formats-title" className="section-y border-t border-line-soft bg-canvas-2">
         <div className="container-x">
           <SectionHeader id="formats-title" title="Three formats, built to fit your calendar" lead={`${deliveryTerms.note} Duration ranges from ${deliveryTerms.duration}, ${deliveryTerms.basis}.`} />
@@ -82,9 +85,11 @@ export default function Page() {
           </ol>
         </div>
       </section>
-
+    ),
+    delivery: (
       <Delivery />
-
+    ),
+    scale: (
       <section aria-labelledby="scale-title" className="section-y border-t border-line-soft">
         <div className="container-x">
           <SectionHeader id="scale-title" eyebrow="Evidence" title="Delivered at organisational scale" lead="Multi-city tours, store networks and multi-month programs, documented in our case studies." aside={<Link href="/case-studies" className="link-arrow">View Case Studies</Link>} />
@@ -114,7 +119,8 @@ export default function Page() {
           <div className="mt-16 max-w-3xl"><Quote testimonial={quote} /></div>
         </div>
       </section>
-
+    ),
+    programs: (
       <section id="programs" aria-labelledby="training-programs-title" className="on-paper section-y scroll-mt-20">
         <div className="container-x">
           <SectionHeader id="training-programs-title" title="Choose a starting point" lead="Eight flagship programs. Each can be tailored, combined or extended with custom modules." />
@@ -122,15 +128,24 @@ export default function Page() {
           <Link href="/programs" className="link-arrow mt-10">Compare programs in detail</Link>
         </div>
       </section>
-
+    ),
+    faq: (
       <section aria-labelledby="training-faq-title" className="section-y">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4"><SectionHeader id="training-faq-title" title="Planning a program" /></div>
           <div className="lg:col-span-8"><FaqList items={trainingFaqs} /></div>
         </div>
       </section>
-
+    ),
+    enquiry: (
       <EnquiryCta title="Discuss a tailored program for your teams." primary={{ label: 'Discuss Your Requirements', to: '/contact?interest=training' }} />
+    ),
+  }
+
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Corporate Training', path: '/corporate-training' }])} />
+      {pageLayout('corporate-training').map((id) => <Fragment key={id}>{sections[id]}</Fragment>)}
     </>
   )
 }

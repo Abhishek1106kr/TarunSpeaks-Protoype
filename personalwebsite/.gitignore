@@ -5,3 +5,6 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel
 .env*
+
+# Content published from the admin panel, written by scripts/cms-sync.mjs
+data/cms.json

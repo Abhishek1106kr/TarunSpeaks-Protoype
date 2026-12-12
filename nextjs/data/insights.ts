@@ -1,4 +1,5 @@
 import type { ImageName } from './images.generated'
+import { cmsDoc } from './cms'
 
 export type InsightTopic = 'Social Media' | 'Content Creation' | 'Marketing Strategy' | 'Journey'
 
@@ -12,10 +13,10 @@ export type Insight = {
   slug: string // matches data/articles.ts; the article lives at /insights/<slug>
 }
 
-export const insightTopics: InsightTopic[] = ['Social Media', 'Content Creation', 'Marketing Strategy', 'Journey']
+export const insightTopics: InsightTopic[] = cmsDoc('insightTopics', ['Social Media', 'Content Creation', 'Marketing Strategy', 'Journey'])
 
 // Articles published on tarunmakhija.in.
-export const insights: Insight[] = [
+export const insights: Insight[] = cmsDoc('insights', [
   {
     category: 'LinkedIn',
     topic: 'Social Media',
@@ -97,4 +98,4 @@ export const insights: Insight[] = [
     href: 'https://tarunmakhija.in/digital-marketing-trends-for-fmcg-dtc-for-growth/',
     slug: 'digital-marketing-trends-for-fmcg-dtc-for-growth',
   },
-]
+])

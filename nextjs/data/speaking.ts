@@ -1,3 +1,4 @@
+import { cmsDoc } from './cms'
 // Keynote topics: each one is a subject Tarun has documented delivering (tarunmakhija.in journey page,
 // "Notable Corporate Trainings & Speaking Engagements", and the company profile). `deliveredAt` lists only
 // those documented engagements. Session durations for keynotes are not published, so none are shown.
@@ -11,7 +12,7 @@ export type Keynote = {
   deliveredAt: string[]
 }
 
-export const keynotes: Keynote[] = [
+export const keynotes: Keynote[] = cmsDoc('keynotes', [
   {
     slug: 'personal-branding-linkedin',
     title: 'Personal Branding & LinkedIn Growth',
@@ -61,12 +62,12 @@ export const keynotes: Keynote[] = [
     takeaway: 'Frameworks for presentations, elevator pitches and high-stakes conversations.',
     deliveredAt: ['Bentley Systems, interview communication through roleplay'],
   },
-]
+])
 
 export type Engagement = { organisation: string; detail: string; year?: string }
 
 // Notable speaking & training engagements as listed on tarunmakhija.in.
-export const engagements: Engagement[] = [
+export const engagements: Engagement[] = cmsDoc('engagements', [
   { organisation: 'Reliance Entertainment', detail: 'Personal Branding & Social Media Growth keynote for employees' },
   { organisation: 'Google HQ, Mumbai', detail: 'Hosted an exclusive meet for Mumbai’s Top 50 Digital Marketing Agencies' },
   { organisation: 'Masters’ Union, Gurgaon', detail: 'Judged the Marketing Hackathon and delivered a keynote session' },
@@ -74,10 +75,10 @@ export const engagements: Engagement[] = [
   { organisation: 'Capturing Wow', detail: 'Designed & delivered an Instagram Marketing Course for 500,000 photographers' },
   { organisation: 'Chitkara University', detail: 'Teaching Search Engine Marketing (SEM) and digital strategies' },
   { organisation: 'APCA, Mumbai', detail: 'Trained chefs in Entrepreneurship, Business Management and Content Marketing' },
-]
+])
 
-export const speakingFormats = [
+export const speakingFormats = cmsDoc('speakingFormats', [
   { title: 'Keynote', body: 'A single session for a conference, offsite or leadership gathering.' },
   { title: 'Masterclass', body: 'A deeper, practical session with frameworks the audience applies in the room.' },
   { title: 'Workshop', body: 'Hands-on, scenario-based work for teams: profile reviews, live exercises and role-play.' },
-]
+])

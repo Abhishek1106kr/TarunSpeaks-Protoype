@@ -1,10 +1,11 @@
+import { cmsDoc } from './cms'
 // RMDM course facts. Sources, read 3 Dec 2026: the owner's live RMDM page (rmdm.tarunspeaks.in) and the syllabus
 // PDF it links (rmdm.tarunspeaks.in/syllabus.pdf, "Roadmap to Digital Marketing 2.0", Batch 12 edition).
 // The PDF's 5 stages and the page's 4 modules describe the same 90 days from two angles; both are kept and labelled.
 // Still left out: batch number and dates (the live page says "Batch 14, April 2026", now stale) and the
 // seat-availability counters. Alumni are shown as names only; no logos are reproduced.
 
-export const rmdm = {
+export const rmdm = cmsDoc('rmdm', {
   slug: 'rmdm',
   name: 'RMDM',
   title: 'Real Marketing. Real Results. 90 Days.',
@@ -113,4 +114,4 @@ export const rmdm = {
     line: 'A marketing practitioner, not only a trainer. Chief Educator and CEO of TarunSpeaks, and co-founder of Big Mouth Digital & Media.',
     recognition: ['BW Marketing 30 Under 30, 2023', 'Unacademy Top 50 Educators in India (ranked 38th)', 'Top 50 Upcoming Podcasters in India, 2021'],
   },
-} as const
+} as const)

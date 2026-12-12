@@ -44,3 +44,6 @@ next-env.d.ts
 .vercel
 .env*
 !.env.example
+
+# Content published from the admin panel, written by scripts/cms-sync.mjs
+data/cms.json

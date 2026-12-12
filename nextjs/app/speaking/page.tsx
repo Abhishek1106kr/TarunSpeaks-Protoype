@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { Fragment, type ReactNode } from 'react'
+import { pageLayout, type SectionId } from '../../data/layouts'
 import { EnquiryCta } from '../../components/blocks/EnquiryCta'
 import { PageIntro } from '../../components/blocks/PageIntro'
 import { Quote } from '../../components/blocks/Quote'
@@ -19,9 +21,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Page() {
   const quote = testimonials.find((testimonial) => testimonial.name === 'Ram Raju')!
-  return (
-    <>
-      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Speaking', path: '/speaking' }])} />
+  const sections: Record<SectionId<'speaking'>, ReactNode> = {
+    intro: (
       <PageIntro
         crumbs={[{ name: 'Home', path: '/' }, { name: 'Speaking', path: '/speaking' }]}
         eyebrow="For event organisers"
@@ -37,7 +38,8 @@ export default function Page() {
           </figure>
         }
       />
-
+    ),
+    keynotes: (
       <section id="keynotes" aria-labelledby="keynotes-title" className="section-y scroll-mt-20">
         <div className="container-x">
           <SectionHeader id="keynotes-title" title="Keynote topics" lead="Each can be delivered as a keynote, a masterclass or a hands-on workshop. Length is agreed with you around the event." />
@@ -61,7 +63,8 @@ export default function Page() {
           </ol>
         </div>
       </section>
-
+    ),
+    formats: (
       <section aria-labelledby="formats-title" className="section-y bg-canvas-2">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
@@ -83,7 +86,8 @@ export default function Page() {
           </figure>
         </div>
       </section>
-
+    ),
+    engagements: (
       <section aria-labelledby="engagements-title" className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
@@ -100,12 +104,20 @@ export default function Page() {
           <div className="self-center lg:col-span-4 lg:col-start-9"><Quote testimonial={quote} /></div>
         </div>
       </section>
-
+    ),
+    enquiry: (
       <EnquiryCta
         title="Bring Tarun to your stage."
         body="Share the event, the audience, the date and what you want people to leave with. We’ll suggest a topic and format, or shape one around your theme."
         primary={{ label: 'Request a speaker', to: '/contact?interest=keynote' }}
       />
+    ),
+  }
+
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Speaking', path: '/speaking' }])} />
+      {pageLayout('speaking').map((id) => <Fragment key={id}>{sections[id]}</Fragment>)}
     </>
   )
 }

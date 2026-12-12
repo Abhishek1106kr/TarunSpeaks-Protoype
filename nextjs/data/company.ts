@@ -1,8 +1,9 @@
+import { cmsDoc } from './cms'
 // Single source of truth for company-level facts.
 // Sources: "Company Profile - TarunSpeaks '26" (repo root, cited as "profile p.N") and tarunmakhija.in.
 // Never add a figure here without a source comment.
 
-export const company = {
+export const company = cmsDoc('company', {
   name: 'TarunSpeaks',
   founder: 'Tarun Makhija',
   signature: ['Train', 'Consult', 'Empower'], // profile p.1
@@ -21,37 +22,37 @@ export const company = {
   // Uses the listed company number. Owner to confirm this number is on WhatsApp.
   whatsapp: { href: 'https://wa.me/919770223646' },
   instagram: { href: 'https://www.instagram.com/tarunmakhija01/' },
-}
+})
 
 // profile p.5
-export const founderCredentials = [
+export const founderCredentials = cmsDoc('founderCredentials', [
   'Chief Educator & Founder, TarunSpeaks',
   'Co-founded Big Mouth Digital & Media',
   'BW Marketing 30 Under 30, 2023',
-]
+])
 
 export type Stat = { value: number; suffix?: string; label: string; source: string }
 
 // profile pp.2, 6–8. These supersede the older 25,000+ / 1,600+ / 297+ figures on tarunmakhija.in.
-export const proofStats: Stat[] = [
+export const proofStats: Stat[] = cmsDoc('proofStats', [
   { value: 30000, suffix: '+', label: 'Individuals trained', source: 'confirmed by project owner, Oct 2026 (supersedes profile p.6)' },
   { value: 2700, suffix: '+', label: 'Training sessions conducted', source: 'confirmed by project owner, Oct 2026 (supersedes profile p.7)' },
   { value: 300, suffix: '+', label: 'Brands trained & consulted', source: 'profile p.8' },
   { value: 15, suffix: '+', label: 'Industries', source: 'profile p.8' },
   { value: 10, suffix: '+', label: 'Years of experience', source: 'profile p.2' },
-]
+])
 
 export const proofSummary = `${proofStats[0].value.toLocaleString('en-IN')}${proofStats[0].suffix} individuals trained across ${proofStats[1].value.toLocaleString('en-IN')}${proofStats[1].suffix} sessions and ${proofStats[2].value.toLocaleString('en-IN')}${proofStats[2].suffix} brands.`
 
 // tarunmakhija.in journey page: "Conducted 100+ keynote sessions on digital marketing, entrepreneurship, and business strategy."
-export const keynoteStat: Stat = { value: 100, suffix: '+', label: 'Keynote sessions', source: 'tarunmakhija.in' }
+export const keynoteStat: Stat = cmsDoc('keynoteStat', { value: 100, suffix: '+', label: 'Keynote sessions', source: 'tarunmakhija.in' })
 
-export const socials = [
+export const socials = cmsDoc('socials', [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tarunmakhija01/' },
   { label: 'Instagram', href: company.instagram.href },
   { label: 'X (Twitter)', href: 'https://twitter.com/tarunmakhija01' },
   { label: 'YouTube', href: 'https://www.youtube.com/@tarunmakhija01' },
-]
+])
 
 export type NavLink = {
   label: string
@@ -59,7 +60,7 @@ export type NavLink = {
   children?: { label: string; to: string }[]
 }
 
-export const navLinks: NavLink[] = [
+export const navLinks: NavLink[] = cmsDoc('navLinks', [
   {
     label: 'Programs',
     to: '/programs',
@@ -73,4 +74,4 @@ export const navLinks: NavLink[] = [
   { label: 'Case Studies', to: '/case-studies' },
   { label: 'Insights', to: '/insights' },
   { label: 'About', to: '/about' },
-]
+])

@@ -3,11 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/cms-sync.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/cms-sync.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "pretypecheck": "node scripts/cms-sync.mjs",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "node scripts/cms-sync.mjs",
+    "cms:sync": "node scripts/cms-sync.mjs",
+    "cms:export": "tsx scripts/cms-export.ts"
   },
   "dependencies": {
     "framer-motion": "^13.4.0",
@@ -25,6 +31,7 @@
     "eslint-config-next": "16.3.5",
     "sharp": "^0.35.4",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

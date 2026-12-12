@@ -8,7 +8,7 @@ import { Photo } from '../ui/Photo'
 // Each dispatch is text-led — the evidence is in the scale and the delivery, not in a stock-like card.
 export function FeaturedCase() {
   const lead = caseStudyBySlug('sansaar-by-ddecor')!
-  const more = ['nawany-group', 'motilal-oswal', 'newtech-insurance-brokers'].map((slug) => caseStudyBySlug(slug)!)
+  const more = ['nawany-group', 'motilal-oswal', 'newtech-insurance-brokers'].flatMap((slug) => caseStudyBySlug(slug) ?? [])
   const photo = lead.images[0]
 
   return (

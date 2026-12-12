@@ -1,4 +1,5 @@
 import type { PhotoName } from '../lib/images'
+import { cmsDoc } from './cms'
 
 // Case studies — company profile pp.15–53, reproduced without embellishment.
 // `figures` are numbers printed in the profile; `reported` are the profile's own "The Impact" statements.
@@ -26,7 +27,7 @@ export type CaseStudy = {
   pages: string
 }
 
-export const caseStudies: CaseStudy[] = [
+export const caseStudies: CaseStudy[] = cmsDoc('caseStudies', [
   {
     slug: 'nawany-group',
     client: 'Nawany Group',
@@ -303,9 +304,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     pages: '50–53',
   },
-]
+])
 
 export const caseStudyBySlug = (slug: string) => caseStudies.find((study) => study.slug === slug)
 
 // Homepage order: one AI engagement, one scale engagement, one long-term sales engagement.
-export const featuredCaseStudies = ['nawany-group', 'sansaar-by-ddecor', 'newtech-insurance-brokers'].map((slug) => caseStudyBySlug(slug)!)
+export const featuredCaseStudies = ['nawany-group', 'sansaar-by-ddecor', 'newtech-insurance-brokers'].flatMap((slug) => caseStudyBySlug(slug) ?? [])
