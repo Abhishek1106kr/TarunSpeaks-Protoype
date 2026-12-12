@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env
+.env.*
+!.env.example
+.cache
+next-env.d.ts
+*.tsbuildinfo
+qa-output
+.hallmark

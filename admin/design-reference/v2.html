@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TarunSpeaks admin: overview v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Quiet chrome, dense content, one accent. The brand blue marks only what you can act on or what is selected. */
+:root {
+  --bg: #080b10; --panel: #0b0f16; --raised: #111824; --hover: #151e2c; --press: #1a2436;
+  --line: #171f2c; --line-2: #222d3e;
+  --text: #eef1f7; --text-2: #a3aec1; --text-3: #6f7a8f;
+  --blue: #1526b4; --blue-2: #3346e0; --blue-text: #9aa6ff; --blue-soft: rgb(51 70 224 / 0.15);
+  --green: #46d39a; --green-soft: rgb(70 211 154 / 0.12);
+  --amber: #f0b75a; --amber-soft: rgb(240 183 90 / 0.12);
+  --red: #f07a73; --red-soft: rgb(240 122 115 / 0.12);
+  --head: 'Poppins', system-ui, sans-serif; --body: 'DM Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--bg); color: var(--text); font: 400 13.5px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; border-radius: 6px; }
+svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; } .app > aside { align-self: stretch; } .side { min-height: 100vh; height: auto; }
+
+/* Sidebar: same ground as the page, separated by a hairline only. */
+.side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; border-right: 1px solid var(--line); }
+.ws { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px; margin-bottom: 8px; border-radius: 8px; }
+.ws:hover { background: var(--hover); }
+.ws img { width: 118px; filter: brightness(0) invert(1); }
+.ws .chev { margin-left: auto; color: var(--text-3); }
+.side a.nav { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: 7px; color: var(--text-2); font-weight: 500; transition: background-color 120ms ease, color 120ms ease; }
+.side a.nav:hover { background: var(--hover); color: var(--text); }
+.side a.nav[aria-current] { background: var(--raised); color: var(--text); }
+.side a.nav[aria-current] svg { color: var(--blue-text); }
+.side .count { margin-left: auto; color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.side .count.hot { color: var(--blue-text); font-weight: 600; }
+.side .label { padding: 16px 10px 6px; color: var(--text-3); font-size: 12px; }
+.agent-dot { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--blue-soft); color: var(--blue-text); font: 600 10px var(--head); }
+.me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; }
+.me:hover { background: var(--hover); }
+.av { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: #23304a; color: var(--text); font: 600 10.5px var(--head); }
+.av.b { background: var(--blue); } .av.g { background: #1f4a3a; } .av.a { background: #4f3d1d; }
+.av.bot { border-radius: 6px; background: var(--blue-soft); color: var(--blue-text); }
+.me b { font-weight: 600; font-size: 13px; }
+.me .kbd { margin-left: auto; }
+
+/* Header */
+.head { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 28px; border-bottom: 1px solid var(--line); }
+.crumb { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-weight: 500; }
+.crumb b { color: var(--text); font-weight: 600; }
+.head .grow { flex: 1; }
+.cmd { display: flex; align-items: center; gap: 8px; height: 32px; width: 300px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: 8px; color: var(--text-3); background: var(--panel); }
+.kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border: 1px solid var(--line-2); border-radius: 5px; color: var(--text-2); font: 500 11.5px var(--body); background: var(--raised); }
+.cmd .kbd { margin-left: auto; }
+.btn { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 8px; font-weight: 600; transition: background-color 120ms ease, transform 100ms ease; }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--blue-2); color: #fff; } .btn-primary:hover { background: #4155ec; }
+.btn-quiet { border: 1px solid var(--line-2); color: var(--text); } .btn-quiet:hover { background: var(--hover); }
+.btn-tiny { height: 26px; padding: 0 9px; font-size: 12.5px; border-radius: 6px; }
+
+.page { padding: 26px 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; max-width: 1480px; }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 30px; }
+h1 { margin: 0; font: 600 22px/1.25 var(--head); letter-spacing: -0.015em; }
+.sub { margin: 4px 0 0; color: var(--text-2); }
+.sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.sec-head h2 { margin: 0; font: 600 14px var(--head); }
+.sec-head .meta { color: var(--text-3); font-size: 12.5px; }
+.sec-head .more { margin-left: auto; color: var(--text-2); font-weight: 500; font-size: 12.5px; }
+.sec-head .more:hover { color: var(--text); }
+
+/* AI brief: the first thing on the page, written by the digest agent from CRM data, with its sources. */
+.brief { padding: 18px 20px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); }
+.brief-top { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-size: 12.5px; }
+.brief-top .av { width: 22px; height: 22px; }
+.brief-top .when { margin-left: auto; color: var(--text-3); }
+.brief p { margin: 12px 0 0; max-width: 78ch; font-size: 14.5px; line-height: 1.6; color: var(--text); }
+.brief p em { font-style: normal; color: var(--blue-text); font-weight: 500; }
+.brief-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border: 1px solid var(--line-2); border-radius: 6px; color: var(--text-2); font-size: 12.5px; }
+.chip:hover { background: var(--hover); color: var(--text); }
+
+/* Pipeline board preview */
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.lane { min-height: 190px; padding: 10px; border-radius: 10px; background: var(--panel); }
+.lane-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 10px; font-weight: 600; font-size: 12.5px; }
+.lane-head i { width: 7px; height: 7px; border-radius: 2px; }
+.lane-head span { margin-left: auto; color: var(--text-3); font-weight: 500; font-variant-numeric: tabular-nums; }
+.deal { display: block; padding: 10px 11px; margin-bottom: 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--raised); transition: border-color 120ms ease, transform 120ms ease; }
+.deal:hover { border-color: #33415a; transform: translateY(-1px); }
+.deal b { display: block; font-weight: 500; font-size: 13px; line-height: 1.35; }
+.deal .row { display: flex; align-items: center; gap: 7px; margin-top: 8px; color: var(--text-3); font-size: 12px; min-width: 0; } .deal .row .org { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.deal .row .av { width: 18px; height: 18px; font-size: 8.5px; }
+.deal .tag { display: inline-block; margin-bottom: 7px; padding: 1px 6px; border-radius: 4px; background: var(--blue-soft); color: var(--blue-text); font-size: 11px; font-weight: 600; }
+.empty-lane { display: grid; place-items: center; height: 120px; border: 1px dashed var(--line-2); border-radius: 8px; color: var(--text-3); font-size: 12px; text-align: center; padding: 8px; }
+
+/* Lists */
+.list { border-top: 1px solid var(--line); }
+.item { display: flex; align-items: center; gap: 12px; padding: 11px 6px; border-bottom: 1px solid var(--line); border-radius: 0; transition: background-color 120ms ease; }
+a.item:hover, .item.hover:hover { background: var(--hover); }
+.item .t b { display: block; font-weight: 500; }
+.item .t small { color: var(--text-3); font-size: 12.5px; }
+.item .end { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--text-3); font-size: 12.5px; white-space: nowrap; }
+.flag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 5px; font-size: 11.5px; font-weight: 600; }
+.f-red { background: var(--red-soft); color: var(--red); } .f-amber { background: var(--amber-soft); color: var(--amber); } .f-blue { background: var(--blue-soft); color: var(--blue-text); } .f-green { background: var(--green-soft); color: var(--green); } .f-off { background: var(--raised); color: var(--text-3); }
+.check { width: 16px; height: 16px; flex: none; border: 1.5px solid #3a475e; border-radius: 4px; }
+
+/* Activity: people and agents in one stream, so it is always clear who did what. */
+.feed { position: relative; margin: 0; padding: 0; list-style: none; }
+.feed::before { content: ''; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 1px; background: var(--line-2); }
+.feed li { position: relative; display: flex; gap: 12px; padding: 7px 0; }
+.feed .av { position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--bg); }
+.feed p { margin: 0; color: var(--text-2); line-height: 1.45; }
+.feed p b { color: var(--text); font-weight: 500; }
+.feed time { display: block; color: var(--text-3); font-size: 12px; }
+
+/* Agents rail */
+.agent { display: flex; align-items: center; gap: 10px; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+.agent .t b { display: block; font-weight: 500; font-size: 13px; }
+.agent .t small { color: var(--text-3); font-size: 12px; }
+.agent .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 1180px) { .page { grid-template-columns: minmax(0, 1fr); } .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .cmd { display: none; } .board { grid-template-columns: minmax(0, 1fr); } .page, .head { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="ws" href="#"><img src="tarunspeaks-logo.webp" alt="TarunSpeaks"><svg class="i chev" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></svg></a>
+    <a class="nav" href="#" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+    <a class="nav" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5.5 5h13L21 13v6H3v-6z"/></svg>Inbox<span class="count hot">3</span></a>
+    <a class="nav" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Approvals<span class="count hot">1</span></a>
+    <div class="label">Pipeline</div>
+    <a class="nav" href="#"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>Leads<span class="count">3</span></a>
+    <a class="nav" href="#"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>People<span class="count">3</span></a>
+    <a class="nav" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg>Organisations<span class="count">2</span></a>
+    <a class="nav" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>Tasks<span class="count">2</span></a>
+    <a class="nav" href="#"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+    <div class="label">Agents</div>
+    <a class="nav" href="#"><span class="agent-dot">T</span>Enquiry triage</a>
+    <a class="nav" href="#"><span class="agent-dot">P</span>Programme matcher</a>
+    <a class="nav" href="#"><span class="agent-dot">K</span>Keynote coordinator</a>
+    <a class="nav" href="#"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>All agents</a>
+    <div class="label">Workspace</div>
+    <a class="nav" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 7h6M8 11h6"/></svg>Knowledge</a>
+    <a class="nav" href="#"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</a>
+    <a class="me" href="#"><span class="av b">TA</span><b>TarunSpeaks Admin</b><span class="kbd">?</span></a>
+  </aside>
+
+  <div>
+    <header class="head">
+      <div class="crumb"><b>Home</b></div>
+      <span class="grow"></span>
+      <div class="cmd"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search or run a command<span class="kbd">Ctrl K</span></div>
+      <button class="btn btn-quiet" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Ask</button>
+      <button class="btn btn-primary" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New lead</button>
+    </header>
+
+    <main class="page">
+      <div class="col">
+        <div>
+          <h1>Good evening</h1>
+          <p class="sub">Thursday, 11 December</p>
+        </div>
+
+        <section class="brief" aria-label="Today's brief">
+          <div class="brief-top"><span class="av bot">D</span>Brief from the weekly digest agent<span class="when">Updated 2 min ago</span></div>
+          <p>Three enquiries came in since yesterday: a <em>keynote invite</em> from QA Run University, an <em>AI capability building</em> consultation from QA Run Industries and one email sign-up. The proposal for QA Run Industries is overdue since 1 December. Follow-up has drafted a nudge and is waiting for your approval.</p>
+          <div class="brief-actions">
+            <a class="chip" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Review the draft</a>
+            <a class="chip" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5.5 5h13L21 13v6H3v-6z"/></svg>Open the inbox</a>
+            <a class="chip" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>3 sources</a>
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-head"><h2>Pipeline</h2><span class="meta">3 open</span><a class="more" href="#">Open board</a></div>
+          <div class="board">
+            <div class="lane"><div class="lane-head"><i style="background:var(--blue-2)"></i>New<span>3</span></div>
+              <a class="deal" href="#"><span class="tag">Keynote</span><b>Keynote invitation</b><div class="row"><span class="av b">AE</span><span class="org">QA Run University</span></div></a>
+              <a class="deal" href="#"><span class="tag">Consulting</span><b>AI capability building</b><div class="row"><span class="av g">PE</span><span class="org">QA Run Industries</span></div></a>
+              <a class="deal" href="#"><span class="tag" style="background:var(--raised);color:var(--text-2)">Sign-up</span><b>Email sign-up</b><div class="row"><span class="av a">QR</span><span class="org">example.test</span></div></a>
+            </div>
+            <div class="lane"><div class="lane-head"><i style="background:var(--blue-text)"></i>Contacted<span>0</span></div><div class="empty-lane">Drag a lead here once you have replied</div></div>
+            <div class="lane"><div class="lane-head"><i style="background:var(--amber)"></i>Proposal<span>0</span></div><div class="empty-lane">Nothing out for review</div></div>
+            <div class="lane"><div class="lane-head"><i style="background:var(--green)"></i>Won<span>0</span></div><div class="empty-lane">No wins yet</div></div>
+            <div class="lane"><div class="lane-head"><i style="background:var(--text-3)"></i>Lost<span>0</span></div><div class="empty-lane">None lost</div></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-head"><h2>Needs you</h2><span class="meta">3</span><a class="more" href="#">All tasks</a></div>
+          <div class="list">
+            <a class="item" href="#"><span class="check" aria-hidden="true"></span><span class="t"><b>Send the proposal</b><small>AI capability building, QA Run Industries</small></span><span class="end"><span class="flag f-red">Overdue 10 days</span><span class="av g">PE</span></span></a>
+            <a class="item" href="#"><span class="av bot">F</span><span class="t"><b>Approve: move QA Run University to Contacted</b><small>Proposed by Follow-up, checked by Brand and fact checker</small></span><span class="end"><button class="btn btn-quiet btn-tiny" type="button">Reject</button><button class="btn btn-primary btn-tiny" type="button">Approve</button></span></a>
+            <a class="item" href="#"><span class="check" aria-hidden="true"></span><span class="t"><b>Confirm the venue and date</b><small>Keynote, QA Run University</small></span><span class="end"><span class="flag f-off">Due 20 Jan</span><span class="av b">AE</span></span></a>
+          </div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section>
+          <div class="sec-head"><h2>Agents</h2><span class="meta">5 of 6 on</span><a class="more" href="#">Manage</a></div>
+          <div class="list">
+            <div class="agent"><span class="av bot">T</span><span class="t"><b>Enquiry triage</b><small>Ran 2 h ago on 3 enquiries</small></span><span class="end"><span class="flag f-green">On</span></span></div>
+            <div class="agent"><span class="av bot">P</span><span class="t"><b>Programme matcher</b><small>Runs when you ask on a lead</small></span><span class="end"><span class="flag f-green">On</span></span></div>
+            <div class="agent"><span class="av bot">F</span><span class="t"><b>Follow-up</b><small>Next run tomorrow, 10:00</small></span><span class="end"><span class="flag f-amber">1 waiting</span></span></div>
+            <div class="agent"><span class="av bot">K</span><span class="t"><b>Keynote coordinator</b><small>Ran 2 h ago on 1 invite</small></span><span class="end"><span class="flag f-green">On</span></span></div>
+            <div class="agent"><span class="av bot">B</span><span class="t"><b>Brand and fact checker</b><small>Checked 1 draft today</small></span><span class="end"><span class="flag f-green">On</span></span></div>
+            <div class="agent"><span class="av bot">D</span><span class="t"><b>Weekly digest</b><small>Mondays, 9:00</small></span><span class="end"><span class="flag f-off">Off</span></span></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="sec-head"><h2>Activity</h2><a class="more" href="#">View all</a></div>
+          <ul class="feed">
+            <li><span class="av bot">B</span><p><b>Brand and fact checker</b> passed the Follow-up draft for QA Run Industries<time>4 min ago</time></p></li>
+            <li><span class="av bot">F</span><p><b>Follow-up</b> drafted a nudge for the overdue proposal<time>6 min ago</time></p></li>
+            <li><span class="av bot">K</span><p><b>Keynote coordinator</b> matched the invite to Personal branding and LinkedIn growth<time>2 h ago</time></p></li>
+            <li><span class="av bot">T</span><p><b>Enquiry triage</b> sorted 3 enquiries: 1 keynote, 1 consulting, 1 sign-up<time>2 h ago</time></p></li>
+            <li><span class="av b">TA</span><p><b>You</b> added the task Confirm the venue and date<time>Yesterday</time></p></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
