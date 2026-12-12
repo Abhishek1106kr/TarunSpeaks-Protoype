@@ -1,0 +1,23 @@
+# Local Postgres with pgvector for the admin panel.
+# Host port 5433 so it does not clash with a Postgres already installed on 5432.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: tarunspeaks-admin-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tarunspeaks
+      POSTGRES_PASSWORD: tarunspeaks-local
+      POSTGRES_DB: tarunspeaks_admin
+    ports:
+      - "5433:5432"
+    volumes:
+      - admin-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tarunspeaks -d tarunspeaks_admin"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  admin-db:

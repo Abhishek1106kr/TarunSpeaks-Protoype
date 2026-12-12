@@ -1,0 +1,9 @@
+.wrap { width: min(880px, 100%); display: grid; gap: var(--space-lg); }
+.head { display: grid; gap: var(--space-xs); }
+.head p { color: var(--text-2); }
+.diff td, .diff th { padding: var(--space-xs) var(--space-sm); border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.diff th { color: var(--text-3); font-weight: 500; font-size: var(--text-meta); }
+.value { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 16rem; overflow: auto; font-size: var(--text-meta); color: var(--text-2); }
+.empty { color: var(--text-3); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: flex-end; }
+.done { padding: var(--space-sm) var(--space-md); border: 1px solid var(--line-3); background: var(--raised); border-radius: var(--radius-control); }
