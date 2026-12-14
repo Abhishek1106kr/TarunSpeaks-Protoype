@@ -59,3 +59,23 @@ describe('mapIntake', () => {
     expect(organisationKey('EXAMPLE industries')).toBe(organisationKey('example Industries'))
   })
 })
+
+describe('call-back request (course page)', () => {
+  it('maps a phone-only request with the course context and a stand-in address', async () => {
+    const { mapIntake, isPhoneStandIn } = await import('../lib/intake')
+    const r = mapIntake({ source: 'Callback request', phone: '+91 98111 22334', course: 'Personal Branding & Content Creation 101', price: '₹12,000', couponCode: 'webinar20', page: '/courses/personal-branding' })
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.value.source).toBe('callback-request')
+    expect(r.value.contact.phone).toBe('+91 98111 22334')
+    expect(isPhoneStandIn(r.value.contact.email)).toBe(true)
+    expect(r.value.contact.email).toBe('phone-919811122334@callback.invalid')
+    expect(r.value.lead.details).toMatchObject({ priceShown: '₹12,000', couponCode: 'WEBINAR20' })
+    expect(r.value.note).toContain('Price shown: ₹12,000 (code WEBINAR20 applied)')
+  })
+  it('rejects a request without a usable phone number', async () => {
+    const { mapIntake } = await import('../lib/intake')
+    expect(mapIntake({ source: 'Callback request', phone: 'call me' }).ok).toBe(false)
+    expect(mapIntake({ source: 'Callback request' }).ok).toBe(false)
+  })
+})

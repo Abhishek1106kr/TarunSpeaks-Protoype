@@ -1,7 +1,8 @@
 'use server'
 
 import { cohortFacts, courseMoney } from '../../../components/course/cohort'
-import { rmdm, rmdmCohort } from '../../../data/courses'
+import { pbc, rmdm, rmdmCohort } from '../../../data/courses'
+import { lookupCoupon, planOf } from '../personal-branding/coupon'
 import { checkCoupon, couponMessage, createOrder, fetchOrder, notifyPayment, razorpayConfigured, razorpayKeyId, verifyPaymentSignature } from '../../../lib/razorpay'
 
 export type StartResult =
@@ -21,16 +22,35 @@ export async function startPayment(form: FormData): Promise<StartResult> {
   if (name.length < 2) return { ok: false, error: 'Please enter your full name.', field: 'name' }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'Please enter a valid email address.', field: 'email' }
   if (phone.replace(/\D/g, '').length < 10) return { ok: false, error: 'Please enter a phone number with at least 10 digits.', field: 'phone' }
-  const coupon = await checkCoupon(code, email)
-  if (!coupon.ok) return { ok: false, error: couponMessage(coupon.reason), field: 'code' }
-  const off = coupon.off
+  const course = clean(form.get('course'), 40) === pbc.slug ? pbc.slug : 'rmdm'
+  const rupees = (v: string) => Number(v.replace(/[^0-9]/g, ''))
+  const plan = planOf(clean(form.get('plan'), 20))
+  const fee = course === pbc.slug ? rupees(plan.price) : courseMoney(rmdm.pricing.price, rmdm.pricing.was).fee
+  const courseName = course === pbc.slug ? plan.title : rmdm.name
+  const batch = course === pbc.slug ? '' : cohortFacts(rmdmCohort).batch
 
-  const { fee } = courseMoney(rmdm.pricing.price, rmdm.pricing.was)
+  // A course's own public codes (e.g. WEBINAR20) first, then personal codes issued from the admin panel.
+  const local = course === pbc.slug && code ? lookupCoupon(code, plan.id) : null
+  let off = 0
+  let couponCode = ''
+  let couponLabel = ''
+  if (local?.ok) {
+    off = local.off
+    couponCode = local.code
+    couponLabel = `${couponCode}, ${local.label}`
+  } else if (local && !local.ok && local.message.includes(' works on ')) {
+    return { ok: false, error: local.message, field: 'code' }
+  } else {
+    const coupon = await checkCoupon(code, email, course === pbc.slug ? (plan.id === 'premium' ? 'pbc-mentorship' : 'pbc') : 'rmdm', fee)
+    if (!coupon.ok) return { ok: false, error: couponMessage(coupon.reason), field: 'code' }
+    off = coupon.off
+    couponCode = coupon.code
+    couponLabel = off > 0 ? coupon.label || `₹${off.toLocaleString('en-IN')} off` : ''
+  }
   const amount = Math.max(fee - off, 1)
-  const batch = cohortFacts(rmdmCohort).batch
   try {
-    const order = await createOrder(amount * 100, `course-${Date.now()}`, { name, email, phone, course: rmdm.name, batch, scholarshipOff: String(off), couponCode: coupon.code })
-    return { ok: true, keyId: razorpayKeyId(), orderId: order.id, amount: order.amount, name, email, phone, description: `${rmdm.name}${batch ? `, ${batch}` : ''}`, couponLabel: off > 0 ? coupon.label || `₹${off.toLocaleString('en-IN')} off` : '' }
+    const order = await createOrder(amount * 100, `course-${Date.now()}`, { name, email, phone, course: courseName, batch, scholarshipOff: String(off), couponCode, plan: course === pbc.slug ? plan.id : '', updatesOnPhone: form.get('updates') ? 'yes' : 'no' })
+    return { ok: true, keyId: razorpayKeyId(), orderId: order.id, amount: order.amount, name, email, phone, description: `${courseName}${batch ? `, ${batch}` : ''}`, couponLabel }
   } catch {
     return { ok: false, error: 'We could not start the payment. Please try again in a minute, or book a call.' }
   }

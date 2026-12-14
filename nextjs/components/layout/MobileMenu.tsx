@@ -10,6 +10,8 @@ import { company, navLinks } from '../../data/company'
 const ease = [0.22, 1, 0.36, 1] as const
 const links = [...navLinks, { label: 'Contact', to: '/contact' }]
 
+import { AccountLink } from '../auth/AccountLink'
+
 export function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
   const reduceMotion = useReducedMotion()
   const pathname = usePathname()
@@ -22,7 +24,7 @@ export function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
   return (
     <motion.div
       id="mobile-menu"
-      className="fixed inset-x-0 top-[4.5rem] bottom-0 flex flex-col overflow-y-auto bg-canvas nav:hidden"
+      className="fixed inset-x-0 top-[calc(4.5rem+var(--status-h))] bottom-0 flex flex-col overflow-y-auto bg-canvas nav:hidden"
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -102,6 +104,7 @@ export function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
           })}
         </ul>
         <div className="mt-auto grid gap-4 pt-10">
+          <AccountLink onNavigate={onNavigate} className="justify-center rounded-[0.3rem] border border-line px-6" />
           <Link href="/contact" onClick={onNavigate} className="inline-flex min-h-13 items-center justify-center rounded-[0.3rem] bg-brand px-6 font-semibold">Enquire Now</Link>
           <div className="flex flex-col text-[0.95rem] text-fg-2">
             <a href={company.email.href} className="inline-flex min-h-11 items-center">{company.email.label}</a>

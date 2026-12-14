@@ -8,7 +8,7 @@ import { getDb, schema } from '@/db'
 import type { ActionState } from '@/components/ActionForm'
 import { requireAdmin } from '../auth'
 import { listContacts } from '../crm'
-import { CouponError, createCoupon, deleteCoupon, generateCode, matchContacts, sendCouponEmails, setCouponDisabled, type RecipientInput } from '../coupons'
+import { COURSES, courseOf, CouponError, createCoupon, deleteCoupon, generateCode, matchContacts, sendCouponEmails, setCouponDisabled, type RecipientInput } from '../coupons'
 import { eq } from 'drizzle-orm'
 
 const uuid = z.uuid()
@@ -41,15 +41,16 @@ function readRecipients(formData: FormData): { recipients: RecipientInput[]; err
   return { recipients: unique }
 }
 
-export async function generateCodeAction(): Promise<string> {
+export async function generateCodeAction(course?: string): Promise<string> {
   await requireAdmin()
+  const prefix = courseOf(course).prefix
   const db = getDb()
   for (let i = 0; i < 5; i++) {
-    const code = generateCode()
+    const code = generateCode(prefix)
     const [taken] = await db.select({ id: schema.coupons.id }).from(schema.coupons).where(eq(schema.coupons.code, code))
     if (!taken) return code
   }
-  return generateCode()
+  return generateCode(prefix)
 }
 
 export async function searchPeopleAction(q: string) {
@@ -66,6 +67,7 @@ const createSchema = z.object({
   maxUses: z.coerce.number().int().min(1, 'Allow at least one use.').max(10_000),
   note: z.string().max(500),
   message: z.string().max(2000),
+  course: z.enum(COURSES.map((c) => c.id) as [string, ...string[]]),
 })
 
 export async function createCouponAction(_state: ActionState, formData: FormData): Promise<ActionState> {
@@ -78,6 +80,7 @@ export async function createCouponAction(_state: ActionState, formData: FormData
     maxUses: formData.get('maxUses') || 1,
     note: formData.get('note') ?? '',
     message: formData.get('message') ?? '',
+    course: formData.get('course') || 'rmdm',
   })
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Check the form.' }
   const v = parsed.data
@@ -94,7 +97,7 @@ export async function createCouponAction(_state: ActionState, formData: FormData
   const expiresAt = v.expires ? new Date(`${v.expires}T23:59:59+05:30`) : null
   if (expiresAt && expiresAt.getTime() < Date.now()) return { error: 'The expiry date is in the past.' }
   try {
-    const coupon = await createCoupon({ code: v.code, kind: v.kind, value: v.value, expiresAt, maxUses: v.maxUses, note: v.note.trim() || null, recipients, restricted: !open }, { userId: admin.id })
+    const coupon = await createCoupon({ code: v.code, kind: v.kind, value: v.value, expiresAt, maxUses: v.maxUses, note: v.note.trim() || null, recipients, restricted: !open, course: courseOf(v.course).id }, { userId: admin.id })
     let sent = 0
     if (formData.get('sendNow') === 'on' && recipients.length) {
       const results = await sendCouponEmails(coupon.id, { message: v.message.trim() || null, actor: { userId: admin.id } })

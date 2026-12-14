@@ -165,6 +165,293 @@
         "message": "Preview: we are still testing this site. Full launch soon."
       }
     },
+    "legalTerms": {
+      "label": "Terms and conditions",
+      "group": "Policies",
+      "description": "The /terms page. Each body line is a paragraph; start a line with \"- \" to make a bullet. Change updated (YYYY-MM-DD) when the meaning changes. Have changes checked before publishing: these are the legal terms of the site.",
+      "value": {
+        "title": "Terms and conditions",
+        "summary": "The terms for using tarunspeaks.in and buying a course or service.",
+        "updated": "2026-12-14",
+        "intro": [
+          "tarunspeaks.in is run by Tarun Makhija (TarunSpeaks), 2nd Floor, AIC-NMIMS, Vile Parle West, Mumbai 400056, India (\"TarunSpeaks\", \"we\", \"us\"). By using this website, creating an account or buying a course or service, you agree to these terms and to our Privacy policy and Refund and cancellation policy."
+        ],
+        "sections": [
+          {
+            "heading": "What we offer",
+            "body": [
+              "TarunSpeaks offers corporate training, keynotes, consulting and live online courses. Each course page states its schedule, format, start date, number of seats and price. Those details are part of what you buy."
+            ]
+          },
+          {
+            "heading": "Courses and enrolment",
+            "body": [
+              "- Your seat is confirmed once your payment succeeds. Seats are limited and are given in the order payments are completed.",
+              "- Live courses are taught live online. Where a course page says there are no recordings, sessions are not recorded and are not shared afterwards.",
+              "- Joining links and course materials are for you alone. Please do not share them, or record, copy or redistribute sessions or materials.",
+              "- If we have to change a session date or time, we will tell you by email as early as we can."
+            ]
+          },
+          {
+            "heading": "Prices and payment",
+            "body": [
+              "- Prices are in Indian rupees and are as shown on the course page at the time you pay.",
+              "- Payments on this website are processed by Razorpay. Payments through Topmate are processed on Topmate. We never see or store your full card, UPI or bank details.",
+              "- Topmate may add its own platform fee at its checkout. This website adds none."
+            ]
+          },
+          {
+            "heading": "Discount and scholarship codes",
+            "body": [
+              "- A code works only on the course it was issued for, and only one code can be used per order.",
+              "- A code sent to a named person works only with that person's email address.",
+              "- Codes may have an expiry date or a limited number of uses, have no cash value, and cannot be exchanged or transferred."
+            ]
+          },
+          {
+            "heading": "Cancellations and refunds",
+            "body": [
+              "Cancellations and refunds follow our Refund and cancellation policy."
+            ]
+          },
+          {
+            "heading": "Your account",
+            "body": [
+              "If you create an account, keep your password private and tell us straight away if you think someone else has used it. You are responsible for activity on your account."
+            ]
+          },
+          {
+            "heading": "Behaviour in sessions",
+            "body": [
+              "Please treat other participants and the instructor with respect. We may remove anyone who disrupts a session, harasses others or breaks these terms, without a refund."
+            ]
+          },
+          {
+            "heading": "Content and intellectual property",
+            "body": [
+              "The content of this website and of our courses, including text, videos, slides, templates and frameworks, belongs to TarunSpeaks or its licensors. You may use course materials for your own learning only."
+            ]
+          },
+          {
+            "heading": "Results",
+            "body": [
+              "Our courses and programmes teach skills and methods. What you achieve depends on how you apply them, so we do not promise any particular result, income, job or following."
+            ]
+          },
+          {
+            "heading": "Other websites",
+            "body": [
+              "This website links to other services, such as Topmate, Razorpay, WhatsApp and social networks. Their own terms and privacy policies apply when you use them."
+            ]
+          },
+          {
+            "heading": "Liability",
+            "body": [
+              "To the extent the law allows, our total liability for any claim about a course or service is limited to the amount you paid for it. We are not liable for indirect or consequential loss."
+            ]
+          },
+          {
+            "heading": "Law and disputes",
+            "body": [
+              "These terms are governed by the laws of India. Disputes are subject to the courts at Mumbai, Maharashtra. Please contact us first: most issues can be settled by a conversation."
+            ]
+          },
+          {
+            "heading": "Changes to these terms",
+            "body": [
+              "We may update these terms. The date at the top shows the latest version, and the version in force when you paid applies to that purchase."
+            ]
+          },
+          {
+            "heading": "Contact",
+            "body": [
+              "Tarun Makhija (TarunSpeaks), 2nd Floor, AIC-NMIMS, Vile Parle West, Mumbai 400056, India.",
+              "Email teamtarunspeaks@gmail.com or call +91 97702 23646 (Monday to Friday, 11:00 to 18:00 IST)."
+            ]
+          }
+        ]
+      }
+    },
+    "legalRefund": {
+      "label": "Refund and cancellation policy",
+      "group": "Policies",
+      "description": "The /refund-policy page, linked from every checkout. Each body line is a paragraph; start a line with \"- \" to make a bullet. Change updated (YYYY-MM-DD) when the meaning changes. Have changes checked before publishing: these are the legal terms of the site.",
+      "value": {
+        "title": "Refund and cancellation policy",
+        "summary": "How to cancel a course or service you bought, and how refunds are paid.",
+        "updated": "2026-12-14",
+        "intro": [
+          "This policy explains how you can cancel, or ask for a refund on, a course or service you bought from Tarun Makhija (TarunSpeaks), on tarunspeaks.in or through Tarun Makhija's booking page on Topmate."
+        ],
+        "sections": [
+          {
+            "heading": "Cancellations",
+            "body": [
+              "- A cancellation is considered only if you ask for it within 1 day of placing your order.",
+              "To ask, write to teamtarunspeaks@gmail.com from the email address you used to pay, with your name, the course and the payment or order ID."
+            ]
+          },
+          {
+            "heading": "Refunds",
+            "body": [
+              "- When a refund is approved by TarunSpeaks, it is credited to your original payment method within 14 days.",
+              "- Refunds are made in Indian rupees, to the same card, UPI ID, bank account or wallet you paid with."
+            ]
+          },
+          {
+            "heading": "Discount codes",
+            "body": [
+              "If you paid with a discount or scholarship code, the refund is the amount you actually paid. The code is not refunded as cash."
+            ]
+          },
+          {
+            "heading": "Questions",
+            "body": [
+              "Email teamtarunspeaks@gmail.com or call +91 97702 23646 (Monday to Friday, 11:00 to 18:00 IST)."
+            ]
+          }
+        ]
+      }
+    },
+    "legalPrivacy": {
+      "label": "Privacy policy",
+      "group": "Policies",
+      "description": "The /privacy-policy page. Keep the list of service providers and cookies true to what the site uses. Each body line is a paragraph; start a line with \"- \" to make a bullet. Change updated (YYYY-MM-DD) when the meaning changes. Have changes checked before publishing: these are the legal terms of the site.",
+      "value": {
+        "title": "Privacy policy",
+        "summary": "What personal data this website collects, why, who processes it, and your rights.",
+        "updated": "2026-12-14",
+        "intro": [
+          "This policy explains how Tarun Makhija (TarunSpeaks) (\"TarunSpeaks\", \"we\", \"us\") collects and uses your personal data when you use tarunspeaks.in, send an enquiry, create an account or buy a course. We process personal data under India's Digital Personal Data Protection Act, 2023 and other applicable law.",
+          "You can browse this website without giving us any personal data."
+        ],
+        "sections": [
+          {
+            "heading": "What we collect",
+            "body": [
+              "- Enquiries and consultation requests: your name, work email, organisation, role, phone number, and what you tell us in the form.",
+              "- Course checkout: your name, email, phone number, the course, and any discount code you enter.",
+              "- Accounts: your name, email and password (stored only as a secure hash by our sign-in provider), or your Google name and email if you sign in with Google.",
+              "- Payments: the payment ID, amount and status from Razorpay. We never receive your full card, UPI or bank details."
+            ]
+          },
+          {
+            "heading": "How we use it",
+            "body": [
+              "- To reply to your enquiry or arrange the call you asked for.",
+              "- To enrol you in a course, send joining details and confirm your payment.",
+              "- To check discount codes, prevent fraud, and keep records the law requires, such as tax records.",
+              "- To tell you about courses and offers, only where you have agreed. You can opt out at any time."
+            ]
+          },
+          {
+            "heading": "Who processes it for us",
+            "body": [
+              "We use these service providers to run the website. Each handles your data only to provide its service:",
+              "- Vercel (website hosting) and Supabase (database and sign-in).",
+              "- Razorpay (payments on this website). Topmate runs its own checkout and privacy policy when you book through Topmate.",
+              "- Resend (sending emails), Google (if you choose Google sign-in) and WhatsApp (if you message us there).",
+              "Some of these providers store or process data outside India. We do not sell your personal data."
+            ]
+          },
+          {
+            "heading": "Cookies and storage in your browser",
+            "body": [
+              "- Sign-in cookies, to keep you signed in to your account.",
+              "- A small note in your browser that remembers if you closed the message bar at the top of the page.",
+              "We do not currently use advertising or analytics cookies. If we add them, we will update this policy first."
+            ]
+          },
+          {
+            "heading": "How long we keep it",
+            "body": [
+              "We keep enquiry and course records for as long as we need them to serve you, and payment records for as long as tax and accounting law requires. You can ask us to delete the rest."
+            ]
+          },
+          {
+            "heading": "Your rights",
+            "body": [
+              "You can ask to see the personal data we hold about you, correct or update it, have it erased, or withdraw your consent to marketing. Write to the Grievance Officer below. We reply within the time the law requires.",
+              "We will never ask you for your card PIN, OTP or banking password. If someone claiming to be TarunSpeaks asks for these, do not share them and report it to the police."
+            ]
+          },
+          {
+            "heading": "Security",
+            "body": [
+              "We use reasonable security practices, including encrypted connections (HTTPS) and restricted access to our records. No method of sending data over the internet is completely secure."
+            ]
+          },
+          {
+            "heading": "Changes to this policy",
+            "body": [
+              "We may update this policy. The date at the top shows the latest version. We will tell you about significant changes where the law requires."
+            ]
+          },
+          {
+            "heading": "Grievance Officer",
+            "body": [
+              "Tarun Makhija, Founder, TarunSpeaks",
+              "2nd Floor, AIC-NMIMS, Vile Parle West, Mumbai 400056, India",
+              "Email teamtarunspeaks@gmail.com or call +91 97702 23646 (Monday to Friday, 11:00 to 18:00 IST)."
+            ]
+          }
+        ]
+      }
+    },
+    "legalDelivery": {
+      "label": "Delivery policy",
+      "group": "Policies",
+      "description": "The /delivery-policy page (payment providers ask for one). Each body line is a paragraph; start a line with \"- \" to make a bullet. Change updated (YYYY-MM-DD) when the meaning changes. Have changes checked before publishing: these are the legal terms of the site.",
+      "value": {
+        "title": "Delivery policy",
+        "summary": "How courses and services are delivered. We do not ship physical goods.",
+        "updated": "2026-12-14",
+        "intro": [
+          "TarunSpeaks sells courses and services, not physical goods, so nothing is shipped by courier or post."
+        ],
+        "sections": [
+          {
+            "heading": "Live online courses",
+            "body": [
+              "- Your seat is confirmed on screen as soon as your payment succeeds.",
+              "- The team sends your joining details to the email address you used at checkout before the course starts.",
+              "- Sessions are taught live online, on the dates shown on the course page."
+            ]
+          },
+          {
+            "heading": "Training, keynotes and consulting",
+            "body": [
+              "These are delivered on the dates, at the places and in the format agreed with you in writing before the engagement."
+            ]
+          },
+          {
+            "heading": "Not received your details?",
+            "body": [
+              "Check your spam folder first, then contact us.",
+              "Email teamtarunspeaks@gmail.com or call +91 97702 23646 (Monday to Friday, 11:00 to 18:00 IST)."
+            ]
+          }
+        ]
+      }
+    },
+    "statusBar": {
+      "label": "Status bar (top of every page)",
+      "group": "Site settings",
+      "description": "The thin bar above the navigation for what is happening right now. show turns it on or off. message is the text (keep it short and true); mobileMessage is the shorter line phones show, as a link to linkUrl (about 40 characters). linkLabel and linkUrl add a link (a page like /courses, or a full URL); leave linkLabel empty for none. tone is blue, black or amber. live adds a pulsing green dot. startsAt and endsAt (e.g. 2027-01-11T23:59:00+05:30, or empty) limit when it shows. dismissible lets visitors close it; change key to show a new message to people who closed the old one.",
+      "value": {
+        "show": true,
+        "message": "Three live courses start 11 January 2027. Enrolment is open.",
+        "mobileMessage": "3 courses start 11 Jan. Enrol now",
+        "linkLabel": "See the courses",
+        "linkUrl": "/courses",
+        "tone": "blue",
+        "live": true,
+        "dismissible": true,
+        "startsAt": "",
+        "endsAt": "2027-01-11T23:59:00+05:30",
+        "key": ""
+      }
+    },
     "festiveTheme": {
       "label": "Festive theme",
       "group": "Site settings",
@@ -4440,6 +4727,254 @@
         "scholarshipsLeft": null
       }
     },
+    "pbc": {
+      "label": "Personal Branding & Content Creation 101",
+      "group": "Courses",
+      "description": "The course both Personal Branding pages share: hero line, audience, outcomes, what you will work on, start date (startDate as YYYY-MM-DD, IST), schedule, the week-by-week curriculum, seats and what is included. Shared by both Personal Branding courses; prices are in the Personal Branding courses and prices item. Match the live Topmate listing.",
+      "value": {
+        "slug": "personal-branding",
+        "name": "Personal Branding & Content Creation 101",
+        "hero": "Become the name people think of when opportunity knocks.",
+        "opening": "Stop posting into the void. Build a brand that gives asymmetrical returns.",
+        "audienceLine": "Students, young professionals, aspiring creators, freelancers and entrepreneurs who want to build visibility, establish credibility and create better opportunities through their personal brand.",
+        "audiences": [
+          "Students",
+          "Young professionals",
+          "Aspiring creators",
+          "Freelancers",
+          "Entrepreneurs"
+        ],
+        "workOn": [
+          {
+            "title": "Personal brand positioning",
+            "body": "Discover what you want to be known for and who you want to reach."
+          },
+          {
+            "title": "Profile building",
+            "body": "Create an online presence that communicates your value in 10 seconds."
+          },
+          {
+            "title": "Content strategy",
+            "body": "Find your content pillars, develop your voice and never run out of ideas."
+          },
+          {
+            "title": "Content creation",
+            "body": "Learn storytelling, writing, content formats and how to use AI effectively."
+          },
+          {
+            "title": "Growth and visibility",
+            "body": "Understand what resonates with your audience and build a consistent content practice."
+          }
+        ],
+        "outcomes": [
+          "A clearly defined personal brand and positioning",
+          "An optimised online profile",
+          "10 to 15 published posts in your own voice",
+          "A repeatable content creation approach",
+          "A 90-day personal branding action plan"
+        ],
+        "startDate": "2027-01-11",
+        "introSession": "Monday 11 January 2027",
+        "liveSessions": 12,
+        "sessionMinutes": 90,
+        "liveHours": 18,
+        "weeks": 6,
+        "schedule": "Tuesdays and Thursdays, 12 January to 18 February 2027",
+        "delivery": "100% live and instructor led, no recordings",
+        "curriculum": [
+          {
+            "week": 1,
+            "dates": "12 and 14 Jan",
+            "module": "Positioning and AI-ready foundations",
+            "sessions": [
+              "Positioning studio",
+              "Prompt and fact-check lab"
+            ]
+          },
+          {
+            "week": 2,
+            "dates": "19 and 21 Jan",
+            "module": "Profiles and your content system",
+            "sessions": [
+              "Profile makeover clinic",
+              "Content system workshop"
+            ]
+          },
+          {
+            "week": 3,
+            "dates": "26 and 28 Jan",
+            "module": "Writing and storytelling with AI",
+            "sessions": [
+              "Copy and storytelling workshop",
+              "AI writing and editing lab"
+            ]
+          },
+          {
+            "week": 4,
+            "dates": "2 and 4 Feb",
+            "module": "Visuals, video and repurposing",
+            "sessions": [
+              "Design studio",
+              "Hook lab"
+            ]
+          },
+          {
+            "week": 5,
+            "dates": "9 and 11 Feb",
+            "module": "Reach, community and numbers",
+            "sessions": [
+              "Reach clinic",
+              "Numbers review"
+            ]
+          },
+          {
+            "week": 6,
+            "dates": "16 and 18 Feb",
+            "module": "Results, portfolio and capstone",
+            "sessions": [
+              "Results workshop",
+              "Demo day with the case study and 90-day plan"
+            ]
+          }
+        ],
+        "seats": 30,
+        "includes": [
+          "Introductory session plus 12 live sessions",
+          "18 live hours with Tarun",
+          "10 to 15 published posts by the end",
+          "A 90-day personal branding action plan",
+          "Lifetime access"
+        ]
+      }
+    },
+    "pbcPage": {
+      "label": "Personal Branding page copy (fit, FAQ, reviews)",
+      "group": "Courses",
+      "description": "Extra copy on both Personal Branding pages: who it is and is not for, questions and answers, and quotes. Only lines from the Topmate listings, Tarun, or the course facts; no guarantees, bonuses or refund terms beyond the published policy.",
+      "value": {
+        "fitFor": [
+          "You are a student, young professional, aspiring creator, freelancer or entrepreneur",
+          "Your work is good, but the right people do not know about it yet",
+          "You want to build your brand from the ground up, with a plan you can keep up after the course",
+          "You can join live on Tuesdays and Thursdays for six weeks"
+        ],
+        "notFor": [
+          "You want recorded lessons to watch whenever you like. Every session is live and none are recorded.",
+          "You want someone to write your posts for you. You publish 10 to 15 posts in your own voice.",
+          "You cannot make the live sessions on Tuesdays and Thursdays from 12 January to 18 February 2027."
+        ],
+        "reviews": [
+          {
+            "quote": "The best way to start your year! No words to say how much this has helped me. Thankx a ton for the insights and ideas you have given . Very grateful and happy to have attended this session.",
+            "name": "Sneha S",
+            "date": "Jan 2025",
+            "about": "Session with Tarun"
+          },
+          {
+            "quote": "Tarun is knowledgeable, enthusiastic and kept us engaged all through out a 2 -hour session on Marketing trends. What I liked the most were his ideas on Content ROI, latest trends on Social media and practical advice on Life in general. Great energy and a world of knowledge and know how to harness!",
+            "name": "Chrisanne Chandy",
+            "date": "Mar 2025",
+            "about": "Marketing trends session"
+          },
+          {
+            "quote": "…Your patience in answering all my business-related questions and sharing your insights about my future truly meant a lot to me. Your words were not just helpful but also deeply inspiring. They’ve given me a clearer vision and the confidence to move forward with my goals.…",
+            "name": "Vaibhav Chaudhary",
+            "date": "Jan 2025",
+            "about": "1:1 session with Tarun"
+          },
+          {
+            "quote": "The session was a great interaction of knowledge of experience of lesson of innovation of pushing beyond the limit the way he takes the point out is absolutely fantastic love the energy the efforts the concepts and the examples as crystal clear to understand.",
+            "name": "Sidil kc",
+            "date": "Dec 2025",
+            "about": "Session with Tarun"
+          }
+        ],
+        "topmate": {
+          "ratings": 76,
+          "bookings": "1.1k",
+          "note": "across all of Tarun’s services on Topmate"
+        },
+        "faq": [
+          {
+            "question": "Are the sessions recorded?",
+            "answer": "No. The course is 100% live and instructor-led, with no recordings, so plan to attend each session live."
+          },
+          {
+            "question": "When are the sessions?",
+            "answer": "An introductory session on Monday 11 January 2027, then 12 live sessions on Tuesdays and Thursdays from 12 January to 18 February 2027. Each session is 90 minutes, 18 live hours in all."
+          },
+          {
+            "question": "Do I need an existing audience?",
+            "answer": "No. The course builds your personal brand from the ground up: positioning first, then your profile, your content system and your first 10 to 15 posts."
+          },
+          {
+            "question": "What will I have at the end?",
+            "answer": "A clearly defined personal brand and positioning, an optimised online profile, 10 to 15 published posts in your own voice, a repeatable content creation approach and a 90-day personal branding action plan."
+          },
+          {
+            "question": "How big is the cohort?",
+            "answer": "Each cohort is limited to 30 participants."
+          },
+          {
+            "question": "What is the difference between the two Personal Branding courses?",
+            "answer": "The curriculum, dates and live sessions are the same. Live Cohort + Mentorship adds two private 30-minute 1:1 calls with Tarun, for personal feedback on your positioning, your online presence and your content."
+          },
+          {
+            "question": "I have a discount code. Where do I use it?",
+            "answer": "Enter it in the discount code box at checkout on this page. The total updates before you pay."
+          }
+        ]
+      }
+    },
+    "pbcPlans": {
+      "label": "Personal Branding courses and prices",
+      "group": "Courses",
+      "description": "The two Personal Branding courses: the live cohort (/courses/personal-branding) and live cohort + mentorship (/courses/personal-branding-mentorship). price and was (the struck-through price) as shown, e.g. \"₹14,999\"; was must be a real earlier or list price, or empty. checkoutUrl is the Topmate page used until online payment is switched on. Keep id and slug unchanged.",
+      "value": [
+        {
+          "id": "standard",
+          "slug": "personal-branding",
+          "title": "Personal Branding & Content Creation 101",
+          "name": "Live cohort",
+          "price": "₹14,999",
+          "was": "₹24,999",
+          "badge": "",
+          "summary": "6 weeks, 12 live sessions, lifetime access.",
+          "extras": [],
+          "checkoutUrl": "https://topmate.io/tarunmakhija/2455410"
+        },
+        {
+          "id": "premium",
+          "slug": "personal-branding-mentorship",
+          "title": "Personal Branding & Content Creation 101: Live Cohort + Mentorship",
+          "name": "Live cohort + 1:1 mentorship",
+          "price": "₹24,999",
+          "was": "₹30,799",
+          "badge": "Best deal",
+          "summary": "Everything in the live cohort, plus two private 30-minute calls with Tarun.",
+          "extras": [
+            "Two private 30-minute 1:1 calls with Tarun",
+            "Personal feedback on your positioning and online presence",
+            "Guidance on your content strategy, ideas and challenges"
+          ],
+          "checkoutUrl": "https://topmate.io/tarunmakhija/2455488"
+        }
+      ]
+    },
+    "pbcCoupons": {
+      "label": "Personal Branding coupon codes",
+      "group": "Courses",
+      "description": "Public codes, one row each (e.g. for a masterclass audience). code is what buyers type (any case works); price is what they pay with it (e.g. \"₹12,000\"); label describes the discount (e.g. \"20% off\"); plan is \"standard\" (Personal Branding) or \"premium\" (with mentorship); set active to false to switch a code off. Codes are checked on the server and never shown on the site. Personal one-person codes live under Coupons in the sidebar.",
+      "value": [
+        {
+          "code": "WEBINAR20",
+          "price": "₹12,000",
+          "label": "20% off",
+          "plan": "standard",
+          "active": true
+        }
+      ]
+    },
     "sectors": {
       "label": "Client sectors",
       "group": "Clients",
@@ -5725,7 +6260,7 @@
     "layout.course": {
       "label": "Sections: course page",
       "group": "Page layout",
-      "description": "Order and visibility of the page sections. Sections: hero: Hero with batch status; proof: Proof figures and awards; audiences: Who it is for; mentors: Mentor wall; journey: The 90-day journey; format: Format and what you get; tools: Tools covered; alumni: Alumni voices and where they work; instructor: Meet Tarun; pricing: Investment, seats and scholarships; faq: Questions; enquiry: Closing enquiry.",
+      "description": "Order and visibility of the page sections. Sections: hero: Hero with batch status; proof: Proof figures and awards; audiences: Who it is for; mentors: Mentor wall; journey: The 90-day journey; format: Format and what you get; tools: Tools covered; alumni: Alumni voices and where they work; instructor: Meet Tarun; countdown: Countdown and seats band; pricing: Investment, seats and scholarships; faq: Questions; enquiry: Closing enquiry.",
       "value": [
         {
           "id": "hero",
@@ -5761,6 +6296,10 @@
         },
         {
           "id": "instructor",
+          "visible": true
+        },
+        {
+          "id": "countdown",
           "visible": true
         },
         {

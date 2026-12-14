@@ -37,10 +37,12 @@ const couponReasons: Record<string, string> = {
   used_up: 'That code has already been used.',
   not_for_you: 'That code was issued to a different email address. Use the email the code was sent to.',
   disabled: 'That code is no longer active. Ask the team for help.',
+  wrong_course: 'That code is for a different course. Check the course page the email linked to.',
 }
 export const couponMessage = (reason: string) => couponReasons[reason] ?? 'We could not check that code right now. Try again in a minute, or leave it empty.'
 
-export async function checkCoupon(code: string, email: string): Promise<CouponCheck> {
+// course: 'rmdm' | 'pbc' | 'pbc-mentorship'; fee: that course's price in rupees (a percent code is worked out from it).
+export async function checkCoupon(code: string, email: string, course = 'rmdm', fee?: number): Promise<CouponCheck> {
   const wanted = code.trim().toUpperCase()
   if (!wanted) return { ok: true, code: '', off: 0, label: '' }
   const intake = process.env.CONTACT_WEBHOOK_URL
@@ -51,7 +53,7 @@ export async function checkCoupon(code: string, email: string): Promise<CouponCh
       const res = await fetch(`${url.origin}/api/public/coupons/validate?key=${encodeURIComponent(key)}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ code: wanted, email }),
+        body: JSON.stringify({ code: wanted, email, course, ...(fee ? { fee } : {}) }),
         signal: AbortSignal.timeout(8_000),
         cache: 'no-store',
       })

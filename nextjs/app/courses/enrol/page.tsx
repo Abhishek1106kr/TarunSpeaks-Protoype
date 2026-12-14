@@ -26,7 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     <section aria-labelledby="enrol-title" className="pt-[4.5rem]">
       <div className="container-x grid gap-12 py-12 lg:grid-cols-12 lg:py-16">
         <div className="lg:col-span-5">
-          <nav aria-label="Breadcrumb" className="t-meta mb-6"><ol className="flex flex-wrap items-center gap-2"><li><Link href="/courses" className="inline-flex min-h-11 items-center hover:text-fg">Courses</Link></li><li aria-hidden="true">/</li><li aria-current="page" className="text-fg-2">Confirm your seat</li></ol></nav>
+          <nav aria-label="Breadcrumb" className="t-meta mb-6"><ol className="flex flex-wrap items-center gap-2"><li><Link href="/courses/digital-marketing" className="inline-flex min-h-11 items-center hover:text-fg">Digital marketing course</Link></li><li aria-hidden="true">/</li><li aria-current="page" className="text-fg-2">Confirm your seat</li></ol></nav>
           <Eyebrow>{rmdm.name}</Eyebrow>
           <h1 id="enrol-title" className="t-h1 mt-4 max-w-[14ch]">Confirm your seat.</h1>
           <p className="t-lead mt-5">For applicants the team has accepted after the call. Not applied yet? <Link href="/contact?interest=career&course=rmdm&request=enquiry" className="underline decoration-brand-bright underline-offset-4">Start here</Link>.</p>

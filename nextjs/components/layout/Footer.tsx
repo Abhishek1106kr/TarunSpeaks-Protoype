@@ -116,8 +116,10 @@ export function Footer() {
           <p>© {new Date().getFullYear()} TarunSpeaks · Tarun Makhija. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-0">
             <li><FooterAnchor link={{ label: 'Sitemap', href: '/sitemap.xml' }} /></li>
-            <li><FooterAnchor link={{ label: 'Privacy Policy', href: 'https://tarunmakhija.in/privacy-policy/' }} /></li>
-            <li><FooterAnchor link={{ label: 'Refund Policy', href: 'https://tarunmakhija.in/refund_policy/' }} /></li>
+            <li><FooterAnchor link={{ label: 'Terms', to: '/terms' }} /></li>
+            <li><FooterAnchor link={{ label: 'Privacy Policy', to: '/privacy-policy' }} /></li>
+            <li><FooterAnchor link={{ label: 'Refund Policy', to: '/refund-policy' }} /></li>
+            <li><FooterAnchor link={{ label: 'Delivery Policy', to: '/delivery-policy' }} /></li>
           </ul>
         </div>
       </div>

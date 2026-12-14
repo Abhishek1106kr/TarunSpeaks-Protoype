@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Building2, Mail, Mic, PenLine, type LucideIcon, IndianRupee } from 'lucide-react'
+import { Building2, Mail, Mic, PenLine, type LucideIcon, IndianRupee, Phone } from 'lucide-react'
 import { Avatar, Flag, type FlagTone } from '@/components/ui'
 import { formatDateTime, timeAgo } from '@/lib/format'
 import { stageLabel } from '@/lib/labels'
@@ -45,6 +45,7 @@ const sourceMeta: Record<string, { label: string; Icon: LucideIcon }> = {
   'lead-email': { label: 'Email capture', Icon: Mail },
   manual: { label: 'Added by hand', Icon: PenLine },
   'course-payment': { label: 'Course payment', Icon: IndianRupee },
+  'callback-request': { label: 'Call-back request', Icon: Phone },
 }
 
 export function SourceLabel({ source }: { source: string }) {

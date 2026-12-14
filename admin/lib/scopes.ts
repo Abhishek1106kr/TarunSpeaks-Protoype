@@ -22,6 +22,9 @@ export const toolScopes = {
   list_site_documents: 'site:read',
   get_site_document: 'site:read',
   propose_site_change: 'site:propose',
+  list_courses: 'site:read',
+  get_course: 'site:read',
+  propose_course_change: 'site:propose',
 } as const satisfies Record<string, Scope>
 
 export type ToolName = keyof typeof toolScopes

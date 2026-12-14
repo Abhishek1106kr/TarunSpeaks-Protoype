@@ -69,7 +69,7 @@
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: calc(5.5rem + var(--status-h));
   }
 
   body {
@@ -332,3 +332,23 @@ html[data-festive="diwali"] body {
 /* Lift the floating contact buttons above a bottom enrol bar while it is showing. */
 [aria-label="Contact options"] { transition: bottom 0.45s var(--ease-editorial); }
 body:has(.course-sticky[data-shown]) [aria-label="Contact options"] { bottom: 5.75rem; }
+
+/* Status bar above the navigation (components/layout/StatusBar.tsx). Hidden until the head script sets data-status. */
+:root { --status-h: 0px; --status-bar-h: 2.25rem; }
+html[data-status] { --status-h: var(--status-bar-h); }
+.status-bar { display: none; }
+html[data-status] .status-bar { display: block; }
+html[data-status] body { padding-top: var(--status-h); }
+.status-dot { box-shadow: 0 0 0 0 rgb(61 220 132 / 0.6); animation: status-pulse 2s ease-out infinite; }
+@keyframes status-pulse { 0% { box-shadow: 0 0 0 0 rgb(61 220 132 / 0.55); } 70%, 100% { box-shadow: 0 0 0 0.45rem rgb(61 220 132 / 0); } }
+@media (prefers-reduced-motion: reduce) { .status-dot { animation: none; } }
+
+/* Policy documents (components/blocks/LegalPage.tsx): print only the white document. */
+@page { margin: 16mm 14mm; }
+@media print {
+  body > :not(main), .legal-intro, .legal-other, .legal-print, #status-bar { display: none !important; }
+  html[data-status] body { padding-top: 0 !important; }
+  .legal-wrap { background: #fff !important; padding: 0 !important; }
+  .legal-doc { box-shadow: none !important; max-width: none !important; padding: 0 !important; }
+  .legal-doc section, .legal-doc li { break-inside: avoid; }
+}

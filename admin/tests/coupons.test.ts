@@ -105,6 +105,15 @@ describe.skipIf(!dbUp)('coupons in the database', () => {
     expect(await validateCoupon(code('off'), mail('asha'))).toEqual({ ok: false, reason: 'disabled' })
     expect(await validateCoupon(code('full'), mail('asha'))).toEqual({ ok: false, reason: 'used_up' })
     expect(await validateCoupon(code('uniq'), 'anyone@example.test')).toMatchObject({ ok: true, offRupees: 5000 })
+    // Codes are tied to one course. A site that sends no course is the digital marketing checkout.
+    await mk('pb', { course: 'pbc', kind: 'percent', value: 20 })
+    expect(await validateCoupon(code('pb'), mail('asha'))).toEqual({ ok: false, reason: 'wrong_course' })
+    expect(await validateCoupon(code('pb'), mail('asha'), new Date(), { course: 'pbc-mentorship' })).toEqual({ ok: false, reason: 'wrong_course' })
+    expect(await validateCoupon(code('pb'), mail('asha'), new Date(), { course: 'pbc' })).toEqual({ ok: true, code: code('PB'), offRupees: 2999, label: '₹2,999 off' })
+    // The site's current fee wins, so a percent code follows a price change made in the Website editor.
+    expect(await validateCoupon(code('pb'), mail('asha'), new Date(), { course: 'pbc', fee: 20_000 })).toMatchObject({ ok: true, offRupees: 4000 })
+    expect(await validateCoupon(code('ok'), mail('asha'), new Date(), { course: 'pbc' })).toEqual({ ok: false, reason: 'wrong_course' })
+    await expect(mk('pbbig', { course: 'pbc', value: 20_000 })).rejects.toThrow(/between ₹1 and ₹14,999/)
   })
 
   it('answers the public endpoint, refusing a bad key', async () => {
@@ -133,7 +142,7 @@ describe.skipIf(!dbUp)('coupons in the database', () => {
     const recips = await db.select().from(schema.couponRecipients).where(eq(schema.couponRecipients.couponId, c.id))
     expect(recips.every((r) => r.sentAt && r.sendCount === 1)).toBe(true)
     const notes = await db.select({ body: schema.activities.body, leadId: schema.activities.leadId }).from(schema.activities).where(eq(schema.activities.contactId, person.contactId))
-    expect(notes.find((n) => n.body.includes(`Scholarship code ${code('SEND')}`))?.leadId).toBe(person.leadId)
+    expect(notes.find((n) => n.body.includes(`Code ${code('SEND')} for Roadmap to Digital Marketing 2.0`))?.leadId).toBe(person.leadId)
   })
 
   it('counts a coupon once per verified payment, however often the payment is delivered', async () => {

@@ -897,3 +897,31 @@ a.sec-more:hover { color: var(--text); }
 @media (max-width: 960px) { .login-card { padding: 28px 20px; } }
 @media (max-width: 420px) { .login-card { padding: 0; border: 0; box-shadow: none; background: transparent; } }
 @media (prefers-reduced-motion: reduce) { .login-card { animation: none; } .login-progress span::after { animation: none; } .login-arrow { transition: none; } }
+
+/* ===== Courses (app/(app)/courses) ===== */
+.crs-page { display: grid; gap: var(--space-lg); }
+.crs-grid { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.crs-card { display: grid; gap: var(--space-sm); align-content: start; }
+.crs-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
+.crs-card h2 { font-size: 1.05rem; line-height: 1.3; }
+.crs-card h2 a { color: inherit; text-decoration: none; }
+.crs-card h2 a:hover { text-decoration: underline; }
+.crs-badge { background: #ffb020; color: #080b10; }
+.crs-price { display: flex; align-items: baseline; gap: 0.6rem; }
+.crs-price strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.crs-price s { color: var(--color-muted); text-decoration-color: #ff5a5a; }
+.crs-facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs) var(--space-md); margin: 0; }
+.crs-facts dt { color: var(--color-muted); font-size: var(--text-meta); }
+.crs-facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.crs-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+.crs-section { display: grid; gap: var(--space-sm); }
+.crs-section h2 { font-size: 1.1rem; }
+.crs-form { display: grid; gap: var(--space-md); }
+.crs-fields { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.crs-fields .field.wide, .crs-form > .field.wide { grid-column: 1 / -1; }
+.crs-shared { margin-left: 0.4rem; font-style: normal; font-size: 11px; font-weight: 600; color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.04em; }
+.crs-docs, .crs-codes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+.crs-docs li { display: grid; gap: 2px; padding-top: var(--space-sm); border-top: 1px solid var(--color-rule-soft); }
+.crs-docs li:first-child { border-top: 0; padding-top: 0; }
+.crs-docs a { font-weight: 600; }
+.crs-foot { margin-top: calc(var(--space-sm) * -1); }

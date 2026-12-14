@@ -74,6 +74,24 @@ export const coursePaymentSchema = z.object({
   couponCode: str(64),
 })
 
+// "Questions before you pay?" on the course pages: a phone number only, with the course as context.
+export const callbackRequestSchema = z.object({
+  source: z.literal('Callback request'),
+  phone: z.string().trim().min(8).max(20).regex(/^\+?[0-9 ()-]{8,20}$/, 'Enter a valid phone number'),
+  name: str(150),
+  course: str(200),
+  price: str(40),
+  couponCode: str(64),
+  page: str(300),
+  question: str(1000),
+  submittedAt: z.string().trim().max(60).optional(),
+})
+
+// Contacts are keyed by email. Someone who leaves only a number gets a stand-in address on the reserved
+// .invalid domain (RFC 2606): it can never receive mail, and the same number always maps to the same contact.
+export const phoneStandInEmail = (phone: string) => `phone-${phone.replace(/[^0-9]/g, '')}@callback.invalid`
+export const isPhoneStandIn = (email: string) => email.endsWith('@callback.invalid')
+
 // ₹4,999 or ₹4,999.50, Indian digit grouping.
 export const formatRupees = (amount: number) => `₹${amount.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`
 
@@ -131,6 +149,41 @@ export function mapIntake(payload: unknown): IntakeResult {
         },
         note: v.text || v.message,
         attachToOpenLead: false,
+      },
+    }
+  }
+
+  if (body.source === 'Callback request') {
+    const parsed = callbackRequestSchema.safeParse(body)
+    if (!parsed.success) return { ok: false, error: firstIssue(parsed.error) }
+    const v = parsed.data
+    const what = v.course || 'a course'
+    return {
+      ok: true,
+      value: {
+        source: 'callback-request',
+        contact: { email: phoneStandInEmail(v.phone), name: v.name, phone: v.phone, jobTitle: null },
+        organisation: null,
+        lead: {
+          title: `Call back about ${what}`,
+          interest: orNull(v.course),
+          details: {
+            ...(v.course ? { course: v.course } : {}),
+            ...(v.price ? { priceShown: v.price } : {}),
+            ...(v.couponCode ? { couponCode: v.couponCode.toUpperCase() } : {}),
+            ...(v.page ? { page: v.page } : {}),
+            sourceLabel: 'Course page: Questions before you pay?',
+            submittedAt: v.submittedAt ?? null,
+          },
+        },
+        note: [
+          `Asked for a call back about ${what} before paying.`,
+          `Phone: ${v.phone}`,
+          v.price ? `Price shown: ${v.price}${v.couponCode ? ` (code ${v.couponCode.toUpperCase()} applied)` : ''}` : '',
+          v.question ? `Question: ${v.question}` : '',
+          v.page ? `Page: ${v.page}` : '',
+        ].filter(Boolean).join('\n'),
+        attachToOpenLead: true,
       },
     }
   }

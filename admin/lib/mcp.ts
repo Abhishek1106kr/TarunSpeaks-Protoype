@@ -25,7 +25,7 @@ export function buildMcpServer(agent: AuthedAgent) {
         title: tool.title,
         description: `${tool.description} Needs scope ${tool.scope}${allowed ? '.' : ', which this token does not have.'}${approval}`,
         inputSchema: tool.input,
-        annotations: { readOnlyHint: !isWriteTool(name) && name !== 'propose_site_change', destructiveHint: false, openWorldHint: false },
+        annotations: { readOnlyHint: !isWriteTool(name) && name !== 'propose_site_change' && name !== 'propose_course_change', destructiveHint: false, openWorldHint: false },
       },
       async (args: unknown): Promise<ToolResult> => {
         const outcome = await executeTool(actor, name, args)

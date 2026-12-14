@@ -60,7 +60,7 @@ export async function POST(request: Request) {
     onEnquiryReceived(
       payment
         ? { inboxItemId: result.inboxItemId, title: 'New course payment', subject: [`${String(mapped.value.lead.details.amount)} from ${contact.name || contact.email}`, mapped.value.lead.interest].filter(Boolean).join(', '), from: '' }
-        : { inboxItemId: result.inboxItemId, subject: mapped.value.lead.title, from: [contact.name, mapped.value.organisation].filter(Boolean).join(', ') || contact.email },
+        : { inboxItemId: result.inboxItemId, subject: mapped.value.lead.title, from: [contact.name, mapped.value.organisation].filter(Boolean).join(', ') || (mapped.value.source === 'callback-request' ? (contact.phone ?? '') : contact.email) },
     )
     return Response.json({ ok: true, source: mapped.value.source, ...result }, { status: result.leadCreated ? 201 : 200 })
   } catch (error) {

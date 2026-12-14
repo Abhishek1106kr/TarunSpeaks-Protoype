@@ -6,7 +6,7 @@ import { EmptyState, Flag } from '@/components/ui'
 import { createCouponAction } from '@/lib/actions/coupons'
 import { requireUser } from '@/lib/auth'
 import { getContact } from '@/lib/crm'
-import { COURSE_NAME, describeDiscount, listCoupons } from '@/lib/coupons'
+import { courseOf, describeDiscount, listCoupons } from '@/lib/coupons'
 import { formatDate } from '@/lib/format'
 import { mailMode } from '@/lib/enquiry-email'
 import { CouponFields } from './CouponFields'
@@ -29,7 +29,7 @@ export default async function CouponsPage({ searchParams }: PageProps<'/coupons'
       <div className="page-head">
         <div>
           <h1>Coupons</h1>
-          <p>Scholarship codes for {COURSE_NAME}. Give a code to chosen people, email it to them, and see when they enrol with it. The website checks every code here before checkout.</p>
+          <p>Discount and scholarship codes for the courses. Give a code to chosen people, email it to them, and see when they enrol with it. The website checks every code here before checkout.</p>
         </div>
       </div>
       {sp.deleted ? (
@@ -77,7 +77,7 @@ export default async function CouponsPage({ searchParams }: PageProps<'/coupons'
                       </Link>
                       {c.note ? <span className="cp-sub">{c.note}</span> : null}
                     </td>
-                    <td>{describeDiscount(c.kind, c.value)}</td>
+                    <td>{describeDiscount(c.kind, c.value, courseOf(c.course).fee)}<br /><span className="small muted">{courseOf(c.course).name}</span></td>
                     <td>
                       {c.restricted ? (names.length > 2 ? `${names.slice(0, 2).join(', ')} and ${names.length - 2} more` : names.join(', ')) : 'Anyone with the code'}
                       {c.recipients.length ? <span className="cp-sub">{sent ? `Emailed ${sent} of ${c.recipients.length}` : 'Not emailed'}</span> : null}

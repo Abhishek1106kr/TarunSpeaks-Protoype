@@ -84,7 +84,7 @@ describe.skipIf(!up)(`end to end against ${BASE}`, () => {
 
     const client = await connect(full.token)
     const { tools } = await client.listTools()
-    expect(tools.map((t) => t.name).sort()).toEqual(['add_note', 'create_task', 'get_lead', 'get_site_document', 'list_leads', 'list_site_documents', 'list_tasks', 'propose_site_change', 'search_knowledge', 'update_lead_stage'])
+    expect(tools.map((t) => t.name).sort()).toEqual(['add_note', 'create_task', 'get_course', 'get_lead', 'get_site_document', 'list_courses', 'list_leads', 'list_site_documents', 'list_tasks', 'propose_course_change', 'propose_site_change', 'search_knowledge', 'update_lead_stage'])
 
     const search = await client.callTool({ name: 'search_knowledge', arguments: { query: 'AI training for sales teams', limit: 3 } })
     expect(search.isError).toBeFalsy()

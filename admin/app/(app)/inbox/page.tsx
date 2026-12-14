@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Building2, ExternalLink, IndianRupee, Inbox as InboxIcon, Mail, Mic, PenLine, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, Building2, ExternalLink, IndianRupee, Inbox as InboxIcon, Mail, Mic, PenLine, Phone, type LucideIcon } from 'lucide-react'
 import { Avatar, EmptyState, Flag } from '@/components/ui'
 import { RunNowForm } from '@/components/BuiltinControls'
 import { markAllReadAction } from '@/lib/actions/inbox'
@@ -23,6 +23,7 @@ const sourceMeta: Record<Source, { icon: LucideIcon; tag: string; label: string 
   'lead-email': { icon: Mail, tag: 'Sign-up', label: 'Email sign-up' },
   manual: { icon: PenLine, tag: 'Manual', label: 'Added by hand' },
   'course-payment': { icon: IndianRupee, tag: 'Payment', label: 'Course payment (Razorpay)' },
+  'callback-request': { icon: Phone, tag: 'Call back', label: 'Course page: call-back request' },
 }
 
 // The company site sends option values for these; show them as words.
@@ -185,7 +186,7 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
               </div>
 
               <dl className="ix-contact">
-                {item.contact?.email ? (
+                {item.contact?.email && !item.contact.email.endsWith("@callback.invalid") ? (
                   <div>
                     <dt>Email</dt>
                     <dd>

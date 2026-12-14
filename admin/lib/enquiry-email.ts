@@ -73,6 +73,16 @@ export function enquiryFields(mapped: MappedIntake, payload: Record<string, unkn
       ['Order ID', str(details.orderId)],
       ['Confirmed by', p('via') === 'webhook' ? 'Razorpay webhook' : p('via') === 'checkout' ? 'Checkout confirmation' : p('via')],
     )
+  } else if (mapped.source === 'callback-request') {
+    rows.push(
+      ['Phone', mapped.contact.phone ?? ''],
+      ['Name', mapped.contact.name],
+      ['Course', str(details.course)],
+      ['Price shown', str(details.priceShown)],
+      ['Code applied', str(details.couponCode)],
+      ['Question', p('question')],
+      ['Page', str(details.page)],
+    )
   } else {
     rows.push(['Captured from', str(details.sourceLabel)])
   }
@@ -85,6 +95,7 @@ export function enquirySubject(mapped: MappedIntake, payload: Record<string, unk
   let subject: string
   if (mapped.source === 'portfolio-invite') subject = `New speaking invitation: ${join(str(payload.format) || 'format not given', org)}`
   else if (mapped.source === 'lead-email') subject = `New email lead: ${mapped.contact.email}`
+  else if (mapped.source === 'callback-request') subject = `Call back ${mapped.contact.phone ?? ''} about ${mapped.lead.interest || 'a course'}`
   else if (mapped.source === 'course-payment') subject = `New course payment: ${str(mapped.lead.details.amount)} from ${mapped.contact.name || mapped.contact.email}`
   else subject = `${str(payload.request) === 'consultation' ? 'New consultation request' : 'New enquiry'}: ${join(mapped.lead.interest || 'general', org)}`
   return subject.replace(/[\r\n]+/g, ' ').slice(0, 180)

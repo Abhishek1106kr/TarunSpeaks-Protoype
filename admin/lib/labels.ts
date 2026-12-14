@@ -14,6 +14,7 @@ export const sources: { value: Source; label: string }[] = [
   { value: 'lead-email', label: 'Email capture' },
   { value: 'manual', label: 'Added by hand' },
   { value: 'course-payment', label: 'Course payment' },
+  { value: 'callback-request', label: 'Call-back request' },
 ]
 
 export const stageValues = stages.map((stage) => stage.value) as [Stage, ...Stage[]]

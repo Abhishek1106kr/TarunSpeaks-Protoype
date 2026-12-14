@@ -9,6 +9,7 @@ import { navLinks } from '../../data/company'
 import { Button } from '../ui/Button'
 import { Logo } from './Logo'
 import { MobileMenu } from './MobileMenu'
+import { AccountLink } from '../auth/AccountLink'
 
 const isActive = (pathname: string, to: string) => pathname === to || pathname.startsWith(`${to}/`)
 
@@ -82,7 +83,7 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[border-color] duration-300 ${scrolled || open ? 'border-line-soft' : 'border-transparent'}`}
+      className={`fixed inset-x-0 top-[var(--status-h)] z-50 border-b transition-[border-color] duration-300 ${scrolled || open ? 'border-line-soft' : 'border-transparent'}`}
     >
       <div aria-hidden="true" className={`absolute inset-0 -z-10 transition-[background-color,backdrop-filter] duration-300 ${scrolled || open ? 'bg-canvas/90 backdrop-blur-md' : ''}`} />
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-6">
@@ -151,6 +152,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           {/* Visibility lives on a wrapper: `hidden` on the Button itself loses to its own `inline-flex`. */}
+          <AccountLink className="hidden px-2 text-[0.95rem] nav:inline-flex" />
           <div className="hidden sm:block"><Button to="/contact" track="header">Enquire Now</Button></div>
           <button
             ref={toggleRef}
