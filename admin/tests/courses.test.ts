@@ -1,4 +1,5 @@
 import 'dotenv/config'
+import { and, eq, inArray } from 'drizzle-orm'
 import { afterAll, describe, expect, it } from 'vitest'
 import { closeDb, getDb, schema } from '@/db'
 import { formatPrice, getCourse, listCourses, proposeCourseEdit } from '@/lib/courses'
@@ -10,6 +11,15 @@ const dbUp = await getDb()
   .limit(1)
   .then(() => true, () => false)
 
+// CI starts from an empty database: the checks that compare against real course content need it seeded.
+const seeded = dbUp
+  ? await getDb()
+      .select({ key: schema.siteDocuments.key })
+      .from(schema.siteDocuments)
+      .where(and(eq(schema.siteDocuments.site, 'brand'), inArray(schema.siteDocuments.key, ['pbc', 'pbcPlans', 'rmdm', 'rmdmCohort'])))
+      .then((rows) => rows.length === 4, () => false)
+  : false
+
 describe('course price formatting', () => {
   it('normalises rupee amounts', () => {
     expect(formatPrice('14999')).toBe('₹14,999')
@@ -18,7 +28,7 @@ describe('course price formatting', () => {
   })
 })
 
-describe.skipIf(!dbUp)('course edits are validated before a change is proposed', () => {
+describe.skipIf(!seeded)('course edits are validated before a change is proposed', () => {
   const author = { agent: 'course-test' }
   afterAll(() => closeDb())
 
