@@ -9,9 +9,19 @@ import { escapeHtml, sendMail } from './mail'
 // Scholarship and discount codes for the course. The brand site checks a code through
 // /api/public/coupons/validate before checkout; a verified payment that used one is counted here once.
 
-export const COURSE_NAME = 'Roadmap to Digital Marketing 2.0'
+// The courses a code can be for. The brand site sends the course id and its current fee when it checks a code,
+// so a percent code follows price changes made in the Website editor; these fees are the fallback.
+// Codes made before courses were added carry the digital marketing name, so they stay digital-marketing-only.
+export const COURSES = [
+  { id: 'rmdm', name: 'Roadmap to Digital Marketing 2.0', fee: 97_000, prefix: 'RMDM', path: (code: string) => `/courses/enrol?code=${encodeURIComponent(code)}` },
+  { id: 'pbc', name: 'Personal Branding & Content Creation 101', fee: 14_999, prefix: 'PBC', path: (code: string) => `/courses/personal-branding?coupon=${encodeURIComponent(code)}` },
+  { id: 'pbc-mentorship', name: 'Personal Branding & Content Creation 101: Live Cohort + Mentorship', fee: 24_999, prefix: 'PBCM', path: (code: string) => `/courses/personal-branding-mentorship?coupon=${encodeURIComponent(code)}` },
+] as const
+export type CourseId = (typeof COURSES)[number]['id']
+export const courseOf = (idOrName: string | null | undefined) => COURSES.find((c) => c.id === idOrName || c.name === idOrName) ?? COURSES[0]
+export const COURSE_NAME = COURSES[0].name
 // Course fee in rupees. A percent coupon is worked out from this; no coupon takes more than the fee off.
-export const COURSE_FEE = 97_000
+export const COURSE_FEE: number = COURSES[0].fee
 export const CODE_PATTERN = /^[A-Z0-9][A-Z0-9-]{2,31}$/
 
 const { coupons, couponRecipients, couponRedemptions } = schema
@@ -21,7 +31,7 @@ type Tx = Parameters<Parameters<Db['transaction']>[0]>[0]
 export type Coupon = typeof coupons.$inferSelect
 export type CouponKind = 'fixed' | 'percent'
 export type CouponStatus = 'active' | 'expired' | 'used_up' | 'disabled'
-export type CouponReason = 'not_found' | 'expired' | 'used_up' | 'not_for_you' | 'disabled'
+export type CouponReason = 'not_found' | 'expired' | 'used_up' | 'not_for_you' | 'disabled' | 'wrong_course'
 
 // Codes people can read aloud and type: no 0/O, 1/I/L, 5/S or 2/Z.
 const ALPHABET = 'ABCDEFGHJKMNPQRTUVWXY346789'
@@ -38,8 +48,8 @@ export function offRupees(kind: CouponKind | string, value: number, fee = COURSE
   return Math.min(fee, Math.max(1, Math.floor(raw)))
 }
 
-export const couponLabel = (kind: CouponKind | string, value: number) => `${formatRupees(offRupees(kind, value))} off`
-export const describeDiscount = (kind: CouponKind | string, value: number) => (kind === 'percent' ? `${value}% of the fee (${couponLabel(kind, value)})` : couponLabel(kind, value))
+export const couponLabel = (kind: CouponKind | string, value: number, fee = COURSE_FEE) => `${formatRupees(offRupees(kind, value, fee))} off`
+export const describeDiscount = (kind: CouponKind | string, value: number, fee = COURSE_FEE) => (kind === 'percent' ? `${value}% of the fee (${couponLabel(kind, value, fee)})` : couponLabel(kind, value, fee))
 
 export function couponStatus(c: Pick<Coupon, 'disabled' | 'expiresAt' | 'uses' | 'maxUses'>, now = new Date()): CouponStatus {
   if (c.disabled) return 'disabled'
@@ -49,13 +59,13 @@ export function couponStatus(c: Pick<Coupon, 'disabled' | 'expiresAt' | 'uses' |
 }
 
 export const brandSiteUrl = () => (process.env.BRAND_SITE_URL || (process.env.NODE_ENV === 'production' ? 'https://tarunspeaks.in' : 'http://localhost:3000')).replace(/\/+$/, '')
-export const enrolUrl = (code: string) => `${brandSiteUrl()}/courses/enrol?code=${encodeURIComponent(code)}`
+export const enrolUrl = (code: string, course?: string | null) => `${brandSiteUrl()}${courseOf(course).path(code)}`
 
 // ---- Validation (public endpoint) ----
 
 export type Validation = { ok: true; code: string; offRupees: number; label: string } | { ok: false; reason: CouponReason }
 
-export async function validateCoupon(rawCode: string, rawEmail: string, now = new Date()): Promise<Validation> {
+export async function validateCoupon(rawCode: string, rawEmail: string, now = new Date(), opts: { course?: string; fee?: number } = {}): Promise<Validation> {
   const code = normaliseCode(rawCode)
   if (!CODE_PATTERN.test(code)) return { ok: false, reason: 'not_found' }
   const db = getDb()
@@ -68,7 +78,11 @@ export async function validateCoupon(rawCode: string, rawEmail: string, now = ne
     const [mine] = email ? await db.select({ id: couponRecipients.id }).from(couponRecipients).where(and(eq(couponRecipients.couponId, c.id), eq(couponRecipients.email, email))) : []
     if (!mine) return { ok: false, reason: 'not_for_you' }
   }
-  const off = offRupees(c.kind, c.value)
+  // A site that does not say which course is the digital marketing checkout (the only one before courses were added).
+  const course = courseOf(c.course)
+  if (course.id !== (opts.course || 'rmdm')) return { ok: false, reason: 'wrong_course' }
+  const fee = opts.fee && opts.fee >= 1 && opts.fee <= 10_00_000 ? Math.floor(opts.fee) : course.fee
+  const off = offRupees(c.kind, c.value, fee)
   return { ok: true, code: c.code, offRupees: off, label: `${formatRupees(off)} off` }
 }
 
@@ -84,6 +98,7 @@ export type CouponInput = {
   note: string | null
   recipients: RecipientInput[]
   restricted: boolean
+  course?: CourseId
 }
 
 export class CouponError extends Error {}
@@ -92,13 +107,14 @@ export async function createCoupon(input: CouponInput, actor: Actor): Promise<Co
   const code = normaliseCode(input.code)
   if (!CODE_PATTERN.test(code)) throw new CouponError('Use 3 to 32 letters, numbers or dashes, starting with a letter or number.')
   if (input.kind === 'percent' && (input.value <= 0 || input.value > 100)) throw new CouponError('A percentage must be between 1 and 100.')
-  if (input.kind === 'fixed' && (input.value < 1 || input.value > COURSE_FEE)) throw new CouponError(`A fixed discount must be between ₹1 and ${formatRupees(COURSE_FEE)}.`)
+  const course = courseOf(input.course)
+  if (input.kind === 'fixed' && (input.value < 1 || input.value > course.fee)) throw new CouponError(`A fixed discount must be between ₹1 and ${formatRupees(course.fee)} (the ${course.name} fee).`)
   if (input.restricted && !input.recipients.length) throw new CouponError('Add at least one person, or make the code open to anyone.')
   const db = getDb()
   return db.transaction(async (tx) => {
     const [row] = await tx
       .insert(coupons)
-      .values({ code, kind: input.kind, value: input.value, course: COURSE_NAME, expiresAt: input.expiresAt, maxUses: input.maxUses, restricted: input.restricted, note: input.note, createdBy: actor.userId ?? null })
+      .values({ code, kind: input.kind, value: input.value, course: course.name, expiresAt: input.expiresAt, maxUses: input.maxUses, restricted: input.restricted, note: input.note, createdBy: actor.userId ?? null })
       .onConflictDoNothing({ target: coupons.code })
       .returning()
     if (!row) throw new CouponError(`${code} already exists. Choose another code or generate one.`)
@@ -153,9 +169,11 @@ export async function getCoupon(id: string) {
 
 // ---- Emails ----
 
-export function couponEmail(input: { code: string; kind: string; value: number; expiresAt: Date | null; name?: string | null; message?: string | null }) {
-  const off = couponLabel(input.kind, input.value)
-  const link = enrolUrl(input.code)
+export function couponEmail(input: { code: string; kind: string; value: number; expiresAt: Date | null; name?: string | null; message?: string | null; course?: string | null }) {
+  const course = courseOf(input.course)
+  const COURSE_NAME = course.name
+  const off = couponLabel(input.kind, input.value, course.fee)
+  const link = enrolUrl(input.code, course.id)
   const expires = input.expiresAt ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: process.env.APP_TIMEZONE || 'Asia/Kolkata' }).format(input.expiresAt) : null
   const greeting = input.name ? `Hi ${input.name.split(/\s+/)[0]},` : 'Hello,'
   const subject = `Your scholarship code for ${COURSE_NAME}`
@@ -199,7 +217,7 @@ export async function sendCouponEmails(couponId: string, opts: { recipientIds?: 
   const recipients = await db.select().from(couponRecipients).where(where)
   const results: { email: string; status: string; error: string | null }[] = []
   for (const r of recipients) {
-    const mail = couponEmail({ code: c.code, kind: c.kind, value: c.value, expiresAt: c.expiresAt, name: r.name, message: opts.message })
+    const mail = couponEmail({ code: c.code, kind: c.kind, value: c.value, expiresAt: c.expiresAt, name: r.name, message: opts.message, course: c.course })
     const sent = await sendMail({ to: r.email, ...mail })
     results.push({ email: r.email, status: sent.status, error: sent.error })
     if (sent.status === 'failed') continue
@@ -211,7 +229,7 @@ export async function sendCouponEmails(couponId: string, opts: { recipientIds?: 
         contactId,
         leadId: lead?.id ?? null,
         kind: 'note',
-        body: `Scholarship code ${c.code} (${couponLabel(c.kind, c.value)}) ${r.sendCount ? 'emailed again' : 'emailed'}${sent.status === 'logged' ? ' (saved to the Outbox: email sending is not set up)' : ''}.`,
+        body: `Code ${c.code} for ${courseOf(c.course).name} (${couponLabel(c.kind, c.value, courseOf(c.course).fee)}) ${r.sendCount ? 'emailed again' : 'emailed'}${sent.status === 'logged' ? ' (saved to the Outbox: email sending is not set up)' : ''}.`,
         userId: opts.actor.userId ?? null,
       })
     }
@@ -228,7 +246,7 @@ export async function redeemCoupon(tx: Tx, input: { code: string; paymentId: str
   if (!c) return { redeemed: false as const, reason: 'not_found' }
   const [claimed] = await tx
     .insert(couponRedemptions)
-    .values({ couponId: c.id, paymentId: input.paymentId, email: input.email.toLowerCase(), amount: input.amount, offRupees: offRupees(c.kind, c.value) })
+    .values({ couponId: c.id, paymentId: input.paymentId, email: input.email.toLowerCase(), amount: input.amount, offRupees: offRupees(c.kind, c.value, courseOf(c.course).fee) })
     .onConflictDoNothing({ target: couponRedemptions.paymentId })
     .returning({ id: couponRedemptions.id })
   if (!claimed) return { redeemed: false as const, reason: 'already_recorded' }

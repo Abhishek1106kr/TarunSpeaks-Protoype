@@ -70,7 +70,7 @@ export function PreviewNotice() {
     <div
       role="status"
       aria-label="Site preview notice"
-      className="fixed left-1/2 top-[5rem] z-30 -translate-x-1/2 flex w-max max-w-[calc(100vw-2rem)] items-center gap-2 rounded-[var(--radius-card)] border border-line bg-surface px-3 py-1.5 font-secondary text-[0.85rem] leading-snug text-fg-2 shadow-panel"
+      className="fixed left-1/2 top-[calc(5rem+var(--status-h))] z-30 -translate-x-1/2 flex w-max max-w-[calc(100vw-2rem)] items-center gap-2 rounded-[var(--radius-card)] border border-line bg-surface px-3 py-1.5 font-secondary text-[0.85rem] leading-snug text-fg-2 shadow-panel"
     >
       <p>{previewNotice.message}</p>
       <button

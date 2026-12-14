@@ -3,11 +3,12 @@ import { Cormorant_Garamond, DM_Sans, Poppins } from 'next/font/google'
 import { ConsultationPopup } from '../components/layout/ConsultationPopup'
 import { ContactDock } from '../components/layout/ContactDock'
 import { SiteCourseBar } from '../components/course/SiteCourseBar'
-import { cohortClock, cohortFacts, courseMoney, formatIstDate } from '../components/course/cohort'
-import { rmdm, rmdmCohort } from '../data/courses'
+import { cohortClock, cohortFacts, formatIstDate, parseIst } from '../components/course/cohort'
+import { pbc, pbcPlans, rmdm, rmdmCohort } from '../data/courses'
 import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
 import { PreviewNotice } from '../components/layout/PreviewNotice'
+import { StatusBar, statusBarCloseScript, statusBarScript } from '../components/layout/StatusBar'
 import { GridSpotlight } from '../components/home/GridSpotlight'
 import { AnalyticsListener } from '../components/motion/AnalyticsListener'
 import { RevealObserver } from '../components/motion/RevealObserver'
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
         <script dangerouslySetInnerHTML={{ __html: festiveThemeScript }} />
+        {statusBarScript ? <script dangerouslySetInnerHTML={{ __html: `${statusBarScript};${statusBarCloseScript}` }} /> : null}
       </head>
       <body>
         <JsonLd data={organizationJsonLd} />
@@ -76,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-brand focus:px-5 focus:py-3 focus:font-semibold">
           Skip to content
         </a>
+        <StatusBar />
         <Navbar />
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
@@ -94,14 +97,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 // The current course batch, promoted on every page except the course and contact pages.
 function CourseBar() {
   const facts = cohortFacts(rmdmCohort)
-  const money = courseMoney(rmdm.pricing.price, rmdm.pricing.was)
+  const pbcStart = parseIst(pbc.startDate, false)
+  const sameStart = pbcStart !== null && facts.start === pbcStart
   return (
     <SiteCourseBar
-      name={rmdm.name}
-      price={rmdm.pricing.price}
-      monthly={money.inr(money.monthly)}
-      startLabel={facts.start ? `starts ${formatIstDate(facts.start)}` : ''}
-      clock={cohortClock(facts)}
+      name="Three live courses with Tarun Makhija"
+      short={sameStart && pbcStart ? `3 courses start ${formatIstDate(pbcStart)}` : '3 live courses'}
+      detail={`Personal branding ${pbcPlans[0]?.price ?? ''} · with 1:1 mentorship ${pbcPlans[1]?.price ?? ''} · Digital marketing ${rmdm.pricing.price}`}
+      startLabel={sameStart && pbcStart ? `all start ${formatIstDate(pbcStart)}` : ''}
+      clock={cohortClock({ ...facts, deadline: facts.deadline, start: [pbcStart, facts.start].filter((v): v is number => v !== null).sort((x, y) => x - y)[0] ?? null })}
     />
   )
 }

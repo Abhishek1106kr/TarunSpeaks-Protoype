@@ -6,6 +6,7 @@ import { getDb, schema } from '@/db'
 import { addNote, createTask, getLead, listLeads, listTasks, updateLeadStage, type Actor } from './crm'
 import { createEngagement, listEngagements, listStaleLeads, setLeadTriage, weeklyStats } from './crm-agents'
 import { getDocument, listDocuments, proposeChange } from './cms'
+import { COURSE_IDS, getCourse, listCourses, proposeCourseEdit } from './courses'
 import { sites } from './cms/types'
 import { searchKnowledge } from './knowledge'
 import { onApprovalQueued } from './push-triggers'
@@ -194,6 +195,32 @@ export const tools = {
       return { status: 'pending_approval', changeId: result.changeId, differences: result.diff.map((d) => d.text), message: 'Sent for approval. Nothing changes on the site until an approver approves it.' }
     },
   }),
+  list_courses: def({
+    scope: 'site:read',
+    title: 'List courses',
+    description: 'The courses sold on tarunspeaks.in (ids pbc, pbc-mentorship, rmdm) with price, struck-through price, start date, seats, public and personal code counts and pending approvals.',
+    input: {},
+    run: async () => (await listCourses()).map((c) => ({ id: c.id, name: c.name, url: c.url, price: c.price, was: c.was, badge: c.badge, startDate: c.startDate, seats: c.seats, seatsTaken: c.seatsTaken, checkoutUrl: c.checkoutUrl, publicCodes: c.publicCodes, personalCodes: c.personalCodes, pending: c.pending })),
+  }),
+  get_course: def({
+    scope: 'site:read',
+    title: 'Get a course',
+    description: 'One course with its editable fields (name, label, current value, type, hint) and the content documents that hold the rest of its page. Use the field names with propose_course_change.',
+    input: { id: z.enum(COURSE_IDS) },
+    run: async (a) => notFound(await getCourse(a.id), 'Course'),
+  }),
+  propose_course_change: def({
+    scope: 'site:propose',
+    title: 'Propose a course change',
+    description:
+      'Propose new values for course fields (price, was, startDate, seats and others from get_course). Only the fields given change. Prices are rupee amounts like ₹14,999; dates are YYYY-MM-DD. Nothing goes live until an approver approves it. Never invent prices, dates or seat counts.',
+    input: { id: z.enum(COURSE_IDS), fields: z.record(z.string().min(1).max(60), z.string().max(2000)), note: z.string().max(4000).optional() },
+    run: async (a, actor) => {
+      const result = await proposeCourseEdit(a.id, a.fields, { agent: await actorName(actor) }, a.note)
+      if (!result.ok) throw new Error(result.error)
+      return { status: 'pending_approval', changeId: result.changeId, differences: result.diff.map((d) => d.text), message: 'Sent for approval. Nothing changes on the site until an approver approves it.' }
+    },
+  }),
 }
 
 // The agent label stored as a site change's author.
@@ -209,7 +236,7 @@ async function actorName(actor: Actor) {
 export type ToolName = keyof typeof tools
 export const toolNames = Object.keys(tools) as ToolName[]
 // The tools external agents see over MCP.
-export const MCP_TOOLS: ToolName[] = ['search_knowledge', 'list_leads', 'get_lead', 'add_note', 'update_lead_stage', 'create_task', 'list_tasks', 'list_site_documents', 'get_site_document', 'propose_site_change']
+export const MCP_TOOLS: ToolName[] = ['search_knowledge', 'list_leads', 'get_lead', 'add_note', 'update_lead_stage', 'create_task', 'list_tasks', 'list_site_documents', 'get_site_document', 'propose_site_change', 'list_courses', 'get_course', 'propose_course_change']
 
 export type ToolOutcome = { ok: true; data: unknown } | { ok: true; pending: true; approvalId: string; message: string } | { ok: false; error: string }
 

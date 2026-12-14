@@ -7,7 +7,7 @@ import { RecipientPicker } from '@/components/coupons/RecipientPicker'
 import { EmptyState, Flag, SectionHead } from '@/components/ui'
 import { addRecipientsAction, deleteCouponAction, removeRecipientAction, resendCouponAction, toggleCouponAction } from '@/lib/actions/coupons'
 import { requireUser } from '@/lib/auth'
-import { describeDiscount, enrolUrl, getCoupon } from '@/lib/coupons'
+import { courseOf, describeDiscount, enrolUrl, getCoupon } from '@/lib/coupons'
 import { formatDate, formatDateTime } from '@/lib/format'
 import { formatRupees } from '@/lib/intake'
 import { statusFlag } from '../status'
@@ -33,7 +33,7 @@ export default async function CouponPage({ params }: PageProps<'/coupons/[id]'>)
             {coupon.code} <Flag tone={flag.tone}>{flag.label}</Flag>
           </h1>
           <p>
-            {describeDiscount(coupon.kind, coupon.value)} on {coupon.course}. {coupon.restricted ? 'Only the people below can use it.' : 'Anyone with the code can use it.'}
+            {describeDiscount(coupon.kind, coupon.value, courseOf(coupon.course).fee)} on {coupon.course}. {coupon.restricted ? 'Only the people below can use it.' : 'Anyone with the code can use it.'}
           </p>
         </div>
       </div>
@@ -58,8 +58,8 @@ export default async function CouponPage({ params }: PageProps<'/coupons/[id]'>)
           <div className="cp-wide">
             <dt>Enrol link</dt>
             <dd>
-              <a href={enrolUrl(coupon.code)} target="_blank" rel="noreferrer">
-                {enrolUrl(coupon.code)} <ExternalLink size={13} aria-hidden="true" />
+              <a href={enrolUrl(coupon.code, coupon.course)} target="_blank" rel="noreferrer">
+                {enrolUrl(coupon.code, coupon.course)} <ExternalLink size={13} aria-hidden="true" />
               </a>
             </dd>
           </div>

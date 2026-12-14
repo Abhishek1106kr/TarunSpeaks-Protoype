@@ -162,3 +162,133 @@ export const rmdmImages = {
 function slugify(name: string) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
+
+// Personal Branding & Content Creation 101. Source: Tarun's emails of 13 Dec 2026 (teamtarunspeaks@gmail.com),
+// which mirror the live Topmate listing, the source of truth for wording: https://topmate.io/tarunmakhija/2455410
+// Name, hero line, opening line, price, coupon, start date and seat count are used exactly as given there.
+export const pbc = cmsDoc('pbc', {
+  slug: 'personal-branding',
+  name: 'Personal Branding & Content Creation 101',
+  hero: 'Become the name people think of when opportunity knocks.',
+  opening: 'Stop posting into the void. Build a brand that gives asymmetrical returns.',
+  audienceLine: 'Students, young professionals, aspiring creators, freelancers and entrepreneurs who want to build visibility, establish credibility and create better opportunities through their personal brand.',
+  audiences: ['Students', 'Young professionals', 'Aspiring creators', 'Freelancers', 'Entrepreneurs'],
+  // "What you'll work on", from the live Topmate listing (read 14 Dec 2026).
+  workOn: [
+    { title: 'Personal brand positioning', body: 'Discover what you want to be known for and who you want to reach.' },
+    { title: 'Profile building', body: 'Create an online presence that communicates your value in 10 seconds.' },
+    { title: 'Content strategy', body: 'Find your content pillars, develop your voice and never run out of ideas.' },
+    { title: 'Content creation', body: 'Learn storytelling, writing, content formats and how to use AI effectively.' },
+    { title: 'Growth and visibility', body: 'Understand what resonates with your audience and build a consistent content practice.' },
+  ],
+  outcomes: [
+    'A clearly defined personal brand and positioning',
+    'An optimised online profile',
+    '10 to 15 published posts in your own voice',
+    'A repeatable content creation approach',
+    'A 90-day personal branding action plan',
+  ],
+  startDate: '2027-01-11', // introductory session, Monday 11 January 2027 (IST)
+  introSession: 'Monday 11 January 2027',
+  liveSessions: 12,
+  sessionMinutes: 90,
+  liveHours: 18,
+  weeks: 6,
+  schedule: 'Tuesdays and Thursdays, 12 January to 18 February 2027',
+  delivery: '100% live and instructor led, no recordings',
+  curriculum: [
+    { week: 1, dates: '12 and 14 Jan', module: 'Positioning and AI-ready foundations', sessions: ['Positioning studio', 'Prompt and fact-check lab'] },
+    { week: 2, dates: '19 and 21 Jan', module: 'Profiles and your content system', sessions: ['Profile makeover clinic', 'Content system workshop'] },
+    { week: 3, dates: '26 and 28 Jan', module: 'Writing and storytelling with AI', sessions: ['Copy and storytelling workshop', 'AI writing and editing lab'] },
+    { week: 4, dates: '2 and 4 Feb', module: 'Visuals, video and repurposing', sessions: ['Design studio', 'Hook lab'] },
+    { week: 5, dates: '9 and 11 Feb', module: 'Reach, community and numbers', sessions: ['Reach clinic', 'Numbers review'] },
+    { week: 6, dates: '16 and 18 Feb', module: 'Results, portfolio and capstone', sessions: ['Results workshop', 'Demo day with the case study and 90-day plan'] },
+  ],
+  // Prices and checkout links live in pbcPlans below (one place per course), not here.
+  seats: 30,
+  includes: ['Introductory session plus 12 live sessions', '18 live hours with Tarun', '10 to 15 published posts by the end', 'A 90-day personal branding action plan', 'Lifetime access'],
+} as const)
+
+// Two separate courses on Topmate share this curriculum (read 14 Dec 2026). Prices and struck-through prices are
+// Tarun's own: 2455410 "Personal Branding & Content Creation 101" and 2455488 "PBCC - Live Cohort + Mentorship".
+export type PbcPlanId = 'standard' | 'premium'
+export const pbcPlans = cmsDoc('pbcPlans', [
+  {
+    id: 'standard',
+    slug: 'personal-branding',
+    title: 'Personal Branding & Content Creation 101',
+    name: 'Live cohort',
+    price: '₹14,999',
+    was: '₹24,999',
+    badge: '',
+    summary: '6 weeks, 12 live sessions, lifetime access.',
+    extras: [] as string[],
+    checkoutUrl: 'https://topmate.io/tarunmakhija/2455410',
+  },
+  {
+    id: 'premium',
+    slug: 'personal-branding-mentorship',
+    title: 'Personal Branding & Content Creation 101: Live Cohort + Mentorship',
+    name: 'Live cohort + 1:1 mentorship',
+    price: '₹24,999',
+    was: '₹30,799',
+    badge: 'Best deal',
+    summary: 'Everything in the live cohort, plus two private 30-minute calls with Tarun.',
+    extras: ['Two private 30-minute 1:1 calls with Tarun', 'Personal feedback on your positioning and online presence', 'Guidance on your content strategy, ideas and challenges'],
+    checkoutUrl: 'https://topmate.io/tarunmakhija/2455488',
+  },
+] as { id: PbcPlanId; slug: string; title: string; name: string; price: string; was: string; badge: string; summary: string; extras: string[]; checkoutUrl: string }[])
+
+// Coupons the course accepts. Server-only: imported by server actions and the page's server code, never by a
+// client component, so codes are not published in the site's JavaScript.
+// WEBINAR20 went to the December 2026 masterclass audience: 20% off the live cohort, ₹12,000 at checkout (as
+// Topmate shows it). Topmate does not apply it to the mentorship plan, so neither does the site.
+// Edited in the admin as a list (one row per code, so new codes can be added there); read as a lookup by code.
+// active: false switches a code off without deleting it.
+export const pbcCouponList: { code: string; price: string; label: string; plan: PbcPlanId; active?: boolean }[] = cmsDoc('pbcCoupons', [
+  { code: 'WEBINAR20', price: '₹12,000', label: '20% off', plan: 'standard', active: true },
+])
+export const pbcCoupons: Record<string, { price: string; label: string; plan: PbcPlanId }> = Object.fromEntries(
+  (Array.isArray(pbcCouponList) ? pbcCouponList : [])
+    .filter((c) => c && c.active !== false && typeof c.code === 'string' && c.code.trim())
+    .map((c) => [c.code.trim().toUpperCase(), { price: c.price, label: c.label, plan: c.plan }]),
+)
+
+// Extra copy for the two Personal Branding pages, kept in its own document so the course documents above keep
+// their shape. Every line is either taken from the live Topmate listings (2455410 and 2455488, read 14 Dec 2026)
+// and Tarun's email of 13 Dec 2026, or follows directly from the course facts above. Nothing here is a promise
+// the listings do not make: no guarantee, no bonus, no refund terms beyond linking the published policy.
+export const pbcPage = cmsDoc('pbcPage', {
+  // "This is for you if / not for you if". The "not for you" lines follow from the format (live only, no
+  // recordings, you write your own posts), not from any claim about results.
+  fitFor: [
+    'You are a student, young professional, aspiring creator, freelancer or entrepreneur',
+    'Your work is good, but the right people do not know about it yet',
+    'You want to build your brand from the ground up, with a plan you can keep up after the course',
+    'You can join live on Tuesdays and Thursdays for six weeks',
+  ],
+  notFor: [
+    'You want recorded lessons to watch whenever you like. Every session is live and none are recorded.',
+    'You want someone to write your posts for you. You publish 10 to 15 posts in your own voice.',
+    'You cannot make the live sessions on Tuesdays and Thursdays from 12 January to 18 February 2027.',
+  ],
+  // Topmate shows these as reviews of Tarun's sessions in general (masterclasses and 1:1 calls), not of this
+  // course, which has not run yet. They are quoted word for word and labelled that way on the page.
+  reviews: [
+    { quote: 'The best way to start your year! No words to say how much this has helped me. Thankx a ton for the insights and ideas you have given . Very grateful and happy to have attended this session.', name: 'Sneha S', date: 'Jan 2025', about: 'Session with Tarun' },
+    { quote: 'Tarun is knowledgeable, enthusiastic and kept us engaged all through out a 2 -hour session on Marketing trends. What I liked the most were his ideas on Content ROI, latest trends on Social media and practical advice on Life in general. Great energy and a world of knowledge and know how to harness!', name: 'Chrisanne Chandy', date: 'Mar 2025', about: 'Marketing trends session' },
+    { quote: '…Your patience in answering all my business-related questions and sharing your insights about my future truly meant a lot to me. Your words were not just helpful but also deeply inspiring. They’ve given me a clearer vision and the confidence to move forward with my goals.…', name: 'Vaibhav Chaudhary', date: 'Jan 2025', about: '1:1 session with Tarun' },
+    { quote: 'The session was a great interaction of knowledge of experience of lesson of innovation of pushing beyond the limit the way he takes the point out is absolutely fantastic love the energy the efforts the concepts and the examples as crystal clear to understand.', name: 'Sidil kc', date: 'Dec 2025', about: 'Session with Tarun' },
+  ],
+  // Topmate profile header on both listings (read 14 Dec 2026).
+  topmate: { ratings: 76, bookings: '1.1k', note: 'across all of Tarun’s services on Topmate' },
+  faq: [
+    { question: 'Are the sessions recorded?', answer: 'No. The course is 100% live and instructor-led, with no recordings, so plan to attend each session live.' },
+    { question: 'When are the sessions?', answer: 'An introductory session on Monday 11 January 2027, then 12 live sessions on Tuesdays and Thursdays from 12 January to 18 February 2027. Each session is 90 minutes, 18 live hours in all.' },
+    { question: 'Do I need an existing audience?', answer: 'No. The course builds your personal brand from the ground up: positioning first, then your profile, your content system and your first 10 to 15 posts.' },
+    { question: 'What will I have at the end?', answer: 'A clearly defined personal brand and positioning, an optimised online profile, 10 to 15 published posts in your own voice, a repeatable content creation approach and a 90-day personal branding action plan.' },
+    { question: 'How big is the cohort?', answer: 'Each cohort is limited to 30 participants.' },
+    { question: 'What is the difference between the two Personal Branding courses?', answer: 'The curriculum, dates and live sessions are the same. Live Cohort + Mentorship adds two private 30-minute 1:1 calls with Tarun, for personal feedback on your positioning, your online presence and your content.' },
+    { question: 'I have a discount code. Where do I use it?', answer: 'Enter it in the discount code box at checkout on this page. The total updates before you pay.' },
+  ],
+})
