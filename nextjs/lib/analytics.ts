@@ -21,6 +21,8 @@ export type AnalyticsEvent =
   | 'payment_succeeded'
   | 'payment_failed'
   | 'checkout_abandoned'
+  // Only after the admin accepted the call-back request (course pages, "Questions before you pay?").
+  | 'callback_requested'
 
 export type EventProps = Record<string, string | number | boolean | undefined>
 

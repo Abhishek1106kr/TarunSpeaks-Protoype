@@ -3,7 +3,7 @@ import { boolean, customType, date, index, integer, jsonb, numeric, pgEnum, pgTa
 
 export const roleEnum = pgEnum('role', ['admin', 'staff'])
 export const stageEnum = pgEnum('lead_stage', ['new', 'contacted', 'proposal', 'won', 'lost'])
-export const sourceEnum = pgEnum('lead_source', ['company-enquiry', 'portfolio-invite', 'lead-email', 'manual', 'course-payment'])
+export const sourceEnum = pgEnum('lead_source', ['company-enquiry', 'portfolio-invite', 'lead-email', 'manual', 'course-payment', 'callback-request'])
 export const activityKindEnum = pgEnum('activity_kind', ['intake', 'note', 'stage', 'task'])
 
 const createdAt = () => timestamp('created_at', { withTimezone: true }).notNull().defaultNow()

@@ -8,13 +8,14 @@ import { applyCoupon } from '../../app/courses/personal-branding/actions'
 import { track as trackEvent } from '../../lib/analytics'
 import { browserClient } from '../../lib/supabase/client'
 import { useMotionAllowed } from '../../lib/useMotionAllowed'
+import { CallbackRequest } from './CallbackRequest'
 import { useCheckoutTracking } from './useCheckoutTracking'
 
 // Published policies (also in the site footer). The checkout links to them rather than restating terms.
 
 export type Plan = { id: string; name: string; price: string; was: string; badge: string; summary: string; topmate: string }
 type Applied = { code: string; plan: string; off: number; total: number; label: string; href: string }
-type Props = { course: string; courseName: string; plans: Plan[]; onsite: boolean; initialPlan?: string; initial: Applied | null; initialError?: string; askHref?: string }
+type Props = { course: string; courseName: string; plans: Plan[]; onsite: boolean; initialPlan?: string; initial: Applied | null; initialError?: string; askHref?: string /* unused: the call-back pop-up replaced the link */ }
 
 type RazorpayResponse = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }
 type RazorpayCheckout = { open: () => void; on: (event: string, cb: (e: { error?: { description?: string } }) => void) => void }
@@ -38,7 +39,7 @@ const COUNTRIES = [['+91', 'India'], ['+971', 'UAE'], ['+1', 'USA / Canada'], ['
 
 // Checkout panel: plan, your details, a discount code and the order summary, then payment. The server decides the
 // amount (app/courses/enrol/actions.ts); this panel only shows it. Without Razorpay keys, payment goes to Topmate.
-export function CourseCheckout({ course, courseName, plans, onsite, initialPlan, initial, initialError = '', askHref = '/contact' }: Props) {
+export function CourseCheckout({ course, courseName, plans, onsite, initialPlan, initial, initialError = '' }: Props) {
   const [planId, setPlanId] = useState(initial?.plan ?? initialPlan ?? plans[0].id)
   const [applied, setApplied] = useState<Applied | null>(initial)
   const [code, setCode] = useState(initial?.code ?? '')
@@ -250,7 +251,13 @@ export function CourseCheckout({ course, courseName, plans, onsite, initialPlan,
         </p>
         <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[0.85rem]">
           <a href="/refund-policy" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center underline decoration-ink/30 underline-offset-4 hover:decoration-ink">Refund policy</a>
-          <a href={askHref} className="inline-flex min-h-11 items-center underline decoration-ink/30 underline-offset-4 hover:decoration-ink">Questions before you pay? Ask the team</a>
+          <CallbackRequest
+            course={course}
+            courseName={plans.length > 1 ? `${courseName} (${plan.name})` : courseName}
+            price={inr(total)}
+            coupon={coupon?.code ?? ''}
+            className="inline-flex min-h-11 items-center underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
+          />
         </p>
       </div>
     </form>
