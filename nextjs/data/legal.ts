@@ -142,6 +142,7 @@ export const privacyPolicy: LegalDoc = cmsDoc('legalPrivacy', {
         '- Vercel (website hosting) and Supabase (database and sign-in).',
         '- Razorpay (payments on this website). Topmate runs its own checkout and privacy policy when you book through Topmate.',
         '- Resend (sending emails), Google (if you choose Google sign-in) and WhatsApp (if you message us there).',
+        '- Google Analytics, to count visits and see which pages people use.',
         'Some of these providers store or process data outside India. We do not sell your personal data.',
       ],
     },
@@ -150,7 +151,8 @@ export const privacyPolicy: LegalDoc = cmsDoc('legalPrivacy', {
       body: [
         '- Sign-in cookies, to keep you signed in to your account.',
         '- A small note in your browser that remembers if you closed the message bar at the top of the page.',
-        'We do not currently use advertising or analytics cookies. If we add them, we will update this policy first.',
+        '- Google Analytics cookies, to count visits and see which pages and steps people use. They record pages visited, the device type and an approximate location. We never send your name, email, phone or messages to Google Analytics.',
+        'We do not use advertising cookies. You can block analytics cookies in your browser settings, or with Google\'s opt-out add-on, and the site keeps working.',
       ],
     },
     {

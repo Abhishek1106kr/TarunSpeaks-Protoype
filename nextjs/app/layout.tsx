@@ -1,3 +1,4 @@
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, DM_Sans, Poppins } from 'next/font/google'
 import { ConsultationPopup } from '../components/layout/ConsultationPopup'
@@ -46,6 +47,14 @@ const festiveFont = Cormorant_Garamond({
 const title = 'TarunSpeaks: Corporate Training, Consulting & AI Capability Building'
 const description = `TarunSpeaks is a corporate training and consulting company. Practical programs in AI, sales, marketing, personal branding and leadership, with ${proofStats[0].value.toLocaleString('en-IN')}${proofStats[0].suffix} individuals trained across ${proofStats[2].value.toLocaleString('en-IN')}${proofStats[2].suffix} brands.`
 
+// Analytics loads only when an ID is set, so local and preview builds send nothing.
+// NEXT_PUBLIC_GTM_ID (GTM-XXXXXXX): Google Tag Manager; the GA4 tag and conversions are configured inside GTM.
+// NEXT_PUBLIC_GA_ID (G-XXXXXXX): GA4 directly, used only when there is no GTM container (never both, to avoid double counting).
+// The TarunSpeaks container is the default on the live site only (Vercel production), so local and preview builds
+// never send data. NEXT_PUBLIC_GTM_ID overrides it. Container IDs are public (they appear in the page source).
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || (process.env.VERCEL_ENV === 'production' ? 'GTM-WF6G4DWS' : undefined)
+const gaId = gtmId ? undefined : process.env.NEXT_PUBLIC_GA_ID?.trim()
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: '%s | TarunSpeaks' },
@@ -90,6 +99,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <RevealObserver />
         <AnalyticsListener />
       </body>
+      {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
+      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>
   )
 }
