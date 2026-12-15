@@ -408,6 +408,8 @@ body:has(.menu[open]) { overflow: hidden; }
 .footer-nav li a { color: var(--fg-2); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .footer-nav a:hover { color: var(--fg); text-decoration: underline; } }
 .footer a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+.footer-note { margin-top: 1rem; font-size: 0.85rem; color: var(--fg-2); }
+.footer-note a { color: inherit; }
 .footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 
 /* Pointer spotlight on the grid, as on the company site. */

@@ -41,6 +41,9 @@ export function Footer() {
           </a>
           <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
         </div>
+        <p className="footer-note">
+          This site uses Google Analytics cookies to count visits. <a href={`${contact.companySite}/privacy-policy`}>Privacy policy</a>
+        </p>
       </div>
     </footer>
   )

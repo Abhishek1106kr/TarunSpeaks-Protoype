@@ -19,7 +19,9 @@ export const metadata: Metadata = {
 // Analytics loads only when an ID is set, so local and preview builds send nothing.
 // NEXT_PUBLIC_GTM_ID (GTM-XXXXXXX): Google Tag Manager; the GA4 tag and conversions are configured inside GTM.
 // NEXT_PUBLIC_GA_ID (G-XXXXXXX): GA4 directly, used only when there is no GTM container (never both, to avoid double counting).
-const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim()
+// On the live site (Vercel production) it defaults to the TarunSpeaks container, which sends to the same GA4 property
+// as tarunspeaks.in; split the two sites in reports by Hostname. Local and preview builds send nothing.
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || (process.env.VERCEL_ENV === 'production' ? 'GTM-WF6G4DWS' : undefined)
 const gaId = gtmId ? undefined : process.env.NEXT_PUBLIC_GA_ID?.trim()
 
 export const viewport: Viewport = { themeColor: '#f5f7fb' }
