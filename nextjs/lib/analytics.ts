@@ -1,6 +1,5 @@
-// Conversion events (docs/UX.md §11). The site has NO analytics connected yet: `track` forwards to Google tag
-// (`window.gtag`) or a GTM `dataLayer` only if one is present on the page, and is otherwise a no-op.
-// Nothing is sent anywhere until an analytics provider is added — see .claude/skills/analytics-measurement.
+// Conversion events (docs/UX.md §11). `track` forwards to GA4 (`window.gtag`) or the Google Tag Manager `dataLayer`.
+// Analytics loads only when NEXT_PUBLIC_GTM_ID or NEXT_PUBLIC_GA_ID is set (app/layout.tsx); otherwise nothing is sent.
 //
 // Never put personal data (names, emails, message text) in event properties.
 
@@ -42,6 +41,8 @@ export function track(event: AnalyticsEvent, props: EventProps = {}) {
   }
   const payload = { route: window.location.pathname, ...variants, ...props }
   if (typeof target.gtag === 'function') target.gtag('event', event, payload)
-  else if (Array.isArray(target.dataLayer)) target.dataLayer.push({ event, ...payload })
+  // Create the dataLayer if Tag Manager has not loaded yet (it loads after hydration), so events fired on mount are
+  // queued for GTM instead of dropped. Without GTM on the page the array is never read.
+  else (target.dataLayer ??= []).push({ event, ...payload })
   if (process.env.NODE_ENV !== 'production') console.debug('[analytics]', event, payload)
 }
