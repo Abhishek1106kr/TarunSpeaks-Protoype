@@ -15,7 +15,7 @@ import { useCheckoutTracking } from './useCheckoutTracking'
 
 export type Plan = { id: string; name: string; price: string; was: string; badge: string; summary: string; topmate: string }
 type Applied = { code: string; plan: string; off: number; total: number; label: string; href: string }
-type Props = { course: string; courseName: string; plans: Plan[]; onsite: boolean; initialPlan?: string; initial: Applied | null; initialError?: string; askHref?: string /* unused: the call-back pop-up replaced the link */ }
+type Props = { course: string; courseName: string; plans: Plan[]; onsite: boolean; initialPlan?: string; initial: Applied | null; initialError?: string; initialCode?: string; askHref?: string /* unused: the call-back pop-up replaced the link */ }
 
 type RazorpayResponse = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }
 type RazorpayCheckout = { open: () => void; on: (event: string, cb: (e: { error?: { description?: string } }) => void) => void }
@@ -39,10 +39,10 @@ const COUNTRIES = [['+91', 'India'], ['+971', 'UAE'], ['+1', 'USA / Canada'], ['
 
 // Checkout panel: plan, your details, a discount code and the order summary, then payment. The server decides the
 // amount (app/courses/enrol/actions.ts); this panel only shows it. Without Razorpay keys, payment goes to Topmate.
-export function CourseCheckout({ course, courseName, plans, onsite, initialPlan, initial, initialError = '' }: Props) {
+export function CourseCheckout({ course, courseName, plans, onsite, initialPlan, initial, initialError = '', initialCode = '' }: Props) {
   const [planId, setPlanId] = useState(initial?.plan ?? initialPlan ?? plans[0].id)
   const [applied, setApplied] = useState<Applied | null>(initial)
-  const [code, setCode] = useState(initial?.code ?? '')
+  const [code, setCode] = useState(initial?.code ?? initialCode)
   const [codeMsg, setCodeMsg] = useState(initialError)
   const [who, setWho] = useState({ name: '', email: '' })
   const [error, setError] = useState<{ message: string; field?: string } | null>(null)
@@ -78,7 +78,8 @@ export function CourseCheckout({ course, courseName, plans, onsite, initialPlan,
   }
   const apply = () =>
     startCheck(async () => {
-      const r = await applyCoupon(code, plan.id)
+      const email = formRef.current?.querySelector<HTMLInputElement>('[name="email"]')?.value ?? ''
+      const r = await applyCoupon(code, plan.id, email)
       if (r.ok) {
         setApplied(r)
         setCodeMsg('')

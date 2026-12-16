@@ -49,7 +49,10 @@ export async function PbcCoursePage({ planId, searchParams }: { planId: PbcPlanI
   const raw = [sp.coupon, sp.coupon_code].find((v) => typeof v === 'string') as string | undefined
   const coupon = raw ? lookupCoupon(raw, plan.id) : null
   const initial = coupon?.ok ? { code: coupon.code, plan: coupon.plan, off: coupon.off, total: coupon.total, label: coupon.label, href: checkoutLink(coupon.plan, coupon.code) } : null
-  const initialError = coupon && !coupon.ok ? coupon.message : ''
+  // A code that is not one of the course's public codes may be a personal code from the admin panel. Those can be
+  // tied to an email, so the code is filled in and checked when the visitor clicks Apply, after typing their email.
+  const adminCode = coupon && !coupon.ok && !coupon.message.includes(' works on ') ? coupon.code : ''
+  const initialError = coupon && !coupon.ok && !adminCode ? coupon.message : ''
   const plans = [{ id: plan.id, name: plan.name, price: plan.price, was: plan.was, badge: plan.badge, summary: plan.summary, topmate: plan.checkoutUrl }]
   const call = `/contact?interest=branding&course=${plan.slug}`
 
@@ -264,7 +267,7 @@ export async function PbcCoursePage({ planId, searchParams }: { planId: PbcPlanI
           </div>
           <aside id="checkout" aria-label="Checkout" className="on-paper scroll-mt-24 overflow-hidden rounded-[0.4rem] border border-paper-line bg-paper shadow-[0_24px_60px_-34px_rgb(0_0_0/0.5)] lg:sticky lg:top-[calc(6rem+var(--status-h,0px))] lg:col-span-5 lg:col-start-8">
             <p className="flex flex-wrap justify-between gap-2 bg-ink px-6 py-2.5 text-[0.85rem] font-semibold text-paper sm:px-8"><span>Starts {pbc.introSession}</span><span>{pbc.seats} seats</span></p>
-            <CourseCheckout course={pbc.slug} courseName={plan.title} plans={plans} onsite={razorpayConfigured()} initialPlan={plan.id} initial={initial} initialError={initialError} askHref={call} />
+            <CourseCheckout course={pbc.slug} courseName={plan.title} plans={plans} onsite={razorpayConfigured()} initialPlan={plan.id} initial={initial} initialError={initialError} initialCode={adminCode} askHref={call} />
           </aside>
         </div>
       </section>
